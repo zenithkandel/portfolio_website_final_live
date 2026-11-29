@@ -184,9 +184,16 @@
         </div>
 
         <div class="zk-about__wrap">
-          <p class="zk-about__intro zk-anim zk-anim--d1">
-            Building web software, security research, and hardware in Kathmandu, Nepal. Click any milestone or walk Zenith up the steps.
-          </p>
+          <div class="zk-about__top zk-anim zk-anim--d1">
+            <p class="zk-about__intro">
+              Building web software, security research, and hardware in Kathmandu, Nepal. Click any milestone or walk Zenith up the steps.
+            </p>
+            <div class="zk-about__meta-pills">
+              <span class="zk-pill">111+ Public Repos</span>
+              <span class="zk-pill">34 Selected Builds</span>
+              <span class="zk-pill">2 Disclosed Bugs</span>
+            </div>
+          </div>
 
           <div class="zk-stairs zk-anim zk-anim--d2">
             <div class="zk-step zk-step--1">
@@ -211,11 +218,23 @@
             </div>
           </div>
 
-          <div class="zk-about__stackline zk-anim zk-anim--d3">
-            <span><strong>Web:</strong> PHP, Python, Django 5.2, JS/TS, React, Next.js</span>
-            <span><strong>Data:</strong> MySQL, MariaDB, MongoDB</span>
-            <span><strong>Security:</strong> Burp Suite, Auth Testing</span>
-            <span><strong>Hardware:</strong> Arduino, ESP32, LoRa RF, RFID</span>
+          <div class="zk-stack-grid zk-anim zk-anim--d3" aria-label="Technical stack">
+            <div class="zk-stack-cell">
+              <span class="zk-stack-cell__label">Web &amp; UI</span>
+              <span class="zk-stack-cell__val">PHP, Python, Django 5.2, JS/TS, React, Next.js</span>
+            </div>
+            <div class="zk-stack-cell">
+              <span class="zk-stack-cell__label">Data</span>
+              <span class="zk-stack-cell__val">MySQL, MariaDB, MongoDB</span>
+            </div>
+            <div class="zk-stack-cell">
+              <span class="zk-stack-cell__label">Security</span>
+              <span class="zk-stack-cell__val">Burp Suite, Auth Testing, Recon</span>
+            </div>
+            <div class="zk-stack-cell">
+              <span class="zk-stack-cell__label">Hardware</span>
+              <span class="zk-stack-cell__val">Arduino, ESP32, LoRa RF, RFID</span>
+            </div>
           </div>
         </div>
       </div>
@@ -234,13 +253,12 @@
             <div id="spotKicker" class="zk-spotlight__kicker">01 / POS · RETAIL</div>
             <h3 id="spotTitle" class="zk-spotlight__title">Himalix POS</h3>
             <p id="spotDesc" class="zk-spotlight__desc">Loading project...</p>
-          </div>
-          <div class="zk-spotlight__meta">
-            <div id="spotStack" class="zk-spotlight__stack">Python 3.11+ · Django 5.2 LTS</div>
-            <div class="zk-spotlight__actions">
+            <div class="zk-spotlight__bottom">
+              <span id="spotStack" class="zk-spotlight__stack">Python 3.11+ · Django 5.2 LTS</span>
               <a id="spotLink" href="https://github.com/zenithkandel" target="_blank" rel="noopener" class="zk-link-line">GitHub <span>↗</span></a>
             </div>
           </div>
+          <div id="spotSchematic" class="zk-spotlight__schematic" aria-hidden="true"></div>
         </div>
 
         <div id="workPedestals" class="zk-pedestals zk-anim zk-anim--d2" aria-label="Featured projects"></div>
@@ -261,9 +279,15 @@
         </div>
 
         <div class="zk-contact__stage">
-          <p class="zk-contact__lead zk-anim zk-anim--d1">
-            Available for software projects, hackathons, and security reports.
-          </p>
+          <div class="zk-contact__top zk-anim zk-anim--d1">
+            <p class="zk-contact__lead">
+              Available for software projects, hackathons, and security reports.
+            </p>
+            <div class="zk-contact__actions">
+              <button type="button" class="zk-copy-btn" data-copy="zenithkandel0@gmail.com">Copy Email</button>
+              <button type="button" class="zk-copy-btn" data-copy="+977 980 617 6120">Copy Phone</button>
+            </div>
+          </div>
 
           <div class="zk-contact__nodes zk-anim zk-anim--d2">
             <a href="mailto:zenithkandel0@gmail.com" class="zk-cnode">

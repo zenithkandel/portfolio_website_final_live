@@ -947,12 +947,13 @@
         if (zenith.targetEl && p.el !== zenith.targetEl && p.el !== null) continue;
         if (!zenith.targetEl && zenith.dropThroughY > 0 && p.top < zenith.dropThroughY) continue;
         if (zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && prevY <= p.top + 8 && zenith.y >= p.top) {
+          const wasTargeted = zenith.targetEl === p.el && p.el !== null;
           zenith.targetEl = null;
           zenith.dropThroughY = -1;
           const impactVy = zenith.vy;
           zenith.y = p.top;
           if (!zenith.grounded && impactVy > 2.5) {
-            if (manual && impactVy >= HURT_VY_THRESHOLD) {
+            if (manual && !wasTargeted && impactVy >= HURT_VY_THRESHOLD) {
               zenith.squash = 0.56;
               zenith.hurtUntil = now + 2200;
               spawnDust(zenith.x, zenith.y, 14, 4.5);
