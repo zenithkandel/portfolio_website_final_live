@@ -123,6 +123,9 @@
     hangSway: 0,
     pullUp: 0,
     pullUpVel: 0,
+    pushUp: false,
+    pushUpPhase: 0,
+    pushUpReps: 0,
     dropCooldown: 0,
     coyoteFrames: 0,
     facing: 1,
@@ -285,7 +288,7 @@
   }, { passive: true });
 
   // Keyboard Controls (Arrows + WASD + Space + Enter to activate hung nav item)
-  const keys = { left: false, right: false };
+  const keys = { left: false, right: false, down: false };
 
   const triggerJump = () => {
     if (zenith.hanging) {
@@ -327,6 +330,15 @@
         zenith.hungHook = null;
         zenith.dropCooldown = 24;
         zenith.vy = 1.5;
+      } else if (zenith.grounded) {
+        if (window.scrollY < hero.offsetHeight * 0.7) e.preventDefault();
+        markInteracted();
+        if (!keys.down) {
+          keys.down = true;
+          zenith.pushUp = true;
+          zenith.pushUpPhase = 0;
+          zenith.vx = 0;
+        }
       }
     } else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') {
       if (window.scrollY < hero.offsetHeight * 0.7) e.preventDefault();
@@ -342,6 +354,11 @@
     const k = e.key;
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+    else if (k === 'ArrowDown' || k === 's' || k === 'S') {
+      keys.down = false;
+      zenith.pushUp = false;
+      zenith.pushUpReps = 0;
+    }
   });
 
   const isLight = () => document.documentElement.getAttribute('data-theme') === 'light';
@@ -459,9 +476,58 @@
     ctx.restore();
   };
 
+  const drawPushUpPose = (ink) => {
+    ctx.save();
+    ctx.translate(zenith.x, zenith.y);
+    ctx.scale(zenith.facing, 1);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Dip factor 0 (plank up) -> 1 (chest near floor)
+    const dip = (1 - Math.cos(zenith.pushUpPhase)) * 0.5;
+    const footX = -17;
+    const footY = 0;
+    const handX = 12;
+    const handY = 0;
+
+    const shoulderY = -12 + dip * 6.5;
+    const shoulderX = 10 + dip * 1.5;
+    const hipX = -3;
+    const hipY = -7 + dip * 3.5;
+
+    // Legs & Torso (plank line)
+    ctx.beginPath();
+    ctx.moveTo(footX, footY);
+    ctx.lineTo(hipX, hipY);
+    ctx.lineTo(shoulderX, shoulderY);
+    ctx.stroke();
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(shoulderX + 6, shoulderY - 2, 4.4, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Bent Arm (shoulder -> elbow -> planted hand)
+    const elbowX = shoulderX - 3 - dip * 4;
+    const elbowY = (shoulderY + handY) * 0.5 - 1;
+    ctx.beginPath();
+    ctx.moveTo(shoulderX, shoulderY);
+    ctx.lineTo(elbowX, elbowY);
+    ctx.lineTo(handX, handY);
+    ctx.stroke();
+
+    ctx.restore();
+  };
+
   const drawStickFigure = (ink) => {
     if (zenith.hanging) {
       drawHangingPose(ink);
+      return;
+    }
+    if (zenith.pushUp && zenith.grounded) {
+      drawPushUpPose(ink);
       return;
     }
 
@@ -627,6 +693,18 @@
         zenith.idleFrames = 0;
         zenith.nextHopAt = 120 + Math.random() * 90;
         pickRandomAutoMove();
+      }
+      return;
+    }
+
+    // Push-up mode when holding Down/S on a hard surface
+    if (zenith.pushUp && zenith.grounded && !keys.left && !keys.right) {
+      zenith.vx = 0;
+      const prevPhase = zenith.pushUpPhase;
+      zenith.pushUpPhase += 0.12;
+      if (Math.floor(prevPhase / (Math.PI * 2)) < Math.floor(zenith.pushUpPhase / (Math.PI * 2))) {
+        zenith.pushUpReps++;
+        say(`push-up x${zenith.pushUpReps}`, 900);
       }
       return;
     }
