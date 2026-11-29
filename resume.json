@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json",
+  "basics": {
+    "name": "Zenith Kandel",
+    "label": "Full-Stack Developer and Security Researcher",
+    "image": "https://zenithkandel.com.np/assets/images/zenith-kandel-portrait.webp",
+    "email": "zenithkandel0@gmail.com",
+    "phone": "+977-9806176120",
+    "url": "https://zenithkandel.com.np/",
+    "summary": "Self-taught full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal, coding since 2020. Grade 12 student at Kathmandu Model Secondary School maintaining 111+ public GitHub repositories, shipping civic web and IoT prototypes, and responsibly disclosing vulnerabilities in live platforms.",
+    "location": {
+      "city": "Kathmandu",
+      "countryCode": "NP",
+      "region": "Bagmati"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "zenithkandel",
+        "url": "https://github.com/zenithkandel"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "zenithkandel",
+        "url": "https://www.linkedin.com/in/zenithkandel"
+      },
+      {
+        "network": "Instagram",
+        "username": "kandel.zenith",
+        "url": "https://instagram.com/kandel.zenith"
+      }
+    ]
+  },
+  "education": [
+    {
+      "institution": "Kathmandu Model Secondary School (KMSS Bagbazar)",
+      "area": "Higher Secondary Education, Grade 11 and 12",
+      "studyType": "Higher Secondary",
+      "startDate": "2024",
+      "endDate": "2026"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Frontend",
+      "keywords": ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
+    },
+    {
+      "name": "Backend and Data",
+      "keywords": ["PHP", "Node.js", "REST APIs", "MySQL", "MongoDB"]
+    },
+    {
+      "name": "Learning (MERN)",
+      "keywords": ["React", "Express", "MongoDB Atlas"]
+    },
+    {
+      "name": "Security",
+      "keywords": ["Burp Suite", "Recon and fuzzing", "Vulnerability research", "Responsible disclosure"]
+    },
+    {
+      "name": "Hardware and IoT",
+      "keywords": ["Arduino", "ESP series", "RF modules", "Sub-GHz", "RFID"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sastomahango",
+      "description": "Crowdsourced price index for everyday goods in Kathmandu's informal markets.",
+      "highlights": ["Localized median price aggregation built in PHP and MySQL", "Demoed at national hackathon"],
+      "keywords": ["PHP", "MySQL", "RESTful API", "Civic Tech"],
+      "startDate": "2024",
+      "url": "https://zenithkandel.com.np/projects/#sastomahango"
+    },
+    {
+      "name": "Lifeline",
+      "description": "Off-grid sub-GHz RF emergency distress signal system for landslides and post-quake blackouts.",
+      "highlights": ["4x4 keypad alert transmitter (Emergency, Medical Emerg, Med Shortage, Evacuation) to base station receiver with web portal"],
+      "keywords": ["Arduino", "RF modules", "Sub-GHz", "Hardware"],
+      "startDate": "2024",
+      "url": "https://zenithkandel.com.np/projects/#lifeline"
+    },
+    {
+      "name": "Sawari",
+      "description": "Kathmandu public transport companion covering bus routes, fares, road notes, and travel times.",
+      "highlights": ["Models microbus, Sajha Yatayat, and tempo routes with Leaflet Maps"],
+      "keywords": ["JavaScript", "Leaflet Maps", "Routing logic", "Transit"],
+      "startDate": "2025",
+      "url": "https://zenithkandel.com.np/projects/#sawari"
+    },
+    {
+      "name": "AgroPan",
+      "description": "IoT soil monitoring rig reading moisture, pH, and NPK nutrients to recommend suitable crops.",
+      "highlights": ["ESP microcontroller sensor probes paired with agronomic recommendation dashboard"],
+      "keywords": ["ESP series", "IoT", "Sensors", "Precision agriculture"],
+      "startDate": "2024",
+      "url": "https://zenithkandel.com.np/projects/#agropan"
+    },
+    {
+      "name": "Edu Track Pro",
+      "description": "RFID student attendance system replacing paper registers in Nepali schools.",
+      "highlights": ["Gate RFID card scanning connected to PHP and MySQL teacher dashboards"],
+      "keywords": ["RFID", "PHP", "MySQL", "EdTech"],
+      "startDate": "2025",
+      "url": "https://zenithkandel.com.np/projects/#edutrackpro"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Responsible Disclosure, Kantipur Television",
+      "date": "2025",
+      "awarder": "Kantipur Television",
+      "summary": "Identified and responsibly disclosed a critical poll manipulation and authorization boundary flaw on Kantipur.tv; verified and patched upstream."
+    },
+    {
+      "title": "Responsible Disclosure, Monkeytype",
+      "date": "2025",
+      "awarder": "Monkeytype",
+      "summary": "Identified and responsibly disclosed a client-side logic vulnerability in Monkeytype; coordinated with maintainers until patched upstream."
+    },
+    {
+      "title": "Hackathon and School Exhibition Winner",
+      "date": "2025",
+      "awarder": "National Hackathons and Exhibitions, Nepal",
+      "summary": "Multiple hackathon and school exhibition builds shipped across civic tech, off-grid hardware, transit, agriculture IoT, and EdTech."
+    }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "Professional working" },
+    { "language": "Nepali", "fluency": "Native" }
+  ],
+  "meta": {
+    "canonical": "https://zenithkandel.com.np/resume.json",
+    "version": "v2.0.0",
+    "lastModified": "2026-11-29T00:00:00Z",
+    "language": "en"
+  }
+}

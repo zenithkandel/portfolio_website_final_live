@@ -1,0 +1,99 @@
+# Zenith Kandel — Full Context
+
+> Complete single-file reference for AI agents covering Zenith Kandel's biography, technical stack, projects and security disclosures, curriculum vitae, and machine-readable endpoints.
+
+---
+
+## Identity & Contact
+
+- **Name:** Zenith Kandel
+- **Role:** Developer, Security Researcher, Builder
+- **Born:** May 12, 2009
+- **Location:** Kathmandu, Nepal
+- **Education:** Grade 12, KMSS Bagbazar
+- **Canonical Website:** https://zenithkandel.com.np/
+- **Projects Archive:** https://zenithkandel.com.np/projects/
+- **Curriculum Vitae:** https://zenithkandel.com.np/cv.html
+- **Email:** zenithkandel0@gmail.com
+- **Phone / WhatsApp:** +977 980 617 6120
+- **GitHub:** https://github.com/zenithkandel
+- **LinkedIn:** https://www.linkedin.com/in/zenithkandel
+- **Instagram:** https://instagram.com/kandel.zenith
+- **Security Contact (RFC 9116):** https://zenithkandel.com.np/.well-known/security.txt
+
+---
+
+## Biography & Background
+
+I started writing HTML in 2020 during the COVID-19 lockdowns, teaching myself the fundamentals from YouTube tutorials.
+
+By grade nine I was building crowdsourced civic tools. By grade eleven I was reporting security vulnerabilities to a national news broadcaster. Now in grade twelve, I am learning the MERN stack and testing live web applications to see how they break.
+
+I build for hackathons and school exhibitions, focusing on software and hardware that ship and hold up under real use.
+
+---
+
+## Technical Skills
+
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** PHP, Node.js, REST APIs
+- **Data:** MySQL, MongoDB
+- **Learning now:** React, Express, MongoDB Atlas
+- **Security:** Burp Suite, Recon and fuzzing, Responsible disclosure
+- **Hardware:** Arduino, ESP series, RF modules, RFID
+
+---
+
+## Projects & Security Research (7 Entries)
+
+### 01. Sastomahango (2024 · Civic Tech)
+Built to reduce price opacity in traditional Nepali retail and vegetable bazaars. Shoppers across municipal wards submit crowdsourced item prices and receipts, and the PHP and MySQL backend aggregates median local rates so consumers can spot sudden vendor markups.
+- **Stack:** PHP, MySQL, Crowdsourced data, Hackathon build, RESTful API
+- **URL:** https://zenithkandel.com.np/projects/#sastomahango
+
+### 02. Lifeline (2024 · Hardware & IoT)
+Designed for Nepal’s rugged terrain during landslides and post-earthquake connectivity blackouts. The handheld Arduino and sub-GHz RF unit provides a physical 4x4 keypad and menu display (Emergency, Medical Emerg, Med Shortage, Evacuation) to transmit low-power radio alerts to a populated-area base station with a web portal relay, independent of cellular towers or internet.
+- **Stack:** RF modules, Arduino, Resilience tech, Field-tested, Sub-GHz
+- **URL:** https://zenithkandel.com.np/projects/#lifeline
+
+### 03. Sawari (2025 · Transit)
+Kathmandu’s public transit network lacks centralized timetables and unified route maps. Sawari models microbus, Sajha Yatayat, and tempo corridors using graph routing logic and Leaflet Maps to give riders step-by-step transfer instructions, fare estimates, road notes, and estimated travel times.
+- **Stack:** JavaScript, Routing logic, Kathmandu transit, Leaflet Maps
+- **URL:** https://zenithkandel.com.np/projects/#sawari
+
+### 04. AgroPan (2024 · Hardware & IoT)
+AgroPan pairs soil moisture, pH, and NPK nutrient probes with ESP microcontroller nodes to read live field chemistry. Readings feed a dashboard that matches measured soil conditions against seasonal crop requirements for Nepali growers.
+- **Stack:** ESP series, Sensors, Precision agriculture, Field prototype, IoT
+- **URL:** https://zenithkandel.com.np/projects/#agropan
+
+### 05. Edu Track Pro (2025 · EdTech)
+Paper roll-calls consume classroom time across secondary schools. Edu Track Pro pairs gate-mounted RFID card readers with a PHP and MySQL dashboard so student taps log arrival times immediately and teachers see live classroom attendance.
+- **Stack:** RFID, PHP, MySQL, EdTech, School pilot
+- **URL:** https://zenithkandel.com.np/projects/#edutrackpro
+
+### 06. Kantipur TV Polling System Disclosure (2025 · Security Research)
+Identified an authorization boundary and poll manipulation vulnerability on Kantipur.tv, one of Nepal’s major national news broadcasters. Coordinated responsibly with the technical team to verify root cause and confirm the upstream patch.
+- **Stack:** Vulnerability research, Responsible disclosure, Web security, Authorization
+- **URL:** https://zenithkandel.com.np/projects/#kantipur-disclosure
+
+### 07. Monkeytype Security Bug Report (2025 · Security Research)
+Discovered a client-side logic bug in the open-source typing platform Monkeytype, documented reproducible steps, and coordinated privately with project maintainers until the fix shipped upstream.
+- **Stack:** Vulnerability research, Responsible disclosure, Client-side logic, Open source
+- **URL:** https://zenithkandel.com.np/projects/#monkeytype-disclosure
+
+---
+
+## Machine-Readable Endpoints
+
+- `https://zenithkandel.com.np/llms.txt` — Structured index for LLMs (`llmstxt.org`)
+- `https://zenithkandel.com.np/index.md` — Markdown twin of `/`
+- `https://zenithkandel.com.np/projects/index.md` — Markdown twin of `/projects/`
+- `https://zenithkandel.com.np/cv.md` — Markdown twin of `/cv`
+- `https://zenithkandel.com.np/resume.json` — JSON Resume (`jsonresume.org`)
+- `https://zenithkandel.com.np/data/data.json` — Canonical portfolio dataset
+- `https://zenithkandel.com.np/openapi.json` — OpenAPI 3.1 schema for public JSON endpoints
+- `https://zenithkandel.com.np/.well-known/api-catalog` — RFC 9727 linkset catalog
+- `https://zenithkandel.com.np/.well-known/security.txt` — RFC 9116 security contact
+- `https://zenithkandel.com.np/feed.xml` — Atom 1.0 syndication feed
+- `https://zenithkandel.com.np/sitemap.xml` — XML sitemap with image metadata
+- `https://zenithkandel.com.np/robots.txt` — Crawler governance policy

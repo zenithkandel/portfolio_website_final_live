@@ -27,3 +27,4 @@ define('MAX_UPLOAD_SIZE', 10 * 1024 * 1024); // 10MB
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('X-XSS-Protection: 1; mode=block');
+header('X-Robots-Tag: noindex, nofollow, noarchive');

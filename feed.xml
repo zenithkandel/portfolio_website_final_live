@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Zenith Kandel, Projects and Security Research</title>
+  <subtitle>Civic web applications, off-grid RF hardware prototypes, and responsible security disclosures from Kathmandu, Nepal.</subtitle>
+  <link href="https://zenithkandel.com.np/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://zenithkandel.com.np/" rel="alternate" type="text/html"/>
+  <updated>2026-11-29T00:00:00Z</updated>
+  <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e01</id>
+  <author>
+    <name>Zenith Kandel</name>
+    <email>zenithkandel0@gmail.com</email>
+    <uri>https://zenithkandel.com.np/</uri>
+  </author>
+  <rights>© 2026 Zenith Kandel</rights>
+
+  <entry>
+    <title>Sawari, Kathmandu Public Transit Companion</title>
+    <link href="https://zenithkandel.com.np/projects/#sawari" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e02</id>
+    <published>2025-06-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">Graph-based Kathmandu public transit companion providing route guidance, fare estimates, road notes, and travel time estimates across microbus, Sajha Yatayat, and tempo lines.</summary>
+  </entry>
+
+  <entry>
+    <title>Edu Track Pro, RFID Smart Attendance System</title>
+    <link href="https://zenithkandel.com.np/projects/#edutrackpro" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e03</id>
+    <published>2025-05-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">RFID student gate attendance logger built with PHP and MySQL for Nepali schools.</summary>
+  </entry>
+
+  <entry>
+    <title>Responsible Disclosure, Kantipur Television Polling System</title>
+    <link href="https://zenithkandel.com.np/projects/#kantipur-disclosure" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e04</id>
+    <published>2025-04-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">Poll manipulation and authorization boundary flaw identified on Kantipur.tv, reported responsibly and patched upstream.</summary>
+  </entry>
+
+  <entry>
+    <title>Responsible Disclosure, Monkeytype Client-Side Logic Flaw</title>
+    <link href="https://zenithkandel.com.np/projects/#monkeytype-disclosure" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e05</id>
+    <published>2025-03-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">Client-side logic bug in Monkeytype reported responsibly to maintainers and resolved upstream.</summary>
+  </entry>
+
+  <entry>
+    <title>Lifeline, Off-Grid RF Emergency Signal System</title>
+    <link href="https://zenithkandel.com.np/projects/#lifeline" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e06</id>
+    <published>2024-11-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">Arduino and sub-GHz RF handheld emergency keypad beacon transmitting distress categories to a populated-area receiver station when cellular coverage is down.</summary>
+  </entry>
+
+  <entry>
+    <title>AgroPan, IoT Soil Monitoring and Crop Advisory</title>
+    <link href="https://zenithkandel.com.np/projects/#agropan" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e07</id>
+    <published>2024-09-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">ESP-based soil monitoring rig measuring moisture, pH, and nutrient readings to match field conditions with suitable seasonal crops.</summary>
+  </entry>
+
+  <entry>
+    <title>Sastomahango, Crowdsourced Bazaar Price Index</title>
+    <link href="https://zenithkandel.com.np/projects/#sastomahango" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e08</id>
+    <published>2024-07-01T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">PHP and MySQL crowdsourced commodity price index for informal markets across Kathmandu.</summary>
+  </entry>
+</feed>

@@ -1,18 +1,18 @@
 {
     "meta": {
-        "title": "Zenith Kandel — Developer & Security Researcher",
-        "description": "Zenith Kandel — Developer, security researcher, and high-school builder from Kathmandu, Nepal.",
-        "ogTitle": "Zenith Kandel — Portfolio",
-        "ogDescription": "Developer · Security Researcher · Builder. Kathmandu, Nepal.",
-        "themeColor": "#ffffff",
+        "title": "Zenith Kandel, Developer and Security Researcher",
+        "description": "Zenith Kandel is a full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal.",
+        "ogTitle": "Zenith Kandel, Developer and Security Researcher",
+        "ogDescription": "Full-stack developer, security researcher, and builder of civic tools and off-grid hardware in Kathmandu, Nepal.",
+        "themeColor": "#faf9f7",
         "ogType": "website",
         "faviconInitial": "Z"
     },
     "brand": {
         "name": "Zenith Kandel",
         "initials": "ZK",
-        "tagline": "Developer · Security Researcher · Builder",
-        "loaderText": "LOADING",
+        "tagline": "Developer, Security Researcher, Builder",
+        "loaderText": "Kathmandu, Nepal",
         "homeHref": "#top",
         "short": "",
         "location": "",
@@ -24,14 +24,14 @@
         "text": "assets/svg/cursors/text.svg"
     },
     "hero": {
-        "chip": "Available for hackathons, builds, and disclosures",
-        "location": "KTM / NP · 27.7172° N",
+        "chip": "Open for hackathons, engineering builds, and security disclosures",
+        "location": "Kathmandu, Nepal",
         "firstName": "Zenith",
         "lastName": "Kandel",
-        "subtitle": "Developer. Security researcher. Builder of civic tools and off-grid hardware. Seventeen years old, based in Kathmandu, shipping from a quiet room.",
+        "subtitle": "Full-stack developer and security researcher in Kathmandu building civic software and hardware.",
         "portrait": {
-            "src": "assets/images/me-with-transparent-background.jpg",
-            "alt": "Zenith Kandel",
+            "src": "assets/images/zenith-kandel-portrait.webp",
+            "alt": "Halftone portrait of Zenith Kandel",
             "caption": "2026"
         },
         "ctaPrimary": {
@@ -39,93 +39,87 @@
             "href": "cv.html"
         },
         "ctaSecondary": {
-            "text": "Get in touch",
+            "text": "Contact",
             "href": "#contact"
         },
         "born": "May 12, 2009",
-        "school": "Grade 12 · KMSS Bagbazar",
+        "school": "Grade 12, KMSS Bagbazar",
         "scrollText": "Scroll",
         "clockAriaLabel": "Current time in Kathmandu",
         "index": "",
         "badge": "",
         "sub": ""
     },
-    "marquee": [
-        "DEVELOPER",
-        "SECURITY RESEARCHER",
-        "BUILDER",
-        "HACKATHON WINNER",
-        "KATHMANDU · NP",
-        "SINCE 2009"
-    ],
     "about": {
-        "index": "01 — About",
+        "index": "About",
         "title": [
-            "A high schooler",
-            "building at the",
-            "edge of curiosity."
+            "Building web tools",
+            "and hardware in",
+            "Kathmandu"
         ],
         "paragraphs": [
-            "I started writing HTML in 2020. The world had gone quiet: lockdowns, closed schools, an entire childhood paused, and I opened a YouTube tab and taught myself what <code>&lt;html&gt;</code> did. I haven't stopped since.",
-            "By grade nine I was building crowd-sourced civic tools. By grade eleven I was reporting security flaws to a national news broadcaster. Now I'm in grade twelve, learning the MERN stack, and breaking applications to understand how they think.",
-            "I compete in hackathons. I win some. I learn from all of them. I care about three things: shipped products, clean code, and the human on the other end of the screen."
+            "I started writing HTML in 2020 during the COVID-19 lockdowns, teaching myself the fundamentals from YouTube tutorials.",
+            "By grade nine I was building crowdsourced civic tools. By grade eleven I was reporting security vulnerabilities to a national news broadcaster. Now in grade twelve, I am learning the MERN stack and testing live web applications to see how they break.",
+            "I build for hackathons and school exhibitions, focusing on software and hardware that ship and hold up under real use."
         ],
         "features": [
             {
-                "number": "80+",
+                "number": "111+",
                 "title": "Public repos",
-                "description": "A strong GitHub profile with experiments, builds, and unfinished things I'm not afraid to ship anyway.",
+                "description": "Open-source repositories on GitHub covering web experiments, utilities, and hackathon builds.",
                 "foot": "github.com/zenithkandel"
             },
             {
                 "number": "05",
                 "title": "Hackathon builds",
-                "description": "Selected projects in civic tech, IoT, transit, agriculture, and education — all demoed to live judges.",
-                "foot": "2024 → 2025"
+                "description": "Shipped builds in civic tech, off-grid RF, Kathmandu transit, agriculture IoT, and school attendance.",
+                "foot": "2024 to 2025"
             },
             {
                 "number": "02",
                 "title": "Disclosed bugs",
-                "description": "Responsible disclosures at Kantipur Television and Monkeytype — both reported, both patched upstream.",
-                "foot": "Vuln research"
+                "description": "Responsible security disclosures reported to Kantipur Television and Monkeytype, both patched upstream.",
+                "foot": "Vulnerability research"
             },
             {
-                "number": "17",
-                "title": "Years of curiosity",
-                "description": "Born May 12, 2009. Currently finishing grade twelve at KMSS Bagbazar, Kathmandu, Nepal.",
-                "foot": "Still learning"
+                "number": "2009",
+                "title": "Kathmandu native",
+                "description": "Born May 12, 2009. Currently finishing Grade 12 at Kathmandu Model Secondary School, Bagbazar.",
+                "foot": "KMSS Bagbazar"
             }
         ]
     },
     "work": {
-        "index": "02 — Work",
+        "index": "Selected projects",
         "title": [
             "Selected",
-            "projects."
+            "projects"
         ],
-        "intro": "Five projects. Each one was built for a real problem, demoed in front of judges, and pushed past the prototype stage. They live in hackathon halls and school exhibitions — not in tutorial folders.",
+        "intro": "Five projects built for local problems in Nepal and demoed live at hackathons and school exhibitions.",
         "ornament": "assets/svg/emblems/work.svg",
         "projects": [
             {
                 "num": "01",
+                "slug": "sastomahango",
                 "title": "Sastomahango",
-                "tag": "Civic Tech · Web",
-                "description": "A crowd-sourced price index for everyday goods. Users report what they paid, the system aggregates prices by locality, and shoppers see whether they're about to get scammed at the bazaar. Built to fight the opacity of Kathmandu's informal markets.",
+                "tag": "Civic tech, Web",
+                "description": "Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.",
                 "chips": [
                     "PHP",
                     "MySQL",
                     "Crowdsourced data",
                     "Hackathon build",
-                    "REST API"
+                    "RESTful API"
                 ],
                 "year": "2024",
                 "illustration": "assets/svg/projects/sastomahango.svg"
             },
             {
                 "num": "02",
+                "slug": "lifeline",
                 "title": "Lifeline",
-                "tag": "Hardware · Off-Grid",
-                "description": "An off-grid, RF-based emergency signal system. When there's no cellular coverage — landslides, remote valleys, the post-quake window — Lifeline transmits short distress beacons across radio so a receiver in a populated area can relay them to first responders.",
+                "tag": "Hardware, Off-grid",
+                "description": "Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.",
                 "chips": [
                     "RF modules",
                     "Arduino",
@@ -134,18 +128,18 @@
                     "Sub-GHz"
                 ],
                 "year": "2024",
-                "illustration": "assets/svg/projects/lifeline.svg"
+                "illustration": "assets/images/projects/lifeline-rf-emergency-beacon.webp"
             },
             {
                 "num": "03",
+                "slug": "sawari",
                 "title": "Sawari",
-                "tag": "Transit · Web App",
-                "description": "A complete public transport companion for Kathmandu. Enter where you are, enter where you want to go, and Sawari hands you the full walkthrough — the bus, the route, the fare, the road condition, the ETA. Built around the city's actual, chaotic network.",
+                "tag": "Transit, Web app",
+                "description": "Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.",
                 "chips": [
                     "JavaScript",
                     "Routing logic",
                     "Kathmandu transit",
-                    "Live demo",
                     "Leaflet Maps"
                 ],
                 "year": "2025",
@@ -153,9 +147,10 @@
             },
             {
                 "num": "04",
+                "slug": "agropan",
                 "title": "AgroPan",
-                "tag": "IoT · Agriculture",
-                "description": "A soil monitoring and crop recommendation rig. Sensor arrays measure moisture, pH, and nutrients in the field; AgroPan returns a crop recommendation tailored to what's actually in the ground — not what the seed shop is selling.",
+                "tag": "IoT, Agriculture",
+                "description": "Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.",
                 "chips": [
                     "ESP series",
                     "Sensors",
@@ -168,9 +163,10 @@
             },
             {
                 "num": "05",
+                "slug": "edutrackpro",
                 "title": "Edu Track Pro",
-                "tag": "RFID · EdTech",
-                "description": "A smart attendance system for Nepali schools. Every student taps their ID card on an RFID reader at the gate, attendance is logged instantly, and class teachers see who's actually in the room. Built to replace the paper register that's still standard here.",
+                "tag": "RFID, EdTech",
+                "description": "RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.",
                 "chips": [
                     "RFID",
                     "PHP",
@@ -184,12 +180,12 @@
         ]
     },
     "stack": {
-        "index": "03 — Stack",
+        "index": "Stack",
         "title": [
             "Tools I",
-            "work with."
+            "work with"
         ],
-        "intro": "I started with the boring fundamentals and I still respect them. The list grows on purpose — only when something earns its place in a real project.",
+        "intro": "Core fundamentals first. New tools enter the stack only when a real project calls for them.",
         "emblem": "assets/svg/emblems/stack.svg",
         "rows": [
             {
@@ -220,7 +216,7 @@
             },
             {
                 "num": "04",
-                "label": "Learning Now",
+                "label": "Learning now",
                 "tools": [
                     "React",
                     "Express",
@@ -232,8 +228,8 @@
                 "label": "Security",
                 "tools": [
                     "Burp Suite",
-                    "Recon & Fuzzing",
-                    "Responsible Disclosure"
+                    "Recon and fuzzing",
+                    "Responsible disclosure"
                 ]
             },
             {
@@ -249,45 +245,45 @@
         ]
     },
     "research": {
-        "index": "04 — Research",
+        "index": "Security research",
         "title": [
             "Security",
-            "research."
+            "disclosures"
         ],
-        "intro": "Bug hunting is a way of reading. Every application is a story about assumptions, and some of those assumptions are wrong. Below are the ones I found and disclosed.",
+        "intro": "Testing production web applications for broken assumptions and reporting issues through responsible disclosure.",
         "emblem": "assets/svg/emblems/research.svg",
         "disclosures": [
             {
                 "target": "Kantipur Television",
-                "status": "Disclosed · 2024",
-                "title": "Critical flaw on Kantipur.tv",
-                "description": "A critical issue on the website of one of Nepal's largest news broadcasters. Reported through the proper disclosure channel, acknowledged, and patched upstream.",
+                "status": "Disclosed 2025",
+                "title": "Critical flaw in Kantipur polling system",
+                "description": "Identified a poll manipulation and authorization boundary flaw on Kantipur.tv, one of Nepal’s major national news broadcasters. Reported responsibly, verified, and patched upstream.",
                 "tags": [
                     "Web",
-                    "Auth boundary",
+                    "Authorization",
                     "Resolved"
                 ]
             },
             {
                 "target": "Monkeytype",
-                "status": "Disclosed · 2025",
-                "title": "Bug in Monkeytype",
-                "description": "A flaw in the popular open-source typing utility used by tens of thousands of typists worldwide. Reported, acknowledged, and patched upstream.",
+                "status": "Disclosed 2025",
+                "title": "Client-side logic bug in Monkeytype",
+                "description": "Found a client-side logic flaw in the open-source typing utility Monkeytype. Coordinated responsibly with maintainers until patched upstream.",
                 "tags": [
                     "Web",
-                    "Client-side logic",
+                    "Client logic",
                     "Resolved"
                 ]
             }
         ]
     },
     "contact": {
-        "index": "05 — Contact",
+        "index": "Contact",
         "title": [
-            "Let's build",
-            "something."
+            "Work",
+            "together"
         ],
-        "intro": "Open to collaborations, hackathon teams, internships, and interesting security disclosures. If you're working on something that actually matters to people, I'd like to hear about it.",
+        "intro": "Open to engineering collaborations, hackathon teams, internships, and responsible security disclosures.",
         "emblem": "assets/svg/emblems/contact.svg",
         "fields": [
             {
@@ -297,7 +293,7 @@
                 "href": "mailto:zenithkandel0@gmail.com"
             },
             {
-                "label": "Phone / WhatsApp",
+                "label": "Phone and WhatsApp",
                 "type": "link",
                 "value": "+977 980 617 6120",
                 "href": "tel:+9779806176120"
@@ -310,7 +306,7 @@
             {
                 "label": "School",
                 "type": "text",
-                "value": "KMSS Bagbazar · Grade 12"
+                "value": "KMSS Bagbazar, Grade 12"
             }
         ],
         "socials": [
@@ -332,17 +328,17 @@
             {
                 "label": "Website",
                 "handle": "zenithkandel.com.np",
-                "url": "https://zenithkandel.com.np"
+                "url": "https://zenithkandel.com.np/"
             }
         ],
         "ctaButton": {
-            "text": "Start a conversation",
+            "text": "Email me",
             "href": "mailto:zenithkandel0@gmail.com"
         }
     },
     "footer": {
         "brand": "Zenith Kandel",
-        "role": "Developer · Security Researcher · Builder",
+        "role": "Full-stack developer and security researcher",
         "links": [
             {
                 "label": "About",
@@ -361,12 +357,20 @@
                 "href": "#research"
             },
             {
+                "label": "Projects",
+                "href": "projects/"
+            },
+            {
+                "label": "CV",
+                "href": "cv.html"
+            },
+            {
                 "label": "Contact",
                 "href": "#contact"
             }
         ],
-        "copyright": "© 2026 Zenith Kandel — Built in Kathmandu, Nepal.",
-        "version": "v 2.0 · 06.2026"
+        "copyright": "© 2026 Zenith Kandel, Kathmandu, Nepal.",
+        "version": "Updated November 2026"
     },
     "nav": {
         "links": [
@@ -391,9 +395,9 @@
                 "href": "#contact"
             }
         ],
-        "cta": "Hire / Collab",
-        "ctaHref": "#contact",
-        "menuAriaLabel": "Open menu",
+        "cta": "Projects",
+        "ctaHref": "projects/",
+        "menuAriaLabel": "Open navigation menu",
         "mobileLinks": [
             {
                 "num": "01",
@@ -417,6 +421,16 @@
             },
             {
                 "num": "05",
+                "label": "Projects Archive",
+                "href": "projects/"
+            },
+            {
+                "num": "06",
+                "label": "Curriculum Vitae",
+                "href": "cv.html"
+            },
+            {
+                "num": "07",
                 "label": "Contact",
                 "href": "#contact"
             }
@@ -428,23 +442,23 @@
             "slug": "sastomahango",
             "num": "01",
             "title": "Sastomahango",
-            "tag": "Civic Tech · Web",
+            "tag": "Civic tech, Web",
             "category": "Civic Tech",
             "year": "2024",
             "featured": true,
-            "badge": "Hackathon Build",
-            "description": "A crowd-sourced price index for everyday goods. Users report what they paid, the system aggregates prices by locality, and shoppers see whether they're about to get scammed at the bazaar. Built to fight the opacity of Kathmandu's informal markets.",
-            "longDescription": "Sastomahango was built to address the lack of transparent pricing in traditional Nepali retail and vegetable markets (Bazaars). By allowing shoppers across various municipal wards to submit crowdsourced prices and receipts in real time, the platform calculates median price corridors and alerts consumers about sudden artificial inflation.",
+            "badge": "Hackathon build",
+            "description": "Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.",
+            "longDescription": "Built to reduce price opacity in traditional Nepali retail and vegetable bazaars. Shoppers across municipal wards submit crowdsourced item prices and receipts, and the PHP and MySQL backend aggregates median local rates so consumers can spot sudden vendor markups.",
             "chips": [
                 "PHP",
                 "MySQL",
                 "Crowdsourced data",
                 "Hackathon build",
-                "REST API"
+                "RESTful API"
             ],
-            "illustration": "assets/svg/projects/sastomahango.svg",
             "coverImage": "assets/svg/projects/sastomahango.svg",
             "image": "assets/svg/projects/sastomahango.svg",
+            "illustration": "assets/svg/projects/sastomahango.svg",
             "images": [
                 "assets/svg/projects/sastomahango.svg"
             ],
@@ -453,14 +467,16 @@
         },
         {
             "id": "lifeline",
+            "slug": "lifeline",
             "num": "02",
             "title": "Lifeline",
-            "tag": "Hardware · Off-Grid",
+            "tag": "Hardware, Off-grid",
             "category": "Hardware & IoT",
             "year": "2024",
             "featured": true,
-            "description": "An off-grid, RF-based emergency signal system. When there's no cellular coverage — landslides, remote valleys, the post-quake window — Lifeline transmits short distress beacons across radio so a receiver in a populated area can relay them to first responders.",
-            "longDescription": "Designed specifically for Nepal's challenging Himalayan topography and disaster vulnerability. Lifeline operates on unlicensed sub-GHz ISM radio bands, broadcasting ultra-low-power distress packets containing GPS coordinates and casualty status without relying on cellular towers or internet infrastructure.",
+            "badge": "Field prototype",
+            "description": "Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.",
+            "longDescription": "Designed for Nepal’s rugged terrain during landslides and post-earthquake connectivity blackouts. The handheld Arduino and sub-GHz RF unit provides a physical 4x4 keypad and menu display (Emergency, Medical Emerg, Med Shortage, Evacuation) to transmit low-power radio alerts to a populated-area base station with a web portal relay, independent of cellular towers or internet.",
             "chips": [
                 "RF modules",
                 "Arduino",
@@ -468,10 +484,11 @@
                 "Field-tested",
                 "Sub-GHz"
             ],
-            "coverImage": "assets/svg/projects/lifeline.svg",
-            "image": "assets/svg/projects/lifeline.svg",
-            "illustration": "assets/svg/projects/lifeline.svg",
+            "coverImage": "assets/images/projects/lifeline-rf-emergency-beacon.webp",
+            "image": "assets/images/projects/lifeline-rf-emergency-beacon.webp",
+            "illustration": "assets/images/projects/lifeline-rf-emergency-beacon.webp",
             "images": [
+                "assets/images/projects/lifeline-rf-emergency-beacon.webp",
                 "assets/svg/projects/lifeline.svg"
             ],
             "githubUrl": "",
@@ -482,18 +499,17 @@
             "slug": "sawari",
             "num": "03",
             "title": "Sawari",
-            "tag": "Transit · Web App",
+            "tag": "Transit, Web app",
             "category": "Transit",
             "year": "2025",
             "featured": true,
-            "badge": "Live Demo",
-            "description": "A complete public transport companion for Kathmandu. Enter where you are, enter where you want to go, and Sawari hands you the full walkthrough — the bus, the route, the fare, the road condition, the ETA. Built around the city's actual, chaotic network.",
-            "longDescription": "Kathmandu's public transit network lacks official schedules and centralized route maps. Sawari models microbus routes, Sajha Yatayat lines, and tempo corridors with localized graph algorithms to provide multi-modal route guidance, accurate fare estimates, and transfer hints.",
+            "badge": "Web prototype",
+            "description": "Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.",
+            "longDescription": "Kathmandu’s public transit network lacks centralized timetables and unified route maps. Sawari models microbus, Sajha Yatayat, and tempo corridors using graph routing logic and Leaflet Maps to give riders step-by-step transfer instructions, fare estimates, road notes, and estimated travel times.",
             "chips": [
                 "JavaScript",
                 "Routing logic",
                 "Kathmandu transit",
-                "Live demo",
                 "Leaflet Maps"
             ],
             "illustration": "assets/svg/projects/sawari.svg",
@@ -503,20 +519,20 @@
                 "assets/svg/projects/sawari.svg"
             ],
             "githubUrl": "https://github.com/zenithkandel",
-            "liveUrl": "https://zenithkandel.com.np"
+            "liveUrl": ""
         },
         {
             "id": "agropan",
             "slug": "agropan",
             "num": "04",
             "title": "AgroPan",
-            "tag": "IoT · Agriculture",
+            "tag": "IoT, Agriculture",
             "category": "Hardware & IoT",
             "year": "2024",
             "featured": true,
-            "badge": "Field Prototype",
-            "description": "A soil monitoring and crop recommendation rig. Sensor arrays measure moisture, pH, and nutrients in the field; AgroPan returns a crop recommendation tailored to what's actually in the ground — not what the seed shop is selling.",
-            "longDescription": "AgroPan combines multi-parameter NPK soil sensor probes with ESP microcontroller nodes to measure real-time soil chemistry. Data is transmitted to a local dashboard that matches environmental parameters against regional agronomic datasets for optimal seasonal crop selection.",
+            "badge": "Field prototype",
+            "description": "Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.",
+            "longDescription": "AgroPan pairs soil moisture, pH, and NPK nutrient probes with ESP microcontroller nodes to read live field chemistry. Readings feed a dashboard that matches measured soil conditions against seasonal crop requirements for Nepali growers.",
             "chips": [
                 "ESP series",
                 "Sensors",
@@ -538,13 +554,13 @@
             "slug": "edutrackpro",
             "num": "05",
             "title": "Edu Track Pro",
-            "tag": "RFID · EdTech",
+            "tag": "RFID, EdTech",
             "category": "EdTech",
             "year": "2025",
             "featured": true,
-            "badge": "School Pilot",
-            "description": "A smart attendance system for Nepali schools. Every student taps their ID card on an RFID reader at the gate, attendance is logged instantly, and class teachers see who's actually in the room. Built to replace the paper register that's still standard here.",
-            "longDescription": "Paper roll-calls consume significant classroom teaching time in government and private secondary schools. EduTrack Pro deploys high-frequency RFID scanners with local edge caching to log 1,000+ student arrivals per hour, automatically generating SMS notices to parents and daily analytics for headmasters.",
+            "badge": "School pilot",
+            "description": "RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.",
+            "longDescription": "Paper roll-calls consume classroom time across secondary schools. Edu Track Pro pairs gate-mounted RFID card readers with a PHP and MySQL dashboard so student taps log arrival times immediately and teachers see live classroom attendance.",
             "chips": [
                 "RFID",
                 "PHP",
@@ -565,19 +581,46 @@
             "id": "kantipur-disclosure",
             "slug": "kantipur-disclosure",
             "num": "06",
-            "title": "Kantipur TV Vulnerability Disclosure",
-            "tag": "Security · Disclosure",
+            "title": "Kantipur TV Polling System Disclosure",
+            "tag": "Security, Disclosure",
             "category": "Security Research",
-            "year": "2024",
+            "year": "2025",
             "featured": false,
-            "badge": "Resolved Upstream",
-            "description": "Responsible vulnerability disclosure of a critical authentication boundary bypass on the web platform of Kantipur Television, one of Nepal's foremost national news organisations.",
-            "longDescription": "Identified an access control flaw allowing unauthorized administrative access. Coordinated responsibly with the technical infrastructure team at Kantipur Television to verify the root cause and validate the patch before publication.",
+            "badge": "Resolved upstream",
+            "description": "Responsible disclosure of a critical poll manipulation and authorization boundary flaw on the web platform of Kantipur Television.",
+            "longDescription": "Identified an authorization boundary and poll manipulation vulnerability on Kantipur.tv, one of Nepal’s major national news broadcasters. Coordinated responsibly with the technical team to verify root cause and confirm the upstream patch.",
             "chips": [
-                "Vulnerability Research",
-                "Responsible Disclosure",
-                "Web Security",
-                "Auth Bypass"
+                "Vulnerability research",
+                "Responsible disclosure",
+                "Web security",
+                "Authorization"
+            ],
+            "illustration": "assets/svg/emblems/research.svg",
+            "coverImage": "assets/svg/emblems/research.svg",
+            "image": "assets/svg/emblems/research.svg",
+            "images": [
+                "assets/svg/emblems/research.svg"
+            ],
+            "githubUrl": "",
+            "liveUrl": ""
+        },
+        {
+            "id": "monkeytype-disclosure",
+            "slug": "monkeytype-disclosure",
+            "num": "07",
+            "title": "Monkeytype Security Bug Report",
+            "tag": "Security, Disclosure",
+            "category": "Security Research",
+            "year": "2025",
+            "featured": false,
+            "badge": "Resolved upstream",
+            "description": "Responsible disclosure of a client-side logic vulnerability in Monkeytype, the open-source typing platform.",
+            "longDescription": "Discovered a client-side logic bug in the open-source typing platform Monkeytype, documented reproducible steps, and coordinated privately with project maintainers until the fix shipped upstream.",
+            "chips": [
+                "Vulnerability research",
+                "Responsible disclosure",
+                "Client-side logic",
+                "Open source"
             ],
             "illustration": "assets/svg/emblems/research.svg",
             "coverImage": "assets/svg/emblems/research.svg",

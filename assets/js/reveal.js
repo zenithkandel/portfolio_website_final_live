@@ -1,19 +1,18 @@
 /* ===========================================================
-   REVEAL — IntersectionObserver-based reveal
-   + nav scroll-spy
-   + light/dark nav theming
+   REVEAL — IntersectionObserver reveals, nav scroll-spy,
+   accessible mobile drawer with focus return
    =========================================================== */
 (() => {
     'use strict';
 
-    const $  = (s, r = document) => r.querySelector(s);
+    const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ----- Reveal ----- */
+    /* Reveal */
     const items = $$('[data-reveal]');
     if (items.length) {
-        if (reduceMotion) {
+        if (reduceMotion || !('IntersectionObserver' in window)) {
             items.forEach(i => i.classList.add('in-view'));
         } else {
             const io = new IntersectionObserver((entries) => {
@@ -23,61 +22,56 @@
                         io.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.10, rootMargin: '0px 0px -6% 0px' });
+            }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
             items.forEach(i => io.observe(i));
         }
     }
 
-    /* ----- Nav state ----- */
+    /* Nav scroll & surface theme tracking (passive listener, zero rAF loop) */
     const nav = $('#nav');
     if (nav) {
-        const updateOnScroll = () => {
-            nav.classList.toggle('is-scrolled', window.scrollY > 16);
-        };
-
-        // Single observer: trigger zone is a thin strip just below the nav.
-        // The most recently intersecting section defines the theme.
         let lastSectionWasDark = false;
+
         const setTheme = (isDark) => {
             lastSectionWasDark = isDark;
             const isDarkMode = document.documentElement.classList.contains('dark-mode');
             nav.classList.toggle('is-on-dark', isDark || isDarkMode);
         };
+
+        const updateOnScroll = () => {
+            const y = window.scrollY;
+            nav.classList.toggle('is-scrolled', y > 16);
+            if (y < 60) {
+                setTheme(false);
+            }
+        };
+
+        window.addEventListener('scroll', updateOnScroll, { passive: true });
+        updateOnScroll();
+
         const themeSources = $$('.surface, .hero');
+        if (themeSources.length && 'IntersectionObserver' in window) {
+            const themeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTheme(entry.target.classList.contains('surface--dark'));
+                    }
+                });
+            }, { rootMargin: '-80px 0px -88% 0px', threshold: 0 });
+            themeSources.forEach(s => themeObserver.observe(s));
+        }
 
-        const themeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    setTheme(entry.target.classList.contains('surface--dark'));
-                }
-            });
-        }, { rootMargin: '-80px 0px -90% 0px', threshold: 0 });
-        themeSources.forEach(s => themeObserver.observe(s));
+        window.addEventListener('theme-change', () => setTheme(lastSectionWasDark));
 
-        // Fallback for very-top-of-page: hero is always light.
-        // Also reset when scrolling back above the first surface.
-        const onScrollTheme = () => {
-            const isDarkMode = document.documentElement.classList.contains('dark-mode');
-            if (window.scrollY < 80) setTheme(isDarkMode);
-        };
-        window.addEventListener('scroll', onScrollTheme, { passive: true });
-
-        // Sync visual theme change immediately on toggle click
-        window.addEventListener('theme-change', () => {
-            setTheme(lastSectionWasDark);
-        });
-
-        // Tick the scroll state via rAF
-        const tick = () => {
-            updateOnScroll();
-            requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-
-        // Active link scroll-spy
         const links = $$('.nav__link');
-        const targets = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
-        if (targets.length) {
+        const targets = links
+            .map(a => {
+                const href = a.getAttribute('href') || '';
+                return href.startsWith('#') ? $(href) : null;
+            })
+            .filter(Boolean);
+
+        if (targets.length && 'IntersectionObserver' in window) {
             const spy = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -90,26 +84,41 @@
         }
     }
 
-    /* ----- Mobile menu ----- */
-    const btn  = $('#navMenu');
+    /* Accessible Mobile Menu */
+    const btn = $('#navMenu');
     const menu = $('#mobileMenu');
     if (btn && menu) {
-        const close = () => {
-            btn.classList.remove('is-open');
-            btn.setAttribute('aria-expanded', 'false');
-            menu.classList.remove('is-open');
-            menu.setAttribute('aria-hidden', 'true');
+        const mainEl = $('main');
+        const footerEl = $('footer');
+        const menuLinks = $$('.mobile-menu__link', menu);
+
+        const setOpenState = (open) => {
+            btn.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            menu.classList.toggle('is-open', open);
+            menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+            if ('inert' in HTMLElement.prototype) {
+                menu.inert = !open;
+                if (mainEl) mainEl.inert = open;
+                if (footerEl) footerEl.inert = open;
+            }
+            document.body.style.overflow = open ? 'hidden' : '';
+            if (open && menuLinks[0]) {
+                menuLinks[0].focus();
+            } else if (!open) {
+                btn.focus();
+            }
         };
-        const open = () => {
-            btn.classList.add('is-open');
-            btn.setAttribute('aria-expanded', 'true');
-            menu.classList.add('is-open');
-            menu.setAttribute('aria-hidden', 'false');
-        };
-        btn.addEventListener('click', () => menu.classList.contains('is-open') ? close() : open());
-        $$('.mobile-menu__link').forEach(a => a.addEventListener('click', close));
+
+        if ('inert' in HTMLElement.prototype) menu.inert = true;
+
+        btn.addEventListener('click', () => setOpenState(!menu.classList.contains('is-open')));
+        menuLinks.forEach(a => a.addEventListener('click', () => setOpenState(false)));
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menu.classList.contains('is-open')) close();
+            if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+                setOpenState(false);
+            }
         });
     }
 })();

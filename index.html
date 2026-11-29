@@ -2,70 +2,434 @@
 <html lang="en">
   <head>
     <script>
-      (function() {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark-mode');
-        }
+      document.documentElement.classList.add('js');
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+        } catch (_) {}
       })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zenith Kandel, Developer and Security Researcher</title>
     <meta
       name="description"
-      content="Zenith Kandel — Developer, security researcher, and high-school builder from Kathmandu, Nepal."
+      content="Zenith Kandel is a full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Zenith Kandel — Portfolio" />
+    <meta name="author" content="Zenith Kandel" />
     <meta
-      property="og:description"
-      content="Developer · Security Researcher · Builder. Kathmandu, Nepal."
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://zenithkandel.com.np/assets/images/me-with-transparent-background.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://zenithkandel.com.np/assets/images/me-with-transparent-background.jpg" />
-    <title>Zenith Kandel — Developer & Security Researcher</title>
+    <meta name="is-agentic-site-type" content="content" />
+    <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1214" media="(prefers-color-scheme: dark)" />
 
     <link rel="canonical" href="https://zenithkandel.com.np/" />
+    <link rel="alternate" type="text/markdown" href="https://zenithkandel.com.np/index.md" title="Markdown version" />
+    <link rel="alternate" type="application/atom+xml" href="https://zenithkandel.com.np/feed.xml" title="Zenith Kandel, Projects and Security Research" />
+    <link rel="describedby" type="text/markdown" href="https://zenithkandel.com.np/llms.txt" />
+    <link rel="api-catalog" type="application/linkset+json" href="https://zenithkandel.com.np/.well-known/api-catalog" />
 
-    <!-- Preload key visual assets for loading performance -->
-    <link rel="preload" href="assets/svg/cursors/arrow.svg" as="image" />
-    <link rel="preload" href="assets/svg/cursors/pointer.svg" as="image" />
-    <link rel="preload" href="assets/svg/cursors/text.svg" as="image" />
-    <link rel="preload" href="assets/images/me-with-transparent-background.jpg" as="image" />
+    <!-- IndieWeb identity verification -->
+    <link rel="me" href="https://github.com/zenithkandel" />
+    <link rel="me" href="https://www.linkedin.com/in/zenithkandel" />
+    <link rel="me" href="https://instagram.com/kandel.zenith" />
+    <link rel="me" href="mailto:zenithkandel0@gmail.com" />
 
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Zenith Kandel" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zenithkandel.com.np/" />
+    <meta property="og:title" content="Zenith Kandel, Developer and Security Researcher" />
+    <meta
+      property="og:description"
+      content="Full-stack developer, security researcher, and builder of civic tools and off-grid hardware in Kathmandu, Nepal."
+    />
+    <meta property="og:image" content="https://zenithkandel.com.np/assets/images/zenith-kandel-og.jpg" />
+    <meta property="og:image:secure_url" content="https://zenithkandel.com.np/assets/images/zenith-kandel-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Zenith Kandel, full-stack developer and security researcher from Kathmandu, Nepal"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zenith Kandel, Developer and Security Researcher" />
+    <meta
+      name="twitter:description"
+      content="Full-stack developer, security researcher, and builder of civic tools and off-grid hardware in Kathmandu, Nepal."
+    />
+    <meta name="twitter:image" content="https://zenithkandel.com.np/assets/images/zenith-kandel-og.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Zenith Kandel, full-stack developer and security researcher from Kathmandu, Nepal"
+    />
+
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="assets/icons/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Preload LCP portrait -->
+    <link rel="preload" as="image" href="assets/images/zenith-kandel-portrait.webp" fetchpriority="high" />
+
+    <!-- Fonts: Rethink Sans (display), IBM Plex Sans (body), JetBrains Mono (code & clock figures) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Rethink+Sans:wght@700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- JSON-LD Structured Data Schema -->
+    <!-- Connected Entity & Rich Results Schema (@graph) -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Zenith Kandel",
-      "jobTitle": "Full Stack Developer & Cybersecurity Researcher",
-      "url": "https://zenithkandel.com.np",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Kathmandu",
-        "addressCountry": "NP"
-      },
-      "sameAs": [
-        "https://github.com/zenithkandel",
-        "https://www.linkedin.com/in/zenithkandel",
-        "https://instagram.com/kandel.zenith"
-      ],
-      "knowsAbout": [
-        "Full Stack Development",
-        "Cybersecurity Research",
-        "Vulnerability Disclosure",
-        "IoT & Hardware Design"
-      ]
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://zenithkandel.com.np/#website",
+                "url": "https://zenithkandel.com.np/",
+                "name": "Zenith Kandel",
+                "alternateName": [
+                    "ZK",
+                    "Zenith Kandel Portfolio"
+                ],
+                "description": "Portfolio of Zenith Kandel, full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal.",
+                "inLanguage": "en",
+                "publisher": {
+                    "@id": "https://zenithkandel.com.np/#person"
+                }
+            },
+            {
+                "@type": "ImageObject",
+                "@id": "https://zenithkandel.com.np/#portrait",
+                "url": "https://zenithkandel.com.np/assets/images/zenith-kandel-portrait.webp",
+                "contentUrl": "https://zenithkandel.com.np/assets/images/zenith-kandel-portrait.webp",
+                "encodingFormat": "image/webp",
+                "width": 960,
+                "height": 806,
+                "caption": "Halftone portrait of Zenith Kandel",
+                "representativeOfPage": true,
+                "creator": {
+                    "@id": "https://zenithkandel.com.np/#person"
+                },
+                "creditText": "Zenith Kandel",
+                "copyrightNotice": "© 2026 Zenith Kandel"
+            },
+            {
+                "@type": "HighSchool",
+                "@id": "https://zenithkandel.com.np/#kmss",
+                "name": "Kathmandu Model Secondary School",
+                "alternateName": "KMSS Bagbazar",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Bagbazar",
+                    "addressLocality": "Kathmandu",
+                    "addressCountry": "NP"
+                }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://zenithkandel.com.np/#person",
+                "name": "Zenith Kandel",
+                "givenName": "Zenith",
+                "familyName": "Kandel",
+                "alternateName": [
+                    "zenithkandel",
+                    "ZK"
+                ],
+                "identifier": "zenithkandel",
+                "url": "https://zenithkandel.com.np/",
+                "mainEntityOfPage": {
+                    "@id": "https://zenithkandel.com.np/#webpage"
+                },
+                "image": {
+                    "@id": "https://zenithkandel.com.np/#portrait"
+                },
+                "description": "Full-stack developer, security researcher, and Grade 12 student in Kathmandu building civic web tools and off-grid hardware.",
+                "jobTitle": "Full-Stack Developer and Security Researcher",
+                "birthDate": "2009-05-12",
+                "email": "mailto:zenithkandel0@gmail.com",
+                "telephone": "+977-9806176120",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Kathmandu",
+                    "addressCountry": "NP"
+                },
+                "homeLocation": {
+                    "@type": "Place",
+                    "name": "Kathmandu, Nepal",
+                    "sameAs": "https://www.wikidata.org/wiki/Q3037",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Kathmandu",
+                        "addressCountry": "NP"
+                    }
+                },
+                "nationality": {
+                    "@type": "Country",
+                    "name": "Nepal",
+                    "sameAs": "https://www.wikidata.org/wiki/Q837"
+                },
+                "affiliation": {
+                    "@type": "Role",
+                    "affiliation": {
+                        "@id": "https://zenithkandel.com.np/#kmss"
+                    },
+                    "roleName": "Grade 12 Student",
+                    "startDate": "2024",
+                    "endDate": "2026"
+                },
+                "hasOccupation": [
+                    {
+                        "@type": "Occupation",
+                        "name": "Full-Stack Developer",
+                        "occupationLocation": {
+                            "@type": "City",
+                            "name": "Kathmandu",
+                            "sameAs": "https://www.wikidata.org/wiki/Q3037"
+                        },
+                        "skills": "HTML5, CSS3, JavaScript, PHP, Node.js, REST APIs, MySQL, MongoDB, React, Express"
+                    },
+                    {
+                        "@type": "Occupation",
+                        "name": "Cybersecurity Researcher",
+                        "occupationLocation": {
+                            "@type": "City",
+                            "name": "Kathmandu",
+                            "sameAs": "https://www.wikidata.org/wiki/Q3037"
+                        },
+                        "skills": "Burp Suite, Recon and Fuzzing, Vulnerability Research, Responsible Disclosure"
+                    }
+                ],
+                "knowsAbout": [
+                    {
+                        "@type": "Thing",
+                        "name": "Web development",
+                        "sameAs": [
+                            "https://www.wikidata.org/wiki/Q386275",
+                            "https://en.wikipedia.org/wiki/Web_development"
+                        ]
+                    },
+                    {
+                        "@type": "Thing",
+                        "name": "Computer security",
+                        "sameAs": [
+                            "https://www.wikidata.org/wiki/Q3510521",
+                            "https://en.wikipedia.org/wiki/Computer_security"
+                        ]
+                    },
+                    {
+                        "@type": "Thing",
+                        "name": "Vulnerability disclosure",
+                        "sameAs": "https://en.wikipedia.org/wiki/Vulnerability_disclosure"
+                    },
+                    {
+                        "@type": "Thing",
+                        "name": "Internet of things",
+                        "sameAs": [
+                            "https://www.wikidata.org/wiki/Q251212",
+                            "https://en.wikipedia.org/wiki/Internet_of_things"
+                        ]
+                    },
+                    {
+                        "@type": "Thing",
+                        "name": "Civic technology",
+                        "sameAs": [
+                            "https://www.wikidata.org/wiki/Q17386807",
+                            "https://en.wikipedia.org/wiki/Civic_technology"
+                        ]
+                    },
+                    {
+                        "@type": "Thing",
+                        "name": "Embedded system",
+                        "sameAs": [
+                            "https://www.wikidata.org/wiki/Q193040",
+                            "https://en.wikipedia.org/wiki/Embedded_system"
+                        ]
+                    },
+                    {
+                        "@type": "Thing",
+                        "name": "Radio-frequency identification",
+                        "sameAs": [
+                            "https://www.wikidata.org/wiki/Q104954",
+                            "https://en.wikipedia.org/wiki/Radio-frequency_identification"
+                        ]
+                    },
+                    "PHP",
+                    "JavaScript",
+                    "MySQL",
+                    "MongoDB",
+                    "Node.js",
+                    "React",
+                    "Burp Suite",
+                    "Arduino"
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "collaborations and security disclosures",
+                    "email": "zenithkandel0@gmail.com",
+                    "telephone": "+977-9806176120",
+                    "availableLanguage": [
+                        "English",
+                        "Nepali"
+                    ]
+                },
+                "sameAs": [
+                    "https://github.com/zenithkandel",
+                    "https://www.linkedin.com/in/zenithkandel",
+                    "https://instagram.com/kandel.zenith"
+                ]
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://zenithkandel.com.np/#webpage",
+                "url": "https://zenithkandel.com.np/",
+                "name": "Zenith Kandel, Developer and Security Researcher",
+                "description": "Portfolio of Zenith Kandel, full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal.",
+                "inLanguage": "en",
+                "dateModified": "2026-11-29T00:00:00+05:45",
+                "isPartOf": {
+                    "@id": "https://zenithkandel.com.np/#website"
+                },
+                "mainEntity": {
+                    "@id": "https://zenithkandel.com.np/#person"
+                },
+                "about": {
+                    "@id": "https://zenithkandel.com.np/#person"
+                },
+                "primaryImageOfPage": {
+                    "@id": "https://zenithkandel.com.np/#portrait"
+                },
+                "hasPart": [
+                    {
+                        "@id": "https://zenithkandel.com.np/#featured-projects"
+                    }
+                ]
+            },
+            {
+                "@type": "ItemList",
+                "@id": "https://zenithkandel.com.np/#featured-projects",
+                "name": "Selected projects",
+                "url": "https://zenithkandel.com.np/#work",
+                "numberOfItems": 5,
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#sastomahango",
+                            "name": "Sastomahango",
+                            "description": "Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.",
+                            "programmingLanguage": [
+                                "PHP",
+                                "SQL"
+                            ],
+                            "keywords": "Civic Tech, PHP, MySQL, Crowdsourced data, Hackathon build, RESTful API",
+                            "dateCreated": "2024",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#sastomahango"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "item": {
+                            "@type": "CreativeWork",
+                            "@id": "https://zenithkandel.com.np/projects/#lifeline",
+                            "name": "Lifeline",
+                            "genre": "Hardware & IoT",
+                            "description": "Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.",
+                            "keywords": "RF modules, Arduino, Resilience tech, Field-tested, Sub-GHz",
+                            "dateCreated": "2024",
+                            "image": {
+                                "@type": "ImageObject",
+                                "url": "https://zenithkandel.com.np/assets/images/projects/lifeline-rf-emergency-beacon.webp",
+                                "contentUrl": "https://zenithkandel.com.np/assets/images/projects/lifeline-rf-emergency-beacon.webp",
+                                "width": 1000,
+                                "height": 1184,
+                                "creator": {
+                                    "@id": "https://zenithkandel.com.np/#person"
+                                },
+                                "creditText": "Zenith Kandel"
+                            },
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#lifeline"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#sawari",
+                            "name": "Sawari",
+                            "description": "Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.",
+                            "programmingLanguage": "JavaScript",
+                            "keywords": "Transit, JavaScript, Routing logic, Kathmandu transit, Leaflet Maps",
+                            "dateCreated": "2025",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#sawari"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 4,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#agropan",
+                            "name": "AgroPan",
+                            "description": "Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.",
+                            "keywords": "Hardware & IoT, ESP series, Sensors, Precision agriculture, Field prototype, IoT",
+                            "dateCreated": "2024",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#agropan"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 5,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#edutrackpro",
+                            "name": "Edu Track Pro",
+                            "description": "RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.",
+                            "programmingLanguage": [
+                                "PHP",
+                                "SQL"
+                            ],
+                            "keywords": "EdTech, RFID, PHP, MySQL, EdTech, School pilot",
+                            "dateCreated": "2025",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#edutrackpro"
+                        }
+                    }
+                ]
+            }
+        ]
     }
     </script>
 
@@ -74,54 +438,17 @@
     <link rel="stylesheet" href="assets/css/hero.css" />
     <link rel="stylesheet" href="assets/css/sections.css" />
     <link rel="stylesheet" href="assets/css/footer.css" />
-    <link rel="stylesheet" href="assets/css/svg-art.css" />
     <link rel="stylesheet" href="assets/css/animations.css" />
     <link rel="stylesheet" href="assets/css/life.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000d10'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,sans-serif' font-size='18' font-weight='800' fill='%23ffffff'%3EZ%3C/text%3E%3C/svg%3E"
-    />
   </head>
-  <body data-smooth-scroll>
-    <!-- Custom cursor (macOS-style) -->
-    <div class="cursor" id="cursor" aria-hidden="true">
-      <img
-        class="cursor__arrow"
-        data-cursor="arrow"
-        src="assets/svg/cursors/arrow.svg"
-        alt=""
-        draggable="false"
-      />
-      <img
-        class="cursor__pointer"
-        data-cursor="pointer"
-        src="assets/svg/cursors/pointer.svg"
-        alt=""
-        draggable="false"
-      />
-      <img
-        class="cursor__text"
-        data-cursor="text"
-        src="assets/svg/cursors/text.svg"
-        alt=""
-        draggable="false"
-      />
-    </div>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Page loader -->
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader__inner">
-        <div class="loader__bar"><span></span></div>
-        <span class="loader__text">LOADING · KTM / NP</span>
-      </div>
-    </div>
-
-    <!-- ============ NAVIGATION ============ -->
+    <!-- Navigation -->
     <header class="nav" id="nav">
       <div class="nav__inner">
-        <a href="#top" class="nav__brand" aria-label="Zenith Kandel — Home">
+        <a href="#top" class="nav__brand" aria-label="Zenith Kandel, Home">
           <span class="nav__mark" aria-hidden="true">ZK</span>
           <span class="nav__word">Zenith Kandel</span>
         </a>
@@ -136,22 +463,23 @@
 
         <div class="nav__actions">
           <button
+            type="button"
             class="theme-toggle"
             id="themeToggle"
-            aria-label="Toggle theme"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
           >
-            <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-            <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+            <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
           </button>
 
-          <a href="#contact" class="nav__cta">
-            <span>Hire / Collab</span>
-          </a>
+          <a href="projects/" class="nav__cta">Projects</a>
 
           <button
+            type="button"
             class="nav__menu"
             id="navMenu"
-            aria-label="Open menu"
+            aria-label="Open navigation menu"
             aria-expanded="false"
             aria-controls="mobileMenu"
           >
@@ -163,461 +491,382 @@
 
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <nav class="mobile-menu__nav" aria-label="Mobile">
-        <a href="#about" class="mobile-menu__link">01 — About</a>
-        <a href="#work" class="mobile-menu__link">02 — Work</a>
-        <a href="#stack" class="mobile-menu__link">03 — Stack</a>
-        <a href="#research" class="mobile-menu__link">04 — Research</a>
-        <a href="#contact" class="mobile-menu__link">05 — Contact</a>
+        <a href="#about" class="mobile-menu__link">About</a>
+        <a href="#work" class="mobile-menu__link">Work</a>
+        <a href="#stack" class="mobile-menu__link">Stack</a>
+        <a href="#research" class="mobile-menu__link">Research</a>
+        <a href="projects/" class="mobile-menu__link">Projects Archive</a>
+        <a href="cv.html" class="mobile-menu__link">Curriculum Vitae</a>
+        <a href="#contact" class="mobile-menu__link">Contact</a>
       </nav>
     </div>
 
-    <main>
-      <!-- ============ HERO · WHITE ============ -->
-      <section class="hero" id="top">
-        <div class="hero__bg" aria-hidden="true">
-          <div class="hero__dots" data-parallax="0.15" data-mouse-depth="-15"></div>
-        </div>
-
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero surface--light" id="top">
         <div class="hero__inner">
           <div class="hero__top">
-            <span class="hero__chip">
-              <span class="hero__chip-dot" aria-hidden="true"></span>
-              Available for hackathons, builds, and disclosures
-            </span>
+            <span class="hero__chip">Open for hackathons, engineering builds, and security disclosures</span>
             <div class="hero__top-right">
-              <span class="hero__loc">KTM / NP · 27.7172° N</span>
-              <span class="hero__clock" aria-label="Current time in Kathmandu" aria-live="polite"><span data-clock-time>--:--:--</span></span>
+              <span class="hero__loc">Kathmandu, Nepal</span>
+              <span class="hero__clock" aria-label="Current time in Kathmandu">Local time <span class="hero__clock-time" data-clock-time>--:--:--</span></span>
             </div>
           </div>
 
           <div class="hero__main">
             <div class="hero__bottom">
               <div class="hero__bottom-left">
-                <h1 class="hero__display" data-parallax="-0.03" data-mouse-depth="10">
-                  <span class="hero__line" data-text="Zenith">Zenith</span>
-                  <span
-                    class="hero__line hero__line--accent"
-                    data-text="Kandel."
-                    >Kandel<span class="hero__period">.</span></span
-                  >
+                <h1 class="hero__display">
+                  <span class="hero__line">Zenith</span>
+                  <span class="hero__line">Kandel</span>
                 </h1>
 
-                <p class="hero__sub" data-parallax="-0.015" data-mouse-depth="6">
-                  Developer. Security researcher. Builder of civic tools and
-                  off-grid hardware. Seventeen years old, based in Kathmandu,
-                  shipping from a quiet room.
+                <p class="hero__sub">
+                  Full-stack developer and security researcher in Kathmandu building civic software and hardware.
                 </p>
 
-                <div class="hero__cta" data-parallax="-0.01" data-mouse-depth="8">
+                <div class="hero__cta">
                   <a href="cv.html" class="btn btn--primary">
-                    <span>View Curriculum Vitae</span>
-                    <svg
-                      class="btn__icon"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="square"
-                      aria-hidden="true"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <path d="M14 2v6h6" />
-                      <path d="M16 13H8M16 17H8M10 9H8" />
-                    </svg>
+                    <span>View CV</span>
                   </a>
-                  <a href="#contact" class="btn btn--ghost-dark">
-                    <span>Get in touch</span>
+                  <a href="#contact" class="btn btn--quiet">
+                    <span>Contact</span>
                   </a>
                 </div>
               </div>
 
-              <div class="hero__portrait" data-parallax="0.05" data-mouse-depth="18">
+              <div class="hero__portrait">
                 <div class="hero__portrait-frame">
                   <img
-                    src="assets/images/me-with-transparent-background.jpg"
-                    alt="Zenith Kandel"
+                    src="assets/images/zenith-kandel-portrait.webp"
+                    alt="Halftone portrait of Zenith Kandel"
                     class="hero__portrait-img"
+                    width="960"
+                    height="806"
                     fetchpriority="high"
+                    decoding="sync"
                   />
-                  <span class="hero__portrait-cap">
-                    <span
-                      class="hero__portrait-cap-dot"
-                      aria-hidden="true"
-                    ></span>
-                    <span>PORTRAIT · 2026</span>
-                  </span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="hero__foot">
-            <div class="hero__meta" data-parallax="0.02" data-mouse-depth="5">
-              <span>Born <em>May 12, 2009</em></span>
-              <span class="hero__meta-sep" aria-hidden="true"></span>
-              <span>Grade 12 · KMSS Bagbazar</span>
-            </div>
-            <div class="hero__scroll" aria-hidden="true" data-parallax="0.02" data-mouse-depth="5">
-              <span>Scroll</span>
-              <svg width="10" height="14" viewBox="0 0 10 14" fill="none">
-                <path
-                  d="M5 1V12M1 8L5 12L9 8"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  stroke-linecap="square"
-                />
-              </svg>
+            <div class="hero__meta">
+              <span class="hero__meta-item">Born <strong><time datetime="2009-05-12">May 12, 2009</time></strong></span>
+              <span class="hero__meta-item">Education <strong>Grade 12, KMSS Bagbazar</strong></span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============ MARQUEE STRIP ============ -->
-      <div class="marquee surface surface--light" aria-hidden="true">
-        <div class="marquee__track">
-          <div class="marquee__group">
-            <span>DEVELOPER</span><span class="marquee__dot"></span>
-            <span>SECURITY RESEARCHER</span><span class="marquee__dot"></span>
-            <span>BUILDER</span><span class="marquee__dot"></span>
-            <span>HACKATHON WINNER</span><span class="marquee__dot"></span>
-            <span>KATHMANDU · NP</span><span class="marquee__dot"></span>
-            <span>SINCE 2009</span><span class="marquee__dot"></span>
-          </div>
-          <div class="marquee__group" aria-hidden="true">
-            <span>DEVELOPER</span><span class="marquee__dot"></span>
-            <span>SECURITY RESEARCHER</span><span class="marquee__dot"></span>
-            <span>BUILDER</span><span class="marquee__dot"></span>
-            <span>HACKATHON WINNER</span><span class="marquee__dot"></span>
-            <span>KATHMANDU · NP</span><span class="marquee__dot"></span>
-            <span>SINCE 2009</span><span class="marquee__dot"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============ ABOUT · OBSIDIAN ============ -->
+      <!-- About -->
       <section class="surface surface--dark" id="about">
         <div class="section">
           <div class="section__head">
-            <div class="section__head-left">
-              <span class="section__index">01 — About</span>
-              <h2 class="section__title" data-reveal data-parallax="-0.02" data-mouse-depth="8">
-                <span class="reveal-line"
-                  ><span data-text="A high schooler"
-                    >A high schooler</span
-                  ></span
-                >
-                <span class="reveal-line"
-                  ><span data-text="building at the"
-                    >building at the</span
-                  ></span
-                >
-                <span class="reveal-line"
-                  ><span data-text="edge of curiosity."
-                    >edge of curiosity.</span
-                  ></span
-                >
-              </h2>
-            </div>
+            <h2 class="section__title" data-reveal>Building web tools and hardware in Kathmandu</h2>
           </div>
 
-          <div class="section__body section__body--dark">
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              I started writing HTML in 2020. The world had gone quiet —
-              lockdowns, closed schools, an entire childhood paused — and I
-              opened a YouTube tab and taught myself what
-              <code>&lt;html&gt;</code> did. I haven't stopped since.
+          <div class="section__body">
+            <p data-reveal>
+              I started writing HTML in 2020 during the COVID-19 lockdowns, teaching myself the fundamentals from YouTube tutorials.
             </p>
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              By grade nine I was building crowd-sourced civic tools. By grade
-              eleven I was reporting security flaws to a national news
-              broadcaster. Now I'm in grade twelve, learning the MERN stack, and
-              breaking applications to understand how they think.
+            <p data-reveal>
+              By grade nine I was building crowdsourced civic tools. By grade eleven I was reporting security vulnerabilities to a national news broadcaster. Now in grade twelve, I am learning the MERN stack and testing live web applications to see how they break.
             </p>
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              I compete in hackathons. I win some. I learn from all of them. I
-              care about three things: shipped products, clean code, and the
-              human on the other end of the screen.
+            <p data-reveal>
+              I build for hackathons and school exhibitions, focusing on software and hardware that ship and hold up under real use.
             </p>
           </div>
 
           <div class="feature-grid">
-            <article class="feature" data-reveal data-parallax="0.02" data-mouse-depth="10" data-hover-lift="-6">
-              <span class="feature__num" data-counter="80">80+</span>
+            <article class="feature" data-reveal>
+              <span class="feature__num" data-counter="111">111+</span>
               <h3 class="feature__title">Public repos</h3>
-              <p class="feature__desc">
-                A strong GitHub profile with experiments, builds, and unfinished
-                things I'm not afraid to ship anyway.
-              </p>
+              <p class="feature__desc">Open-source repositories on GitHub covering web experiments, utilities, and hackathon builds.</p>
               <span class="feature__foot">github.com/zenithkandel</span>
             </article>
-
-            <article class="feature" data-reveal data-parallax="0.04" data-mouse-depth="14" data-hover-lift="-6">
-              <span class="feature__num" data-counter="05">05</span>
+            <article class="feature" data-reveal>
+              <span class="feature__num" data-counter="5">05</span>
               <h3 class="feature__title">Hackathon builds</h3>
-              <p class="feature__desc">
-                Selected projects in civic tech, IoT, transit, agriculture, and
-                education — all demoed to live judges.
-              </p>
-              <span class="feature__foot">2024 → 2025</span>
+              <p class="feature__desc">Shipped builds in civic tech, off-grid RF, Kathmandu transit, agriculture IoT, and school attendance.</p>
+              <span class="feature__foot">2024 to 2025</span>
             </article>
-
-            <article class="feature" data-reveal data-parallax="0.01" data-mouse-depth="8" data-hover-lift="-6">
-              <span class="feature__num" data-counter="02">02</span>
+            <article class="feature" data-reveal>
+              <span class="feature__num" data-counter="2">02</span>
               <h3 class="feature__title">Disclosed bugs</h3>
-              <p class="feature__desc">
-                Responsible disclosures at Kantipur Television and Monkeytype —
-                both reported, both patched upstream.
-              </p>
-              <span class="feature__foot">Vuln research</span>
+              <p class="feature__desc">Responsible security disclosures reported to Kantipur Television and Monkeytype, both patched upstream.</p>
+              <span class="feature__foot">Vulnerability research</span>
             </article>
-
-            <article class="feature" data-reveal data-parallax="0.03" data-mouse-depth="12" data-hover-lift="-6">
-              <span class="feature__num" data-counter="17">17</span>
-              <h3 class="feature__title">Years of curiosity</h3>
-              <p class="feature__desc">
-                Born May 12, 2009. Currently finishing grade twelve at KMSS
-                Bagbazar, Kathmandu, Nepal.
-              </p>
-              <span class="feature__foot">Still learning</span>
+            <article class="feature" data-reveal>
+              <span class="feature__num">2009</span>
+              <h3 class="feature__title">Kathmandu native</h3>
+              <p class="feature__desc">Born May 12, 2009. Currently finishing Grade 12 at Kathmandu Model Secondary School, Bagbazar.</p>
+              <span class="feature__foot">KMSS Bagbazar</span>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ WORK · WHITE ============ -->
-      <section
-        class="surface surface--light horizontal-scroll-section"
-        id="work"
-      >
+      <!-- Work -->
+      <section class="surface surface--light horizontal-scroll-section" id="work">
         <div class="section">
           <div class="section__head">
-            <div class="section__head-left">
-              <span class="section__index section__index--dark"
-                >02 — Work</span
-              >
-              <h2 class="section__title section__title--dark" data-reveal data-parallax="-0.02" data-mouse-depth="8">
-                Selected<br />
-                projects.
-              </h2>
-            </div>
-            <div
-              class="section__art section__art--right"
-              data-parallax="0.06"
-              data-mouse-depth="22"
-            >
-              <img src="assets/svg/emblems/work.svg" alt="" />
-            </div>
+            <h2 class="section__title" data-reveal>Selected projects</h2>
           </div>
 
-          <div class="section__body section__body--dark">
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              Five projects. Each one was built for a real problem, demoed in
-              front of judges, and pushed past the prototype stage. They live
-              in hackathon halls and school exhibitions — not in tutorial
-              folders.
+          <div class="section__body">
+            <p data-reveal>
+              Five projects built for local problems in Nepal and demoed live at hackathons and school exhibitions.
             </p>
           </div>
         </div>
 
         <div class="horizontal-scroll-sticky">
           <div class="horizontal-scroll-track">
-              <ol class="project-list" role="list">
-                <li class="project" data-reveal>
-                  <div class="project__art" data-mouse-depth="12">
-                    <img src="assets/svg/projects/sastomahango.svg" alt="" />
+            <ol class="project-list">
+              <li class="project" data-reveal>
+                <div class="project__top">
+                  <span class="project__num">01</span>
+                  <span class="project__year">2024</span>
+                </div>
+                <div class="project__art">
+                  <img src="assets/svg/projects/sastomahango.svg" alt="" width="200" height="200" loading="lazy" />
+                </div>
+                <div class="project__main">
+                  <div class="project__head">
+                    <span class="project__tag">Civic tech, Web</span>
+                    <h3 class="project__title">Sastomahango</h3>
                   </div>
-                  <div class="project__num">01</div>
-                  <div class="project__main" data-mouse-depth="6">
-                    <div class="project__head">
-                      <h3 class="project__title">Sastomahango</h3>
-                      <span class="project__tag">Civic Tech · Web</span>
-                    </div>
-                    <p class="project__desc">
-                      A crowd-sourced price index for everyday goods. Users
-                      report what they paid, the system aggregates prices by
-                      locality, and shoppers see whether they're about to get
-                      scammed at the bazaar. Built to fight the opacity of
-                      Kathmandu's informal markets.
-                    </p>
-                    <div class="project__chips">
-                      <span>PHP</span><span>MySQL</span
-                      ><span>Crowdsourced data</span
-                      ><span>Hackathon build</span>
-                    </div>
+                  <p class="project__desc">
+                    Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.
+                  </p>
+                  <div class="project__chips">
+                    <span>PHP</span><span>MySQL</span><span>Crowdsourced data</span><span>Hackathon build</span>
                   </div>
-                  <div class="project__year">2024</div>
-                </li>
-
-                <li class="project" data-reveal>
-                  <div class="project__art" data-mouse-depth="12">
-                    <img src="assets/svg/projects/lifeline.svg" alt="" />
+                </div>
+                <div class="project__footer">
+                  <a href="projects/#sastomahango" class="project__cta-link">
+                    <span>View project specs</span>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke-linecap="square" /></svg>
+                  </a>
+                </div>
+              </li>
+              <li class="project" data-reveal>
+                <div class="project__top">
+                  <span class="project__num">02</span>
+                  <span class="project__year">2024</span>
+                </div>
+                <div class="project__art">
+                  <img src="assets/images/projects/lifeline-rf-emergency-beacon.webp" alt="Lifeline hardware prototype and unit" width="1000" height="1184" loading="lazy" />
+                </div>
+                <div class="project__main">
+                  <div class="project__head">
+                    <span class="project__tag">Hardware, Off-grid</span>
+                    <h3 class="project__title">Lifeline</h3>
                   </div>
-                  <div class="project__num">02</div>
-                  <div class="project__main" data-mouse-depth="6">
-                    <div class="project__head">
-                      <h3 class="project__title">Lifeline</h3>
-                      <span class="project__tag">Hardware · Off-Grid</span>
-                    </div>
-                    <p class="project__desc">
-                      An off-grid, RF-based emergency signal system. When
-                      there's no cellular coverage — landslides, remote valleys,
-                      the post-quake window — Lifeline transmits short distress
-                      beacons across radio so a receiver in a populated area can
-                      relay them to first responders.
-                    </p>
-                    <div class="project__chips">
-                      <span>RF modules</span><span>Arduino</span
-                      ><span>Resilience tech</span><span>Field-tested</span>
-                    </div>
+                  <p class="project__desc">
+                    Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.
+                  </p>
+                  <div class="project__chips">
+                    <span>RF modules</span><span>Arduino</span><span>Resilience tech</span><span>Field-tested</span>
                   </div>
-                  <div class="project__year">2024</div>
-                </li>
-
-                <li class="project" data-reveal>
-                  <div class="project__art" data-mouse-depth="12">
-                    <img src="assets/svg/projects/sawari.svg" alt="" />
+                </div>
+                <div class="project__footer">
+                  <a href="projects/#lifeline" class="project__cta-link">
+                    <span>View project specs</span>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke-linecap="square" /></svg>
+                  </a>
+                </div>
+              </li>
+              <li class="project" data-reveal>
+                <div class="project__top">
+                  <span class="project__num">03</span>
+                  <span class="project__year">2025</span>
+                </div>
+                <div class="project__art">
+                  <img src="assets/svg/projects/sawari.svg" alt="" width="200" height="200" loading="lazy" />
+                </div>
+                <div class="project__main">
+                  <div class="project__head">
+                    <span class="project__tag">Transit, Web app</span>
+                    <h3 class="project__title">Sawari</h3>
                   </div>
-                  <div class="project__num">03</div>
-                  <div class="project__main" data-mouse-depth="6">
-                    <div class="project__head">
-                      <h3 class="project__title">Sawari</h3>
-                      <span class="project__tag">Transit · Web App</span>
-                    </div>
-                    <p class="project__desc">
-                      A complete public transport companion for Kathmandu. Enter
-                      where you are, enter where you want to go, and Sawari
-                      hands you the full walkthrough — the bus, the route, the
-                      fare, the road condition, the ETA. Built around the city's
-                      actual, chaotic network.
-                    </p>
-                    <div class="project__chips">
-                      <span>JavaScript</span><span>Routing logic</span
-                      ><span>Kathmandu transit</span><span>Live demo</span>
-                    </div>
+                  <p class="project__desc">
+                    Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.
+                  </p>
+                  <div class="project__chips">
+                    <span>JavaScript</span><span>Routing logic</span><span>Kathmandu transit</span><span>Leaflet Maps</span>
                   </div>
-                  <div class="project__year">2025</div>
-                </li>
-
-                <li class="project" data-reveal>
-                  <div class="project__art" data-mouse-depth="12">
-                    <img src="assets/svg/projects/agropan.svg" alt="" />
+                </div>
+                <div class="project__footer">
+                  <a href="projects/#sawari" class="project__cta-link">
+                    <span>View project specs</span>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke-linecap="square" /></svg>
+                  </a>
+                </div>
+              </li>
+              <li class="project" data-reveal>
+                <div class="project__top">
+                  <span class="project__num">04</span>
+                  <span class="project__year">2024</span>
+                </div>
+                <div class="project__art">
+                  <img src="assets/svg/projects/agropan.svg" alt="" width="200" height="200" loading="lazy" />
+                </div>
+                <div class="project__main">
+                  <div class="project__head">
+                    <span class="project__tag">IoT, Agriculture</span>
+                    <h3 class="project__title">AgroPan</h3>
                   </div>
-                  <div class="project__num">04</div>
-                  <div class="project__main" data-mouse-depth="6">
-                    <div class="project__head">
-                      <h3 class="project__title">AgroPan</h3>
-                      <span class="project__tag">IoT · Agriculture</span>
-                    </div>
-                    <p class="project__desc">
-                      A soil monitoring and crop recommendation rig. Sensor
-                      arrays measure moisture, pH, and nutrients in the field;
-                      AgroPan returns a crop recommendation tailored to what's
-                      actually in the ground — not what the seed shop is
-                      selling.
-                    </p>
-                    <div class="project__chips">
-                      <span>ESP series</span><span>Sensors</span
-                      ><span>Precision agriculture</span
-                      ><span>Field prototype</span>
-                    </div>
+                  <p class="project__desc">
+                    Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.
+                  </p>
+                  <div class="project__chips">
+                    <span>ESP series</span><span>Sensors</span><span>Precision agriculture</span><span>Field prototype</span>
                   </div>
-                  <div class="project__year">2024</div>
-                </li>
-
-                <li class="project" data-reveal>
-                  <div class="project__art" data-mouse-depth="12">
-                    <img src="assets/svg/projects/edutrackpro.svg" alt="" />
+                </div>
+                <div class="project__footer">
+                  <a href="projects/#agropan" class="project__cta-link">
+                    <span>View project specs</span>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke-linecap="square" /></svg>
+                  </a>
+                </div>
+              </li>
+              <li class="project" data-reveal>
+                <div class="project__top">
+                  <span class="project__num">05</span>
+                  <span class="project__year">2025</span>
+                </div>
+                <div class="project__art">
+                  <img src="assets/svg/projects/edutrackpro.svg" alt="" width="200" height="200" loading="lazy" />
+                </div>
+                <div class="project__main">
+                  <div class="project__head">
+                    <span class="project__tag">RFID, EdTech</span>
+                    <h3 class="project__title">Edu Track Pro</h3>
                   </div>
-                  <div class="project__num">05</div>
-                  <div class="project__main" data-mouse-depth="6">
-                    <div class="project__head">
-                      <h3 class="project__title">Edu Track Pro</h3>
-                      <span class="project__tag">RFID · EdTech</span>
-                    </div>
-                    <p class="project__desc">
-                      A smart attendance system for Nepali schools. Every
-                      student taps their ID card on an RFID reader at the gate,
-                      attendance is logged instantly, and class teachers see
-                      who's actually in the room. Built to replace the paper
-                      register that's still standard here.
-                    </p>
-                    <div class="project__chips">
-                      <span>RFID</span><span>PHP</span><span>EdTech</span
-                      ><span>School pilot</span>
-                    </div>
+                  <p class="project__desc">
+                    RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.
+                  </p>
+                  <div class="project__chips">
+                    <span>RFID</span><span>PHP</span><span>MySQL</span><span>EdTech</span>
                   </div>
-                  <div class="project__year">2025</div>
-                </li>
-
-                <li class="project project--view-all" data-reveal>
-                  <a href="projects/index.html" class="project__view-all-link" aria-label="View all projects in archive">
-                    <div class="project__art project__art--archive" data-mouse-depth="12">
-                      <div class="project__archive-badge">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="3" width="7" height="7"></rect>
-                          <rect x="14" y="3" width="7" height="7"></rect>
-                          <rect x="14" y="14" width="7" height="7"></rect>
-                          <rect x="3" y="14" width="7" height="7"></rect>
-                        </svg>
-                      </div>
-                    </div>
-                    <div class="project__num">00</div>
-                    <div class="project__main" data-mouse-depth="6">
-                      <div class="project__head">
-                        <h3 class="project__title">All Projects<br><span class="project__title-sub">&amp; Archive</span></h3>
-                        <span class="project__tag project__tag--accent">Complete Catalogue</span>
-                      </div>
-                      <p class="project__desc">
-                        Explore all 15+ civic builds, disaster hardware, transit tools, open-source repos, and security disclosures.
-                      </p>
-                      <div class="project__chips">
-                        <span>Search &amp; Filter</span>
-                        <span>Case Studies</span>
-                        <span>Full Specs</span>
-                      </div>
-                    </div>
-                    <div class="project__view-all-action">
-                      <span>Open Archive</span>
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                </div>
+                <div class="project__footer">
+                  <a href="projects/#edutrackpro" class="project__cta-link">
+                    <span>View project specs</span>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" stroke-linecap="square" /></svg>
+                  </a>
+                </div>
+              </li>
+              <li class="project project--view-all" data-reveal>
+                <a href="projects/" class="project__view-all-link" aria-label="Open full projects and security disclosures archive">
+                  <div class="project__top">
+                    <span class="project__num">06</span>
+                    <span class="project__year">Archive</span>
+                  </div>
+                  <div class="project__art project__art--archive">
+                    <div class="project__archive-badge">
+                      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
                       </svg>
                     </div>
-                  </a>
-                </li>
-              </ol>
-            </div>
+                  </div>
+                  <div class="project__main">
+                    <div class="project__head">
+                      <span class="project__tag project__tag--accent">Full archive</span>
+                      <h3 class="project__title">All projects</h3>
+                    </div>
+                    <p class="project__desc">
+                      Browse hardware prototypes, hackathon builds, and responsible security disclosures with architecture notes.
+                    </p>
+                    <div class="project__chips">
+                      <span>Hardware and IoT</span>
+                      <span>Civic tech</span>
+                      <span>Web apps</span>
+                      <span>Security</span>
+                    </div>
+                  </div>
+                  <div class="project__view-all-action">
+                    <span>Open projects archive</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </a>
+              </li>
+            </ol>
           </div>
+        </div>
+
+        <div class="work-summary">
+          <details class="work-summary__details">
+            <summary class="work-summary__toggle">Compare all projects in table view</summary>
+            <table class="work-table">
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">Year</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Core stack</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Project"><a href="projects/#sastomahango">Sastomahango</a></td>
+                  <td data-label="Year" class="work-table__year">2024</td>
+                  <td data-label="Domain">Civic tech, Web</td>
+                  <td data-label="Core stack">PHP, MySQL, Crowdsourced data</td>
+                </tr>
+                <tr>
+                  <td data-label="Project"><a href="projects/#lifeline">Lifeline</a></td>
+                  <td data-label="Year" class="work-table__year">2024</td>
+                  <td data-label="Domain">Hardware, Off-grid</td>
+                  <td data-label="Core stack">RF modules, Arduino, Resilience tech</td>
+                </tr>
+                <tr>
+                  <td data-label="Project"><a href="projects/#sawari">Sawari</a></td>
+                  <td data-label="Year" class="work-table__year">2025</td>
+                  <td data-label="Domain">Transit, Web app</td>
+                  <td data-label="Core stack">JavaScript, Routing logic, Kathmandu transit</td>
+                </tr>
+                <tr>
+                  <td data-label="Project"><a href="projects/#agropan">AgroPan</a></td>
+                  <td data-label="Year" class="work-table__year">2024</td>
+                  <td data-label="Domain">IoT, Agriculture</td>
+                  <td data-label="Core stack">ESP series, Sensors, Precision agriculture</td>
+                </tr>
+                <tr>
+                  <td data-label="Project"><a href="projects/#edutrackpro">Edu Track Pro</a></td>
+                  <td data-label="Year" class="work-table__year">2025</td>
+                  <td data-label="Domain">RFID, EdTech</td>
+                  <td data-label="Core stack">RFID, PHP, MySQL</td>
+                </tr>
+                            </tbody>
+            </table>
+          </details>
+        </div>
       </section>
 
-      <!-- ============ STACK · OBSIDIAN ============ -->
+      <!-- Stack -->
       <section class="surface surface--dark" id="stack">
         <div class="section">
           <div class="section__head">
-            <div class="section__head-left">
-              <span class="section__index">03 — Stack</span>
-              <h2 class="section__title" data-reveal data-parallax="-0.02" data-mouse-depth="8">
-                Tools I<br />
-                work with.
-              </h2>
-            </div>
-            <div class="section__art" data-parallax="0.05" data-mouse-depth="20">
-              <img src="assets/svg/emblems/stack.svg" alt="" />
-            </div>
+            <h2 class="section__title" data-reveal>Tools I work with</h2>
           </div>
 
-          <div class="section__body section__body--dark">
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              I started with the boring fundamentals and I still respect them.
-              The list grows on purpose — only when something earns its place in
-              a real project.
+          <div class="section__body">
+            <p data-reveal>
+              Core fundamentals first. New tools enter the stack only when a real project calls for them.
             </p>
           </div>
 
           <div class="stack-list">
-            <div class="stack-row" data-reveal data-parallax="0.01" data-mouse-depth="6">
-              <span class="stack-row__num">01</span>
+            <div class="stack-row" data-reveal>
               <h3 class="stack-row__label">Frontend</h3>
               <ul class="stack-row__tools">
                 <li>HTML5</li>
@@ -625,9 +874,7 @@
                 <li>JavaScript</li>
               </ul>
             </div>
-
-            <div class="stack-row" data-reveal data-parallax="0.02" data-mouse-depth="9">
-              <span class="stack-row__num">02</span>
+            <div class="stack-row" data-reveal>
               <h3 class="stack-row__label">Backend</h3>
               <ul class="stack-row__tools">
                 <li>PHP</li>
@@ -635,38 +882,30 @@
                 <li>REST APIs</li>
               </ul>
             </div>
-
-            <div class="stack-row" data-reveal data-parallax="0.015" data-mouse-depth="7">
-              <span class="stack-row__num">03</span>
+            <div class="stack-row" data-reveal>
               <h3 class="stack-row__label">Data</h3>
               <ul class="stack-row__tools">
                 <li>MySQL</li>
                 <li>MongoDB</li>
               </ul>
             </div>
-
-            <div class="stack-row" data-reveal data-parallax="0.025" data-mouse-depth="10">
-              <span class="stack-row__num">04</span>
-              <h3 class="stack-row__label">Learning Now</h3>
+            <div class="stack-row" data-reveal>
+              <h3 class="stack-row__label">Learning now</h3>
               <ul class="stack-row__tools">
                 <li>React</li>
                 <li>Express</li>
                 <li>MongoDB Atlas</li>
               </ul>
             </div>
-
-            <div class="stack-row" data-reveal data-parallax="0.01" data-mouse-depth="5">
-              <span class="stack-row__num">05</span>
+            <div class="stack-row" data-reveal>
               <h3 class="stack-row__label">Security</h3>
               <ul class="stack-row__tools">
                 <li>Burp Suite</li>
-                <li>Recon &amp; Fuzzing</li>
-                <li>Responsible Disclosure</li>
+                <li>Recon and fuzzing</li>
+                <li>Responsible disclosure</li>
               </ul>
             </div>
-
-            <div class="stack-row" data-reveal data-parallax="0.02" data-mouse-depth="8">
-              <span class="stack-row__num">06</span>
+            <div class="stack-row" data-reveal>
               <h3 class="stack-row__label">Hardware</h3>
               <ul class="stack-row__tools">
                 <li>Arduino</li>
@@ -679,69 +918,47 @@
         </div>
       </section>
 
-      <!-- ============ RESEARCH · WHITE ============ -->
+      <!-- Research -->
       <section class="surface surface--light" id="research">
         <div class="section">
           <div class="section__head">
-            <div class="section__head-left">
-              <span class="section__index section__index--dark"
-                >04 — Research</span
-              >
-              <h2 class="section__title section__title--dark" data-reveal data-parallax="-0.02" data-mouse-depth="8">
-                Security<br />
-                research.
-              </h2>
-            </div>
-            <div class="section__art section__art--right" data-parallax="0.06" data-mouse-depth="22">
-              <img src="assets/svg/emblems/research.svg" alt="" />
-            </div>
+            <h2 class="section__title" data-reveal>Security disclosures</h2>
           </div>
 
-          <div class="section__body section__body--dark">
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              Bug hunting is a way of reading. Every application is a story
-              about assumptions — some of those assumptions are wrong. Below are
-              the ones I found and disclosed.
+          <div class="section__body">
+            <p data-reveal>
+              Testing production web applications for broken assumptions and reporting issues through responsible disclosure.
             </p>
           </div>
 
           <div class="disclosures">
-            <article class="disclosure" data-reveal data-parallax="0.02" data-mouse-depth="12" data-hover-lift="-4">
+            <article class="disclosure" data-reveal>
               <div class="disclosure__top">
                 <span class="disclosure__target">Kantipur Television</span>
-                <span class="disclosure__status">Disclosed · 2024</span>
+                <span class="disclosure__status">Disclosed 2025</span>
               </div>
-              <h3 class="disclosure__title">Critical flaw on Kantipur.tv</h3>
+              <h3 class="disclosure__title">Critical flaw in Kantipur polling system</h3>
               <p class="disclosure__desc">
-                A critical issue on the website of one of Nepal's largest news
-                broadcasters. Reported through the proper disclosure channel,
-                acknowledged, and patched upstream.
+                Identified a poll manipulation and authorization boundary flaw on Kantipur.tv, one of Nepal’s major national news broadcasters. Reported responsibly, verified, and patched upstream.
               </p>
               <div class="disclosure__foot">
                 <span>Web</span>
-                <span class="dot" aria-hidden="true"></span>
-                <span>Auth boundary</span>
-                <span class="dot" aria-hidden="true"></span>
+                <span>Authorization</span>
                 <span>Resolved</span>
               </div>
             </article>
-
-            <article class="disclosure" data-reveal data-parallax="0.03" data-mouse-depth="15" data-hover-lift="-4">
+            <article class="disclosure" data-reveal>
               <div class="disclosure__top">
                 <span class="disclosure__target">Monkeytype</span>
-                <span class="disclosure__status">Disclosed · 2025</span>
+                <span class="disclosure__status">Disclosed 2025</span>
               </div>
-              <h3 class="disclosure__title">Bug in Monkeytype</h3>
+              <h3 class="disclosure__title">Client-side logic bug in Monkeytype</h3>
               <p class="disclosure__desc">
-                A flaw in the popular open-source typing utility used by tens of
-                thousands of typists worldwide. Reported, acknowledged, and
-                patched upstream.
+                Found a client-side logic flaw in the open-source typing utility Monkeytype. Coordinated responsibly with maintainers until patched upstream.
               </p>
               <div class="disclosure__foot">
                 <span>Web</span>
-                <span class="dot" aria-hidden="true"></span>
-                <span>Client-side logic</span>
-                <span class="dot" aria-hidden="true"></span>
+                <span>Client logic</span>
                 <span>Resolved</span>
               </div>
             </article>
@@ -749,189 +966,87 @@
         </div>
       </section>
 
-      <!-- ============ CONTACT · OBSIDIAN ============ -->
+      <!-- Contact -->
       <section class="surface surface--dark surface--cta" id="contact">
         <div class="section">
           <div class="section__head">
-            <div class="section__head-left">
-              <span class="section__index">05 — Contact</span>
-              <h2 class="section__title" data-reveal data-parallax="-0.02" data-mouse-depth="8">
-                Let's build<br />
-                something.
-              </h2>
-            </div>
-            <div class="section__art" data-parallax="0.05" data-mouse-depth="20">
-              <img src="assets/svg/emblems/contact.svg" alt="" />
-            </div>
+            <h2 class="section__title" data-reveal>Work together</h2>
           </div>
 
-          <div class="section__body section__body--dark">
-            <p data-reveal data-parallax="0.01" data-mouse-depth="6">
-              Open to collaborations, hackathon teams, internships, and
-              interesting security disclosures. If you're working on something
-              that actually matters to people, I'd like to hear about it.
+          <div class="section__body">
+            <p data-reveal>
+              Open to engineering collaborations, hackathon teams, internships, and responsible security disclosures.
             </p>
           </div>
 
           <div class="contact-grid">
-            <ul class="contact-list" role="list">
-              <li class="contact-row" data-reveal data-parallax="0.01" data-mouse-depth="6">
-                <span class="contact-row__label">Email</span>
-                <a
-                  href="mailto:zenithkandel0@gmail.com"
-                  class="contact-row__value"
-                  data-text="zenithkandel0@gmail.com"
-                  >zenithkandel0@gmail.com</a
-                >
-              </li>
-              <li class="contact-row" data-reveal data-parallax="0.02" data-mouse-depth="9">
-                <span class="contact-row__label">Phone / WhatsApp</span>
-                <a
-                  href="tel:+9779806176120"
-                  class="contact-row__value"
-                  data-text="+977 980 617 6120"
-                  >+977 980 617 6120</a
-                >
-              </li>
-              <li class="contact-row" data-reveal data-parallax="0.015" data-mouse-depth="7">
-                <span class="contact-row__label">Based in</span>
-                <span class="contact-row__value contact-row__value--static"
-                  >Kathmandu, Nepal</span
-                >
-              </li>
-              <li class="contact-row" data-reveal data-parallax="0.02" data-mouse-depth="8">
-                <span class="contact-row__label">School</span>
-                <span class="contact-row__value contact-row__value--static"
-                  >KMSS Bagbazar · Grade 12</span
-                >
-              </li>
-            </ul>
+            <dl class="contact-list">
+              <div class="contact-row" data-reveal>
+                <dt class="contact-row__label">Email</dt>
+                <dd>
+                  <a href="mailto:zenithkandel0@gmail.com" class="contact-row__value">zenithkandel0@gmail.com</a>
+                </dd>
+              </div>
+              <div class="contact-row" data-reveal>
+                <dt class="contact-row__label">Phone and WhatsApp</dt>
+                <dd>
+                  <a href="tel:+9779806176120" class="contact-row__value">+977 980 617 6120</a>
+                </dd>
+              </div>
+              <div class="contact-row" data-reveal>
+                <dt class="contact-row__label">Based in</dt>
+                <dd class="contact-row__value">Kathmandu, Nepal</dd>
+              </div>
+              <div class="contact-row" data-reveal>
+                <dt class="contact-row__label">School</dt>
+                <dd class="contact-row__value">KMSS Bagbazar, Grade 12</dd>
+              </div>
+            </dl>
 
-            <ul class="social-list" role="list">
-              <li data-reveal data-parallax="0.02" data-mouse-depth="10">
-                <a
-                  href="https://github.com/zenithkandel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social"
-                >
+            <ul class="social-list">
+              <li data-reveal>
+                <a href="https://github.com/zenithkandel" target="_blank" rel="me noopener noreferrer" class="social">
                   <span class="social__label">GitHub</span>
                   <span class="social__handle">@zenithkandel</span>
-                  <svg
-                    class="social__arrow"
-                    viewBox="0 0 16 16"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 12 L12 4 M6 4 H12 V10"
-                      stroke-linecap="square"
-                    />
+                  <svg class="social__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 12 L12 4 M6 4 H12 V10" stroke-linecap="square" />
                   </svg>
                 </a>
               </li>
-              <li data-reveal data-parallax="0.015" data-mouse-depth="8">
-                <a
-                  href="https://www.linkedin.com/in/zenithkandel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social"
-                >
+              <li data-reveal>
+                <a href="https://www.linkedin.com/in/zenithkandel" target="_blank" rel="me noopener noreferrer" class="social">
                   <span class="social__label">LinkedIn</span>
                   <span class="social__handle">/in/zenithkandel</span>
-                  <svg
-                    class="social__arrow"
-                    viewBox="0 0 16 16"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 12 L12 4 M6 4 H12 V10"
-                      stroke-linecap="square"
-                    />
+                  <svg class="social__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 12 L12 4 M6 4 H12 V10" stroke-linecap="square" />
                   </svg>
                 </a>
               </li>
-              <li data-reveal data-parallax="0.025" data-mouse-depth="12">
-                <a
-                  href="https://instagram.com/kandel.zenith"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social"
-                >
+              <li data-reveal>
+                <a href="https://instagram.com/kandel.zenith" target="_blank" rel="me noopener noreferrer" class="social">
                   <span class="social__label">Instagram</span>
                   <span class="social__handle">@kandel.zenith</span>
-                  <svg
-                    class="social__arrow"
-                    viewBox="0 0 16 16"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 12 L12 4 M6 4 H12 V10"
-                      stroke-linecap="square"
-                    />
+                  <svg class="social__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 12 L12 4 M6 4 H12 V10" stroke-linecap="square" />
                   </svg>
                 </a>
               </li>
-              <li data-reveal data-parallax="0.01" data-mouse-depth="6">
-                <a
-                  href="https://zenithkandel.com.np"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social"
-                >
+              <li data-reveal>
+                <a href="https://zenithkandel.com.np/" target="_blank" rel="noopener noreferrer" class="social">
                   <span class="social__label">Website</span>
                   <span class="social__handle">zenithkandel.com.np</span>
-                  <svg
-                    class="social__arrow"
-                    viewBox="0 0 16 16"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 12 L12 4 M6 4 H12 V10"
-                      stroke-linecap="square"
-                    />
+                  <svg class="social__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 12 L12 4 M6 4 H12 V10" stroke-linecap="square" />
                   </svg>
                 </a>
               </li>
             </ul>
           </div>
 
-          <div class="cta-strip" data-reveal data-parallax="0.02" data-mouse-depth="10">
-            <a
-              href="mailto:zenithkandel0@gmail.com"
-              class="btn btn--primary btn--lg"
-            >
-              <span>Start a conversation</span>
-              <svg
-                class="btn__icon"
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="square"
-                aria-hidden="true"
-              >
+          <div class="cta-strip" data-reveal>
+            <a href="mailto:zenithkandel0@gmail.com" class="btn btn--primary">
+              <span>Email me</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                 <path d="M5 12 H19 M13 6 L19 12 L13 18" />
               </svg>
             </a>
@@ -940,14 +1055,12 @@
       </section>
     </main>
 
-    <!-- ============ FOOTER · WHITE ============ -->
+    <!-- Footer -->
     <footer class="footer surface surface--light">
       <div class="section">
         <div class="footer__top">
           <span class="footer__brand" data-scramble aria-label="Zenith Kandel">Zenith Kandel</span>
-          <span class="footer__role"
-            >Developer · Security Researcher · Builder</span
-          >
+          <span class="footer__role">Full-stack developer and security researcher</span>
         </div>
 
         <hr class="footer__rule" aria-hidden="true" />
@@ -957,28 +1070,28 @@
           <a href="#work" class="footer__link">Work</a>
           <a href="#stack" class="footer__link">Stack</a>
           <a href="#research" class="footer__link">Research</a>
+          <a href="projects/" class="footer__link">Projects</a>
+          <a href="cv.html" class="footer__link">CV</a>
           <a href="#contact" class="footer__link">Contact</a>
         </nav>
 
         <div class="footer__bottom">
-          <span>© 2026 Zenith Kandel — Built in Kathmandu, Nepal.</span>
-          <span class="footer__mono">v 2.0 · 06.2026</span>
+          <span>© 2026 Zenith Kandel, Kathmandu, Nepal.</span>
+          <div class="footer__meta-links">
+            <a href="llms.txt" class="footer__meta-link">llms.txt</a>
+            <a href="resume.json" class="footer__meta-link">JSON Resume</a>
+            <a href="feed.xml" class="footer__meta-link">Atom Feed</a>
+            <a href=".well-known/security.txt" class="footer__meta-link">security.txt</a>
+          </div>
         </div>
       </div>
     </footer>
 
-    <!-- Page-wipe transition overlay -->
     <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
-    <!-- Scripts -->
-    <script src="assets/js/data-loader.js"></script>
-    <script src="assets/js/cursor.js" defer></script>
-    <script src="assets/js/smooth-scroll.js" defer></script>
     <script src="assets/js/horizontal-scroll.js" defer></script>
     <script src="assets/js/reveal.js" defer></script>
-    <script src="assets/js/parallax.js" defer></script>
     <script src="assets/js/interactions.js" defer></script>
-    <script src="assets/js/svg-anim.js" defer></script>
     <script src="assets/js/clock.js" defer></script>
     <script src="assets/js/footer-life.js" defer></script>
     <script src="assets/js/page-wipe.js" defer></script>

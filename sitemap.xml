@@ -1,15 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zenithkandel.com.np/</loc>
-    <lastmod>2026-06-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-29</lastmod>
+    <image:image>
+      <image:loc>https://zenithkandel.com.np/assets/images/zenith-kandel-portrait.webp</image:loc>
+      <image:title>Zenith Kandel, Developer and Security Researcher</image:title>
+      <image:caption>Halftone portrait of Zenith Kandel in Kathmandu, Nepal</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://zenithkandel.com.np/projects/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image>
+      <image:loc>https://zenithkandel.com.np/assets/svg/projects/sastomahango.svg</image:loc>
+      <image:title>Sastomahango, Civic tech, Web</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenithkandel.com.np/assets/images/projects/lifeline-rf-emergency-beacon.webp</image:loc>
+      <image:title>Lifeline, Hardware, Off-grid</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenithkandel.com.np/assets/svg/projects/sawari.svg</image:loc>
+      <image:title>Sawari, Transit, Web app</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenithkandel.com.np/assets/svg/projects/agropan.svg</image:loc>
+      <image:title>AgroPan, IoT, Agriculture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zenithkandel.com.np/assets/svg/projects/edutrackpro.svg</image:loc>
+      <image:title>Edu Track Pro, RFID, EdTech</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://zenithkandel.com.np/cv.html</loc>
-    <lastmod>2026-06-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

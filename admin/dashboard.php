@@ -10,6 +10,7 @@ $csrf = csrf_token();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>ZK CMS — Portfolio Control Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -707,11 +708,11 @@ $csrf = csrf_token();
         <span class="save-indicator__dot" id="saveDot"></span>
         <span id="saveStatus">All saved</span>
       </div>
-      <a href="../projects/index.html" target="_blank" class="btn btn--ghost btn--sm">
-        <span>👁 Projects Archive ↗</span>
+      <a href="../projects/" target="_blank" class="btn btn--ghost btn--sm">
+        <span>Projects Archive</span>
       </a>
-      <a href="../index.html" target="_blank" class="btn btn--ghost btn--sm">
-        <span>👁 Live Portfolio ↗</span>
+      <a href="../" target="_blank" class="btn btn--ghost btn--sm">
+        <span>Live Portfolio</span>
       </a>
       <button class="btn btn--primary btn--sm" onclick="saveAllChanges()">
         <span>💾 Save Data</span>
@@ -1341,14 +1342,18 @@ $csrf = csrf_token();
       const chips = chipsRaw.split(',').map(s => s.trim()).filter(Boolean);
       const cover = document.getElementById('editProjCover').value.trim() || currentDrawerGallery[0];
 
+      const existing = idx >= 0 && DATA.projects[idx] ? DATA.projects[idx] : {};
+      const slugVal = existing.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('proj-' + Date.now());
       const projData = {
-        id: idx >= 0 && DATA.projects[idx] ? DATA.projects[idx].id : 'proj-' + Date.now(),
+        id: existing.id || slugVal,
+        slug: slugVal,
         num: String(idx >= 0 ? idx + 1 : DATA.projects.length + 1).padStart(2, '0'),
         title: title,
         tag: document.getElementById('editProjTag').value.trim(),
         category: document.getElementById('editProjCategory').value,
         year: document.getElementById('editProjYear').value.trim(),
         featured: document.getElementById('editProjFeatured').value === 'true',
+        badge: existing.badge || '',
         description: document.getElementById('editProjDesc').value.trim(),
         longDescription: document.getElementById('editProjLongDesc').value.trim(),
         chips: chips,
@@ -1366,7 +1371,7 @@ $csrf = csrf_token();
         DATA.projects.push(projData);
       }
 
-      // Synchronize featured projects with landing page carousel DATA.work.projects
+      // Synchronize featured projects with landing page DATA.work.projects
       syncWorkProjects();
 
       setDirty(true);
@@ -1379,17 +1384,16 @@ $csrf = csrf_token();
     function syncWorkProjects() {
       if (!DATA.projects) return;
       const featured = DATA.projects.filter(p => p.featured);
-      if (featured.length > 0) {
-        DATA.work.projects = featured.map((p, idx) => ({
-          num: String(idx + 1).padStart(2, '0'),
-          title: p.title,
-          tag: p.tag,
-          description: p.description,
-          chips: p.chips,
-          year: p.year,
-          illustration: p.coverImage || p.illustration
-        }));
-      }
+      DATA.work.projects = featured.map((p, idx) => ({
+        num: String(idx + 1).padStart(2, '0'),
+        slug: p.slug || p.id,
+        title: p.title,
+        tag: p.tag,
+        description: p.description,
+        chips: p.chips,
+        year: p.year,
+        illustration: p.coverImage || p.illustration
+      }));
     }
 
     /* ── Single File Uploader ── */
@@ -1408,8 +1412,13 @@ $csrf = csrf_token();
         });
         const d = await r.json();
         if (d.ok) {
-          document.getElementById(targetInputId).value = d.path;
-          set(targetInputId.replace('Src', '.src'), d.path);
+          const targetEl = document.getElementById(targetInputId);
+          targetEl.value = d.path;
+          if (targetEl.dataset && targetEl.dataset.path) {
+            set(targetEl.dataset.path, d.path);
+          } else if (targetInputId === 'heroPortraitSrc') {
+            set('hero.portrait.src', d.path);
+          }
           toast('Uploaded: ' + d.name);
         } else {
           toast('Upload failed: ' + d.error, false);
@@ -1464,8 +1473,10 @@ $csrf = csrf_token();
             <button class="btn btn--danger btn--sm" onclick="removeDisclosure(${i})">&times;</button>
           </div>
           <div class="form-grid" style="margin-top:12px;">
+            <div class="form-group"><label class="form-label">Target Organization</label><input class="form-input" value="${esc(d.target || '')}" oninput="DATA.research.disclosures[${i}].target=this.value;setDirty(true);"></div>
+            <div class="form-group"><label class="form-label">Status / Year</label><input class="form-input" value="${esc(d.status || d.badge || '')}" oninput="DATA.research.disclosures[${i}].status=this.value;setDirty(true);"></div>
             <div class="form-group"><label class="form-label">Title</label><input class="form-input" value="${esc(d.title || '')}" oninput="DATA.research.disclosures[${i}].title=this.value;setDirty(true);"></div>
-            <div class="form-group"><label class="form-label">Status Badge</label><input class="form-input" value="${esc(d.badge || '')}" oninput="DATA.research.disclosures[${i}].badge=this.value;setDirty(true);"></div>
+            <div class="form-group"><label class="form-label">Tags (comma separated)</label><input class="form-input" value="${esc(Array.isArray(d.tags) ? d.tags.join(', ') : '')}" oninput="DATA.research.disclosures[${i}].tags=this.value.split(',').map(s=>s.trim()).filter(Boolean);setDirty(true);"></div>
             <div class="form-group form-group--full"><label class="form-label">Description</label><textarea class="form-textarea" rows="2" oninput="DATA.research.disclosures[${i}].description=this.value;setDirty(true);">${esc(d.description || '')}</textarea></div>
           </div>
         </div>
@@ -1475,7 +1486,7 @@ $csrf = csrf_token();
     function addDisclosure() {
       if (!DATA.research) DATA.research = {};
       if (!DATA.research.disclosures) DATA.research.disclosures = [];
-      DATA.research.disclosures.push({ title: 'New Vulnerability', badge: 'Resolved', description: '', year: '2025' });
+      DATA.research.disclosures.push({ target: 'Target Organization', status: 'Disclosed 2025', title: 'New Vulnerability', description: '', tags: ['Web', 'Resolved'] });
       setDirty(true);
       renderDisclosures();
     }
@@ -1568,7 +1579,7 @@ $csrf = csrf_token();
             return `
               <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;">
                 <div style="height:70px;background:#000;border-radius:4px;overflow:hidden;display:grid;place-items:center;">
-                  <img src="../assets/${esc(f.path)}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.innerHTML='📄'" />
+                  <img src="../${esc(f.path)}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.parentElement.textContent='File'" />
                 </div>
                 <span style="font-size:11px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(f.name)}">${esc(f.name)}</span>
               </div>

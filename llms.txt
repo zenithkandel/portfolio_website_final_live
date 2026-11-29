@@ -1,0 +1,21 @@
+# Zenith Kandel
+
+> Portfolio, curriculum vitae, and security research archive of Zenith Kandel, a full-stack developer, hardware builder, and cybersecurity researcher based in Kathmandu, Nepal.
+
+Static HTML/CSS/JS portfolio backed by canonical JSON data. Prefer the Markdown twins below for low-token retrieval, or inspect `resume.json` and `data/data.json` for structured records.
+
+## Core Pages
+- [Home and Portfolio Overview](https://zenithkandel.com.np/index.md): Biography, technical stack, five featured hackathon builds, two security disclosures, and contact channels.
+- [Projects and Disclosures Archive](https://zenithkandel.com.np/projects/index.md): Detailed context, technologies, and notes for Sastomahango, Lifeline, Sawari, AgroPan, Edu Track Pro, Kantipur TV disclosure, and Monkeytype disclosure.
+- [Curriculum Vitae](https://zenithkandel.com.np/cv.md): Print-ready CV covering education at Kathmandu Model Secondary School (KMSS Bagbazar), technical skills, hackathon builds, and responsible security disclosures.
+- [Full Single-File Context](https://zenithkandel.com.np/llms-full.txt): Complete biography, project specs, stack, CV, and disclosures in one Markdown file.
+
+## Machine-Readable Endpoints
+- [JSON Resume](https://zenithkandel.com.np/resume.json): Structured CV following the jsonresume.org schema.
+- [Portfolio Dataset](https://zenithkandel.com.np/data/data.json): Canonical JSON data driving the portfolio and projects archive.
+- [OpenAPI 3.1 Spec](https://zenithkandel.com.np/openapi.json): Read-only specification for public JSON endpoints.
+- [Security Contact (RFC 9116)](https://zenithkandel.com.np/.well-known/security.txt): Vulnerability disclosure contact and policy metadata.
+
+## Optional
+- [Atom Syndication Feed](https://zenithkandel.com.np/feed.xml): Updates covering shipped builds and disclosed security issues.
+- [API Catalog (RFC 9727)](https://zenithkandel.com.np/.well-known/api-catalog): Linkset index for public JSON endpoints.

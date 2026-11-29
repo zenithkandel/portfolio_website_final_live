@@ -1,192 +1,220 @@
-/* ===========================================================
-   01 · TOKENS — variables, typography, reset
-   =========================================================== */
+/* Hallmark · v2.0.0 · custom · genre: modern-minimal · job: contact · built: the project · redesign: polish · theme: obsidian-sienna · hero: Split (/) · nav: inline · footer: rule-nav */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, polish retains existing obsidian/paper/sienna palette while adopting Rethink Sans + IBM Plex Sans, WCAG AA contrast tokens, and strict 4px spacing */
+/* Hallmark · dropped loader · 900ms blocking splash screen harmed Core Web Vitals LCP and animated width */
+/* Hallmark · dropped cursor · removed custom cursor DOM overlay in favor of native system pointers */
+/* Hallmark · dropped marquee strip · infinite auto-scroll lacked pause control and added decorative motion noise */
+/* Hallmark · dropped cursor.js · custom pointer overlay hijacked native cursor feedback and ran an idle animation loop */
+/* Hallmark · dropped assets/js/data-loader.js · replaced blocking synchronous XHR hydration with pre-rendered HTML and build.php */
+/* Hallmark · dropped assets/js/parallax.js · removed idle scroll-animation transforms */
+/* Hallmark · dropped assets/js/smooth-scroll.js · restored native browser scrolling without wheel-event hijacking */
+/* Hallmark · dropped assets/js/svg-anim.js · removed decorative stroke-dashoffset script animation */
+/* Hallmark · dropped https://zenithkandel.com.np · canonicalized home link to trailing-slash https://zenithkandel.com.np/ */
+/* Hallmark · dropped projects/index.html · canonicalized relative archive link to clean directory path projects/ */
 
 :root {
-    /* Colors */
-    --color-obsidian: #000d10;
-    --color-canvas-white: #ffffff;
-    --color-slate-mist: #8e8e95;
-    --color-desert-sienna: #bc7155;
+    /* Palette: Warm alabaster paper, deep obsidian ink, accessible desert sienna */
+    --color-paper: #faf9f7;
+    --color-paper-raised: #f2f0ec;
+    --color-paper-dark: #0a1214;
+    --color-paper-dark-raised: #121d20;
 
-    /* Derived (with opacity) */
-    --color-obsidian-90: rgba(0, 13, 16, 0.90);
-    --color-obsidian-08: rgba(0, 13, 16, 0.08);
-    --color-obsidian-04: rgba(0, 13, 16, 0.04);
-    --color-obsidian-12: rgba(0, 13, 16, 0.12);
-    --color-white-08: rgba(255, 255, 255, 0.08);
-    --color-white-04: rgba(255, 255, 255, 0.04);
-    --color-sienna-15: rgba(188, 113, 85, 0.15);
+    --color-ink: #0a1214;
+    --color-ink-secondary: #3f4649;
+    --color-muted: #555c60;
+    --color-ink-on-dark: #f4f2ee;
+    --color-muted-on-dark: #98a2a6;
 
-    /* Surfaces */
-    --surface-canvas-white: #ffffff;
-    --surface-obsidian: #000d10;
+    --color-accent: #9e4b2e;
+    --color-accent-hover: #853c22;
+    --color-accent-deep: #7a361d;
+    --color-accent-ink: #faf9f7;
+    --color-accent-on-dark: #d98d70;
+    --color-accent-on-dark-hover: #e5a388;
+    --color-accent-tint: rgba(158, 75, 46, 0.10);
+    --color-accent-border: rgba(158, 75, 46, 0.35);
 
-    /* Nav & UI Translucencies */
-    --nav-scrolled-bg: rgba(255, 255, 255, 0.92);
-    --nav-scrolled-bg-dark: rgba(0, 13, 16, 0.85);
-    --mobile-menu-bg: rgba(255, 255, 255, 0.92);
+    --color-rule: rgba(10, 18, 20, 0.12);
+    --color-rule-strong: rgba(10, 18, 20, 0.22);
+    --color-rule-dark: rgba(244, 242, 238, 0.14);
+    --color-surface-subtle: rgba(10, 18, 20, 0.04);
+    --color-surface-subtle-dark: rgba(244, 242, 238, 0.05);
+
+    --color-focus: #9e4b2e;
+    --color-shadow-light: rgba(10, 18, 20, 0.08);
+    --color-shadow-medium: rgba(10, 18, 20, 0.14);
+    --color-backdrop: rgba(10, 18, 20, 0.80);
+    --color-portrait-bg: #f2f0ec;
+    --color-media-bg: #11191c;
+    --color-gallery-btn-bg: rgba(10, 18, 20, 0.78);
+    --color-gallery-btn-ink: #f4f2ee;
+    --color-gallery-btn-border: rgba(244, 242, 238, 0.28);
+
+    /* Semantic surface defaults (light) */
+    --surface-bg: var(--color-paper);
+    --surface-raised: var(--color-paper-raised);
+    --surface-ink: var(--color-ink);
+    --surface-secondary: var(--color-ink-secondary);
+    --surface-muted: var(--color-muted);
+    --surface-accent: var(--color-accent);
+    --surface-accent-hover: var(--color-accent-hover);
+    --surface-accent-ink: var(--color-accent-ink);
+    --surface-rule: var(--color-rule);
+    --surface-rule-strong: var(--color-rule-strong);
+    --surface-subtle: var(--color-surface-subtle);
 
     /* Typography */
-    --font-display: 'Inter', 'Helvetica Neue', Helvetica, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    --font-display: 'Rethink Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    --text-body-sm: 17px;
-    --leading-body-sm: 1.61;
-    --tracking-body-sm: 0.17px;
-    --text-subheading: 20px;
-    --leading-subheading: 1.20;
-    --tracking-subheading: 0.20px;
-    --text-heading-sm: 30px;
-    --leading-heading-sm: 1.10;
-    --tracking-heading-sm: -0.30px;
-    --text-heading: 52px;
-    --leading-heading: 1.09;
-    --tracking-heading: -0.52px;
-    --text-heading-lg: 63px;
-    --leading-heading-lg: 0.91;
-    --tracking-heading-lg: -0.63px;
-    --text-display: clamp(64px, 13vw, 187px);
-    --leading-display: 0.88;
-    --tracking-display: -0.02em;
+    --text-xs: 13px;
+    --text-sm: 14px;
+    --text-body: 16px;
+    --text-lg: 18px;
+    --text-xl: 22px;
+    --text-2xl: 28px;
+    --text-section: clamp(32px, 4.2vw, 52px);
+    --text-display: clamp(44px, 6.4vw, 92px);
 
     --weight-regular: 400;
     --weight-medium: 500;
-    --weight-semi: 600;
     --weight-bold: 700;
-    --weight-extra: 800;
 
-    /* Spacing */
-    --s-11: 11px;
-    --s-13: 13px;
-    --s-15: 15px;
-    --s-16: 16px;
-    --s-17: 17px;
-    --s-21: 21px;
-    --s-22: 22px;
-    --s-23: 23px;
-    --s-31: 31px;
-    --s-34: 34px;
-    --s-38: 38px;
-    --s-53: 53px;
-    --s-59: 59px;
-    --s-60: 60px;
-    --s-68: 68px;
-    --s-119: 119px;
+    /* 4px Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+    --space-28: 112px;
 
-    --section-gap: 68px;
-    --card-padding: 22px;
-    --element-gap: 23px;
-
-    /* Radii */
-    --radius-pill: 1000px;
-    --radius-card: 45px;
-    --radius-button: 1000px;
+    /* Radii (consistent nested geometry) */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
 
     /* Motion */
-    --t-fast: 0.18s;
-    --t-base: 0.25s;
-    --t-slow: 0.30s;
-    --t-slower: 0.55s;
-    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-    --ease-weighted: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --dur-micro: 140ms;
+    --dur-base: 220ms;
+    --dur-slow: 360ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Layout */
-    --gutter: clamp(20px, 4vw, 60px);
-    --max-w: 1440px;
+    --gutter: clamp(20px, 4vw, 64px);
+    --max-w: 1380px;
+    --nav-h: 76px;
 }
 
-/* ===========================================================
-   DARK MODE OVERRIDES — Swap base directions & translucencies
-   =========================================================== */
-html.dark-mode,
-body.dark-mode {
-    --color-obsidian: #ffffff;
-    --color-canvas-white: #000d10;
-    --color-slate-mist: #a1a1aa; /* slightly lighter for optimal dark readability */
+/* Dark theme overrides (screen only so print stays light high-contrast) */
+@media screen {
+    html.dark-mode,
+    body.dark-mode {
+        --color-paper: #0a1214;
+        --color-paper-raised: #121d20;
+        --color-paper-dark: #10191c;
+        --color-paper-dark-raised: #182529;
 
-    --surface-canvas-white: #000d10;
-    --surface-obsidian: #0a171a; /* slightly lighter than canvas-white for layout layering */
+        --color-ink: #f4f2ee;
+        --color-ink-secondary: #c4cbce;
+        --color-muted: #98a2a6;
 
-    --color-obsidian-90: rgba(255, 255, 255, 0.90);
-    --color-obsidian-08: rgba(255, 255, 255, 0.08);
-    --color-obsidian-04: rgba(255, 255, 255, 0.04);
-    --color-obsidian-12: rgba(255, 255, 255, 0.12);
-    --color-white-08: rgba(255, 255, 255, 0.08);
-    --color-white-04: rgba(255, 255, 255, 0.04);
-    --color-sienna-15: rgba(188, 113, 85, 0.20);
+        --color-accent: #d98d70;
+        --color-accent-hover: #e5a388;
+        --color-accent-deep: #e5a388;
+        --color-accent-ink: #0a1214;
+        --color-accent-tint: rgba(217, 141, 112, 0.14);
+        --color-accent-border: rgba(217, 141, 112, 0.38);
 
-    --nav-scrolled-bg: rgba(0, 13, 16, 0.85);
-    --nav-scrolled-bg-dark: rgba(0, 13, 16, 0.85);
-    --mobile-menu-bg: rgba(0, 13, 16, 0.92);
+        --color-rule: rgba(244, 242, 238, 0.14);
+        --color-rule-strong: rgba(244, 242, 238, 0.26);
+        --color-surface-subtle: rgba(244, 242, 238, 0.05);
+        --color-focus: #d98d70;
+    }
 }
 
-/* Ensure text/foreground elements on dark surfaces remain white in dark mode */
-html.dark-mode .surface--dark,
-body.dark-mode .surface--dark,
-html.dark-mode .nav.is-on-dark,
-html.dark-mode .btn--ghost-light,
-html.dark-mode .loader {
-    --color-canvas-white: #ffffff;
-    --color-obsidian: #000d10;
+[hidden] {
+    display: none !important;
 }
 
-/* Ensure selected text remains readable in dark mode */
-html.dark-mode ::selection {
-    color: #ffffff;
+/* Surface helpers: always pair background, text, muted, accent, and rules in the same rule */
+.surface--light {
+    --surface-bg: var(--color-paper);
+    --surface-raised: var(--color-paper-raised);
+    --surface-ink: var(--color-ink);
+    --surface-secondary: var(--color-ink-secondary);
+    --surface-muted: var(--color-muted);
+    --surface-accent: var(--color-accent);
+    --surface-accent-hover: var(--color-accent-hover);
+    --surface-accent-ink: var(--color-accent-ink);
+    --surface-rule: var(--color-rule);
+    --surface-rule-strong: var(--color-rule-strong);
+    --surface-subtle: var(--color-surface-subtle);
+    background-color: var(--surface-bg);
+    color: var(--surface-ink);
 }
 
-/* ===========================================================
-   THEME TRANSITIONS — Smooth blending on toggle
-   =========================================================== */
-body, .surface, .nav, .section, .feature, .disclosure, .project, .stack-row, .contact-row, .social, .btn, code, .nav__mark, .mobile-menu {
-    transition: background var(--t-slow) var(--ease), 
-                background-color var(--t-slow) var(--ease), 
-                color var(--t-slow) var(--ease), 
-                border-color var(--t-slow) var(--ease),
-                box-shadow var(--t-slow) var(--ease);
+.surface--dark {
+    --surface-bg: var(--color-paper-dark);
+    --surface-raised: var(--color-paper-dark-raised);
+    --surface-ink: var(--color-ink-on-dark);
+    --surface-secondary: var(--color-ink-on-dark);
+    --surface-muted: var(--color-muted-on-dark);
+    --surface-accent: var(--color-accent-on-dark);
+    --surface-accent-hover: var(--color-accent-on-dark-hover);
+    --surface-accent-ink: var(--color-paper-dark);
+    --surface-rule: var(--color-rule-dark);
+    --surface-rule-strong: var(--color-rule-dark);
+    --surface-subtle: var(--color-surface-subtle-dark);
+    background-color: var(--surface-bg);
+    color: var(--surface-ink);
 }
 
-/* ----- Reset ----- */
+/* Base reset */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
-}
-
-* {
-    user-select: none;
     margin: 0;
     padding: 0;
 }
 
 html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + var(--space-6));
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    background: var(--surface-canvas-white);
-    /* scroll-behavior: smooth; */
-    -webkit-overflow-scrolling: touch;
+    font-synthesis: none;
+    background-color: var(--color-paper);
+    scrollbar-color: var(--color-muted) var(--color-paper);
 }
 
 body {
-    min-height: 100vh;
-    font-family: var(--font-display);
-    font-size: var(--text-body-sm);
-    line-height: var(--leading-body-sm);
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
     font-weight: var(--weight-regular);
-    color: var(--color-obsidian);
-    background: var(--surface-canvas-white);
-    overflow-x: hidden;
-    cursor: none;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    caret-color: var(--color-accent);
+    transition: background-color var(--dur-base) var(--ease-out),
+                color var(--dur-base) var(--ease-out);
 }
 
 img,
 svg,
-video {
+picture {
     display: block;
     max-width: 100%;
 }
@@ -199,6 +227,7 @@ ol {
 a {
     color: inherit;
     text-decoration: none;
+    text-underline-offset: 0.2em;
 }
 
 button {
@@ -206,7 +235,7 @@ button {
     color: inherit;
     background: none;
     border: none;
-    cursor: none;
+    cursor: pointer;
 }
 
 input,
@@ -215,159 +244,96 @@ textarea {
     color: inherit;
 }
 
-/* Hide native cursor on every interactive element so the custom cursor is the only one */
-a,
-button,
-.btn,
-.nav__link,
-.nav__cta,
-.nav__brand,
-.nav__menu,
-.feature,
-.disclosure,
-.project,
-.contact-row,
-.social,
-.stack-row,
-.stack-row__tools li,
-[role="button"],
-label,
-select {
-    cursor: none !important;
+/* Instant keyboard focus ring across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    transition: none;
+}
+
+/* Disabled controls */
+button:disabled,
+input:disabled,
+[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
 }
 
 ::selection {
-    background: var(--color-desert-sienna);
-    color: var(--color-canvas-white);
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 
-::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+/* Skip link */
+.skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: calc(-1 * var(--space-24));
+    z-index: 600;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
 }
 
-::-webkit-scrollbar-track {
-    background: var(--color-canvas-white);
+.skip-link:focus-visible {
+    top: var(--space-4);
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--color-obsidian);
-    border-radius: var(--radius-pill);
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--color-desert-sienna);
-}
-
-/* ----- Base typography ----- */
+/* Base typography */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
+    font-family: var(--font-display);
     font-weight: var(--weight-bold);
-    line-height: 1;
-    color: var(--color-obsidian);
-    letter-spacing: var(--tracking-heading);
+    line-height: 1.08;
+    color: inherit;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
 }
 
 p {
-    color: var(--color-obsidian);
-}
-
-strong {
-    font-weight: var(--weight-bold);
-    color: var(--color-obsidian);
-}
-
-em {
-    font-style: normal;
-    color: var(--color-obsidian);
+    color: inherit;
+    text-wrap: pretty;
+    max-width: 65ch;
 }
 
 code {
     font-family: var(--font-mono);
-    font-size: 0.92em;
-    color: var(--color-desert-sienna);
-    padding: 1px 6px;
-    background: var(--color-obsidian-04);
-    border-radius: 4px;
+    font-size: 0.9em;
+    color: var(--surface-accent);
+    padding: 2px var(--space-2);
+    background-color: var(--surface-subtle);
+    border-radius: var(--radius-sm);
 }
 
-/* ----- Surfaces ----- */
+/* Layout containers */
 .surface {
     position: relative;
     width: 100%;
-    overflow: hidden;
-}
-
-.surface--light {
-    background: var(--surface-canvas-white);
-    color: var(--color-obsidian);
-}
-
-.surface--dark {
-    background: var(--surface-obsidian);
-    color: var(--color-canvas-white);
+    overflow-x: clip;
 }
 
 .surface--cta {
-    padding-bottom: var(--s-119);
+    padding-bottom: var(--space-20);
 }
 
 .section {
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: var(--s-119) var(--gutter);
+    padding: var(--space-24) var(--gutter);
     position: relative;
-}
-
-.surface--dark .section {
-    color: var(--color-canvas-white);
-}
-
-/* ----- Custom cursor (macOS style) ----- */
-.cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 9999;
-    pointer-events: none;
-    width: 32px;
-    height: 32px;
-    will-change: transform;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
-}
-
-.cursor__arrow,
-.cursor__pointer,
-.cursor__text {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    transition: opacity 0.15s var(--ease);
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-}
-
-.cursor__arrow {
-    opacity: 1;
-}
-
-.cursor__pointer {
-    opacity: 0;
-}
-
-.cursor__text {
-    opacity: 0;
-}
-
-.cursor.is-down {
-    transform: scale(0.85);
 }

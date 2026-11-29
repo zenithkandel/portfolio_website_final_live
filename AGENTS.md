@@ -1,68 +1,64 @@
-# Agents.md — portfolio-nneeww
+# AGENTS.md — portfolio-nneeww
 
 ## What this is
 
-A single-page static portfolio (`another/index.html`) + a CV page (`another/cv.html`).  
-Vanilla HTML/CSS/JS. No build tools, no npm, no bundler, no CI, no tests.
+Static portfolio (`index.html`), projects & security archive (`projects/index.html`), and curriculum vitae (`cv.html`) for **Zenith Kandel** (`https://zenithkandel.com.np/`), backed by `data/data.json` and an optional PHP Admin CMS (`/admin/`) that statically regenerates public artifacts on save.  
+Vanilla HTML5, CSS3, and ES6+ JS. No npm, no bundler, no preprocessor.
 
 ## Open / develop
 
-- Open `another/index.html` directly in a browser, or serve via any static server.
-- VS Code Live Server is configured on port 5501 (`.vscode/settings.json`).
-- **No build command.** No dev server setup. Just reload.
+- Serve the project root over HTTP/PHP (XAMPP, VS Code Live Server on port 5501, or `php -S localhost:8000`).
+- **Admin rebuild flow:** Saving via `/admin/` (`admin/api.php`) or running `php admin/build.php` regenerates pre-rendered HTML sections and Schema.org `@graph` JSON-LD inside `index.html` and `projects/index.html`, Markdown twins (`index.md`, `projects/index.md`), `llms-full.txt`, and `sitemap.xml` from `data/data.json`.
+- **No JS build step.** Reload the browser after static CSS/JS edits.
 
-## Two pages
+## Public routes & AI discovery endpoints
 
-| Page      | Route                | Notes                                                               |
-| --------- | -------------------- | ------------------------------------------------------------------- |
-| Portfolio | `another/index.html` | Main page with sections hero, about, work, stack, research, contact |
-| CV        | `another/cv.html`    | Print-ready; `html2pdf` download button (CDN)                       |
-
-A page-wipe transition animates between them via `page-wipe.js` + sessionStorage.
+| Route | Notes |
+| --- | --- |
+| `index.html` (`/`) | Main portfolio (`hero`, `about`, `work`, `stack`, `research`, `contact`), connected Schema.org `@graph`, `.md` twin `index.md` |
+| `projects/index.html` (`/projects/`) | Pre-rendered 7-entry catalog with native `<details>` specs, search/category filter, accessible modal, W3C WebMCP `filter_projects` / `open_project`, `.md` twin `projects/index.md` |
+| `cv.html` | Print-ready CV; lazy-loaded `html2pdf` PDF export on click, dark/light toggle, `.md` twin `cv.md` |
+| `llms.txt` / `llms-full.txt` | AI-agent directory index and full single-file reference |
+| `resume.json` / `openapi.json` / `feed.xml` | JSON Resume, OpenAPI 3.1 descriptor, Atom feed |
+| `.well-known/security.txt` / `.well-known/api-catalog` | RFC 9116 contact & RFC 9727 linkset catalog |
 
 ## Key architecture
 
-- **Custom cursor**: 3 macOS-style SVGs in `assets/svg/cursors/`. `cursor.js` picks one by element type: `arrow` (default), `pointer` (links/buttons), `text` (inputs). Touch devices hide the cursor entirely (`responsive.css`).
-- **Smooth scroll**: `smooth-scroll.js` gates on `<body data-smooth-scroll>`. Intercepts wheel/key/anchors; lerps via rAF + `window.scrollTo`. **Disabled on touch devices** (media query `(hover: none) and (pointer: coarse)`). Not a body-hijack; native scroll is preserved for scrollbar/keyboard.
-- **Loader**: Black overlay with progress bar. Hides after `window.load` + 900ms (`main.js`).
-- **Footer scramble**: Plays once per session (keyed in `sessionStorage`).
-- **Reduced motion**: All animations respect `prefers-reduced-motion: reduce` (no transitions, no delays).
-- **Design tokens**: All CSS custom properties in `tokens.css` (obsidian, desert-sienna, spacing, radii, ease curves).
-- **JS modules**: Each file is a self-contained IIFE with no dependencies between them. Loading order in `<head>` does not matter (all `defer`).
+- **Pre-rendered static HTML (no sync XHR):** `index.html` and `projects/index.html` ship full semantic content in HTML so non-JS search engines and AI fetchers read everything directly. Interactive UI scripts enhance progressively.
+- **Design tokens:** Defined in `assets/css/tokens.css` (`--paper`, `--obsidian`, `--sienna`, 4px spacing scale, `Rethink Sans` display + `IBM Plex Sans` body + `JetBrains Mono` mono). All tokens support `[data-theme="dark"]` where used (`cv.html`).
+- **Reduced motion & touch devices:** All motion/transitions respect `prefers-reduced-motion: reduce`; touch devices use native scrolling and `:active` feedback without pointer-tilt hover dependency.
+- **Apache content negotiation (`.htaccess`):** Serves `.md` twins when `Accept: text/markdown` is sent (with `Vary: Accept`), emits RFC 8288 `Link` and `Content-Signal` headers, blocks internal backups/admin helper scripts/repo docs (`README.md`, `AGENTS.md`), and limits production HTTPS redirects to `zenithkandel.com.np`.
 
-## All JS files (9, all `defer`)
+## All JS files (8, all `defer`)
 
 ```
 assets/js/
-├── cursor.js          # macOS cursor system
-├── smooth-scroll.js   # weighted/momentum scroller
-├── reveal.js          # IntersectionObserver reveals + nav spy + mobile menu
-├── parallax.js        # scroll-driven translate on illustrations
-├── interactions.js    # 3D tilt on feature cards + stat counters
-├── svg-anim.js        # stroke-dashoffset line drawing on SVGs
-├── clock.js           # live KTM time in hero
-├── footer-life.js     # footer brand scramble (once per session)
-├── page-wipe.js       # transition between index and cv pages
-└── main.js            # loader hide + utilities
+├── main.js               # minimal entry hook
+├── reveal.js             # IntersectionObserver reveals + nav spy + accessible mobile drawer
+├── horizontal-scroll.js  # scroll-driven horizontal track on desktop #work section
+├── interactions.js       # feature card tilt & stat counters
+├── clock.js              # live Asia/Kathmandu clock in hero (visibility-paused)
+├── footer-life.js        # footer brand scramble (once per session)
+├── page-wipe.js          # page transition wipe between routes
+└── projects.js           # archive search/filter, accessible modal + WebMCP tool registration
 ```
 
-## All CSS files (8)
+## All CSS files (9)
 
 ```
 assets/css/
-├── tokens.css         # variables, reset, custom cursor base
-├── nav.css            # fixed nav + mobile menu
-├── hero.css           # hero section
-├── sections.css       # about, work, stack, research, contact
-├── footer.css         # footer
-├── svg-art.css        # marquee + SVG illustration styles
-├── animations.css     # reveal utilities + loader + keyframes
-└── responsive.css     # media queries + touch device overrides
+├── tokens.css            # design tokens, reset, typography scale, focus/skip-link
+├── nav.css               # fixed top bar + full-height mobile drawer
+├── hero.css              # hero layout, portrait frame, live KTM time
+├── sections.css          # about, work, work comparison table, stack, research, contact
+├── projects.css          # projects archive toolbar, grid, native <details>, modal
+├── footer.css            # site footer
+├── animations.css        # reveal states + keyframes
+├── life.css              # surface accents & theme polish
+└── responsive.css        # responsive breakpoints, reduced motion & print overrides
 ```
 
 ## Conventions
 
-- **Formatting**: No formatter config present. The code uses 4-space indentation in CSS, 4-space in JS. CSS class naming is BEM-like (`.block__elem--mod`).
-- **JS**: All scripts are IIFEs (`(() => { 'use strict'; ... })()`). No imports, no ES modules, no bundler. DOM queries via `querySelector`/`querySelectorAll` with a local `$` / `$$` shorthand.
-- **CSS**: Custom properties for everything. No preprocessor.
-- **Touch**: `cursor: none` on body is overridden to `auto` on touch devices. The cursor element is hidden. Smooth scroll is off. `hover: none` / `pointer: coarse` media queries.
+- **JS:** Self-contained IIFEs (`(() => { 'use strict'; ... })()`). No ES modules or bundler. DOM helpers `$` / `$$`. Always preserve `aria-*` and keyboard focus handling on interactive controls and dialogs.
+- **CSS:** Custom properties for spacing, color, typography, borders, and radii. BEM-like naming (`.block__elem--mod`). Native system cursor everywhere.

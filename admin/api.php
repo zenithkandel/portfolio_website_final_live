@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/build.php';
 auth_require();
 
 header('Content-Type: application/json; charset=utf-8');
@@ -86,7 +87,14 @@ switch ($action) {
         }
         $written = file_put_contents(DATA_FILE, $pretty, LOCK_EX);
         if ($written === false) err('Failed to write data.json', 500);
-        ok(['message' => 'Saved successfully', 'bytes' => $written]);
+        $decodedAssoc = json_decode($pretty, true);
+        $built = is_array($decodedAssoc) ? build_static_site($decodedAssoc) : [];
+        $indexnow = ping_indexnow([
+            'https://zenithkandel.com.np/',
+            'https://zenithkandel.com.np/projects/',
+            'https://zenithkandel.com.np/cv.html',
+        ]);
+        ok(['message' => 'Saved successfully', 'bytes' => $written, 'built' => $built, 'indexnow' => $indexnow]);
         break;
 
     case 'upload':

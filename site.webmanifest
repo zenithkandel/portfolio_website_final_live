@@ -1,0 +1,21 @@
+{
+  "name": "Zenith Kandel, Developer and Security Researcher",
+  "short_name": "Zenith Kandel",
+  "description": "Portfolio, project archive, and curriculum vitae of Zenith Kandel in Kathmandu, Nepal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f7",
+  "theme_color": "#0a1214",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,4 +1,120 @@
+# robots.txt for https://zenithkandel.com.np/
+# Policy: Allow full discovery for traditional search engines, AI search engines,
+# live retrieval fetchers, and model training crawlers on public content,
+# while blocking private admin, backups, git metadata, and internal docs.
+
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /data/data.json
+Disallow: /admin/
+Disallow: /data/backups/
+Disallow: /.git/
+Disallow: /README.md
+Disallow: /AGENTS.md
+
+# Explicit allowances for AI search, retrieval, and training bots
+# (Each block repeats protected disallows per RFC 9309 precedence)
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+Allow: /data/data.json
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: bingbot
+Allow: /
+Allow: /assets/
+Allow: /data/data.json
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Applebot
+Allow: /
+Allow: /assets/
+Allow: /data/data.json
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+
+User-agent: Yandex
+Allow: /
+Disallow: /admin/
+Disallow: /data/backups/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&fbclid&gclid&ref
 
 Sitemap: https://zenithkandel.com.np/sitemap.xml

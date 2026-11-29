@@ -1,114 +1,96 @@
-/* ===========================================================
-   05 · FOOTER
-   =========================================================== */
+/* Footer */
 
 .footer {
-    background: var(--surface-canvas-white);
-    color: var(--color-obsidian);
-    padding-top: 0;
+    background-color: var(--surface-bg);
+    color: var(--surface-ink);
+    border-top: 1px solid var(--surface-rule);
 }
 
-.footer .section { padding-top: var(--s-119); }
+.footer .section {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-12);
+}
 
 .footer__top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 18px;
+    gap: var(--space-4);
     flex-wrap: wrap;
-    padding-bottom: 22px;
+    padding-bottom: var(--space-6);
 }
 
 .footer__brand {
-    font-size: clamp(28px, 4vw, 52px);
-    line-height: 1;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.05;
     font-weight: var(--weight-bold);
     letter-spacing: -0.025em;
-    color: var(--color-obsidian);
-    transition: color var(--t-slow) var(--ease);
-    cursor: none;
+    color: var(--surface-ink);
     display: inline-block;
-    position: relative;
+    min-width: 12ch;
 }
-
-.footer__brand::after {
-    content: '';
-    position: absolute;
-    left: 0; right: 0; bottom: -4px;
-    height: 4px;
-    background: var(--color-desert-sienna);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.5s var(--ease-out);
-    border-radius: var(--radius-pill);
-}
-
-.footer__brand:hover::after { transform: scaleX(1); }
 
 .footer__role {
-    font-size: 13px;
-    font-weight: var(--weight-bold);
-    letter-spacing: 0.10em;
-    color: var(--color-slate-mist);
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--surface-muted);
 }
 
 .footer__rule {
     height: 0;
     border: 0;
-    border-top: 1px solid var(--color-obsidian-08);
+    border-top: 1px solid var(--surface-rule);
     margin: 0;
 }
 
 .footer__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 13px 34px;
-    padding: 28px 0;
+    gap: var(--space-2) var(--space-8);
+    padding: var(--space-6) 0;
 }
 
 .footer__link {
-    font-size: 17px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--text-body);
     font-weight: var(--weight-regular);
-    color: var(--color-obsidian);
-    padding: 13px 0;
-    transition: color var(--t-slow) var(--ease),
-                letter-spacing var(--t-slow) var(--ease);
-    position: relative;
+    color: var(--surface-ink);
+    transition: color var(--dur-micro) var(--ease-out);
 }
 
-.footer__link::before {
-    content: '→';
-    margin-right: 6px;
-    color: var(--color-desert-sienna);
-    opacity: 0;
-    transform: translateX(-4px);
-    display: inline-block;
-    transition: opacity var(--t-slow) var(--ease),
-                transform var(--t-slow) var(--ease);
+.footer__link:hover {
+    color: var(--surface-accent);
 }
-
-.footer__link:hover { color: var(--color-desert-sienna); letter-spacing: 0.02em; }
-.footer__link:hover::before { opacity: 1; transform: translateX(0); }
 
 .footer__bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 18px;
+    gap: var(--space-4);
     flex-wrap: wrap;
-    padding: 22px 0 12px;
-    border-top: 1px solid var(--color-obsidian-08);
-    font-size: 13px;
-    font-weight: var(--weight-medium);
-    letter-spacing: 0.06em;
-    color: var(--color-slate-mist);
-    text-transform: uppercase;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--surface-rule);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    color: var(--surface-muted);
 }
 
-.footer__mono {
-    font-family: var(--font-mono);
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--color-obsidian);
+.footer__meta-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.footer__meta-link {
+    color: var(--surface-ink);
+    font-weight: var(--weight-medium);
+    transition: color var(--dur-micro) var(--ease-out);
+}
+
+.footer__meta-link:hover {
+    color: var(--surface-accent);
 }

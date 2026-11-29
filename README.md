@@ -1,133 +1,95 @@
-# Portfolio — Zenith Kandel
+# Portfolio — Zenith Kandel (`zenithkandel.com.np`)
 
-A single-page static portfolio + CV page. Vanilla HTML/CSS/JS with no build tools, no frameworks, no bundler.
+Static-first personal portfolio, projects archive, and print-ready curriculum vitae for **Zenith Kandel** (full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal), paired with a lightweight PHP/JSON admin CMS and static rebuild pipeline.
 
-## Tech Stack
+Built with vanilla HTML5, CSS3, and ES6+ JavaScript — no npm, bundler, or frontend framework.
 
-| Layer | Technology |
-|-------|-----------|
-| Markup | HTML5 |
-| Styling | CSS3 (custom properties, BEM naming, no preprocessor) |
-| Scripting | Vanilla JavaScript (ES6+, IIFEs, no modules) |
-| Fonts | Google Fonts — Inter + JetBrains Mono |
-| Icons | Inline SVGs |
-| Data | JSON (`data/data.json`) loaded synchronously at runtime |
+---
 
-No npm, no webpack, no React, no build step. Open `index.html` in a browser and it works.
-
-## How It Works
-
-All personal content (name, bio, projects, skills, links, contact details, images) lives in a single JSON file:
-
-```
-data/data.json
-```
-
-A synchronous XHR loader (`assets/js/data-loader.js`) fetches this JSON before any other script runs and populates the DOM. Every deferred script (reveal animations, parallax, cursor, etc.) then initializes on the already-populated DOM.
-
-### To edit content
-
-1. Open `data/data.json`
-2. Change any value — text, links, image paths, project details, etc.
-3. Save. Reload the page.
-
-No HTML editing needed. The HTML serves only as a structural skeleton.
-
-### Data structure
-
-```json
-{
-  "meta":        "Page title, meta description, OG tags, favicon initial",
-  "brand":       "Name, initials, tagline, loader text, home link",
-  "cursors":     "Paths to custom cursor SVGs",
-  "hero":        "Chip text, name, subtitle, portrait, CTAs, born date, school",
-  "marquee":     "Array of marquee strip items",
-  "about":       "Section index, title lines, paragraph text, feature cards",
-  "work":        "Section index, title, intro, ornament SVG, project array",
-  "stack":       "Section index, title, intro, emblem SVG, skill rows",
-  "research":    "Section index, title, intro, emblem SVG, disclosure articles",
-  "contact":     "Section index, title, intro, emblem SVG, contact fields, socials, CTA",
-  "footer":      "Brand, role, nav links, copyright, version",
-  "nav":         "Desktop links, CTA text + href, mobile links, menu aria-label"
-}
-```
-
-## File Structure
+## Project Structure
 
 ```
 portfolio-nneeww/
-├── index.html                    # Main portfolio page
-├── cv.html                       # Print-ready CV page
+├── index.html                        # Portfolio home (pre-rendered semantic HTML + Schema.org @graph)
+├── index.md                          # Clean Markdown twin of / (served via Accept: text/markdown)
+├── projects/
+│   ├── index.html                    # Projects & Security Disclosures archive (filter + modal + WebMCP)
+│   └── index.md                      # Markdown twin of /projects/
+├── cv.html                           # Print-ready CV (lazy-loaded html2pdf export + dark theme toggle)
+├── cv.md                             # Markdown twin of /cv.html
+├── 404.html / 404.md / 404.php       # Custom 404 handler (negotiates HTML or Markdown)
+├── llms.txt & llms-full.txt          # AI agent entry index and complete single-file context
+├── resume.json                       # Standard JSON Resume (jsonresume.org)
+├── openapi.json                      # OpenAPI 3.1 schema for public JSON endpoints
+├── feed.xml                          # Atom 1.0 syndication feed
+├── robots.txt                        # Crawler policy (search engines, AI search/fetch & training crawlers)
+├── sitemap.xml                       # XML sitemap with image metadata
+├── site.webmanifest                  # Web app manifest
+├── favicon.ico                       # Multi-size favicon (16/32/48)
+├── c8a4f2e91d7b40529e3a6f1b8c04d572.txt # IndexNow verification key
+├── .htaccess                         # Canonical redirects, Markdown content negotiation, Link/Cache headers
+├── .well-known/
+│   ├── api-catalog                   # RFC 9727 linkset API catalog
+│   └── security.txt                  # RFC 9116 vulnerability disclosure contact
 ├── data/
-│   └── data.json                 # All dynamic content
-├── assets/
-│   ├── css/
-│   │   ├── tokens.css            # CSS custom properties, reset
-│   │   ├── nav.css               # Fixed nav + mobile menu
-│   │   ├── hero.css              # Hero section
-│   │   ├── sections.css          # About, work, stack, research, contact
-│   │   ├── footer.css            # Footer
-│   │   ├── svg-art.css           # Marquee + SVG illustration styles
-│   │   ├── animations.css        # Reveal utilities + loader + keyframes
-│   │   ├── life.css              # Life section styles
-│   │   └── responsive.css        # Media queries + touch overrides
-│   ├── js/
-│   │   ├── data-loader.js        # Sync XHR loader (no defer, runs first)
-│   │   ├── cursor.js             # macOS-style custom cursor
-│   │   ├── smooth-scroll.js      # Momentum scroller
-│   │   ├── horizontal-scroll.js  # Horizontal scroll for work section
-│   │   ├── reveal.js             # IntersectionObserver reveals + nav spy
-│   │   ├── parallax.js           # Scroll-driven translate on illustrations
-│   │   ├── interactions.js       # 3D tilt on feature cards + stat counters
-│   │   ├── svg-anim.js           # Stroke-dashoffset line drawing on SVGs
-│   │   ├── clock.js              # Live KTM time in hero
-│   │   ├── footer-life.js        # Footer brand scramble (once per session)
-│   │   ├── page-wipe.js          # Transition between index and cv pages
-│   │   └── main.js               # Loader hide + utilities
-│   ├── images/
-│   │   ├── me-with-transparent-background.jpg
-│   │   └── me-with-white-background.jpg
-│   └── svg/
-│       ├── cursors/              # arrow.svg, pointer.svg, text.svg
-│       └── illustrations/        # Section ornaments + project art
-└── AGENTS.md                     # Agent instructions
+│   ├── data.json                     # Canonical portfolio, CV & projects JSON
+│   └── backups/                      # Timestamped JSON backups on save (blocked publicly via .htaccess)
+├── admin/
+│   ├── .htaccess                     # Prevents search indexing & protects helper PHP files
+│   ├── index.php                     # PIN login gate (rate-limited session auth)
+│   ├── dashboard.php                 # Admin CMS UI
+│   ├── api.php                       # JSON CRUD, uploads, backup/restore, static build & IndexNow hook
+│   ├── build.php                     # PHP static generator (rebuilds HTML, JSON-LD, MD twins, llms-full, sitemap)
+│   ├── auth.php                      # Session + CSRF helpers
+│   └── config.php                    # Paths and configuration
+└── assets/
+    ├── css/
+    │   ├── tokens.css                # Design tokens (light/dark surfaces, 4px spacing scale, typography)
+    │   ├── nav.css                   # Fixed navigation bar & mobile drawer
+    │   ├── hero.css                  # Hero layout, portrait frame, KTM clock
+    │   ├── sections.css              # About, Work, Stack, Research, Contact, tables & cards
+    │   ├── projects.css              # Archive toolbar, project grid, <details> specs, modal
+    │   ├── footer.css                # Footer layout & brand scramble styles
+    │   ├── animations.css            # Scroll reveal transitions & keyframes
+    │   ├── life.css                  # Theme & subtle surface accents
+    │   └── responsive.css            # Breakpoints, touch overrides & print rules
+    ├── js/
+    │   ├── main.js                   # Entry init
+    │   ├── reveal.js                 # IntersectionObserver reveals, nav spy, accessible mobile drawer
+    │   ├── interactions.js           # Pointer tilt on cards & stat counters
+    │   ├── horizontal-scroll.js      # Desktop horizontal work shelf scroll
+    │   ├── clock.js                  # Live Asia/Kathmandu clock
+    │   ├── footer-life.js            # Once-per-session footer wordmark scramble
+    │   ├── page-wipe.js              # View wipe transition between pages
+    │   └── projects.js               # Archive search/filter, modal focus management & WebMCP tools
+    ├── icons/                        # SVG & PNG app icons (48, 96, 180, 192, 512)
+    ├── images/                       # Optimized WebP portraits, OG card, and project photos
+    └── svg/                          # Crisp vector emblems & project diagrams
 ```
 
-## JS Architecture
+---
 
-All scripts are self-contained IIFEs with `defer`. They run in order after DOM parsing.
+## Development & Static Rebuild Flow
 
-**Execution order:**
-1. `data-loader.js` — runs synchronously (no `defer`), populates DOM from JSON
-2. All `defer` scripts run in sequence on the populated DOM
+- **Open locally:** Serve the repository root with any static server or PHP server (XAMPP, VS Code Live Server on port 5501, or `php -S localhost:8000`). No build tool or `npm install` is required.
+- **Admin CMS & Auto-Build:** Logging into `/admin/` and saving `data/data.json` via `admin/api.php?action=save`:
+  1. Writes a timestamped backup inside `data/backups/`.
+  2. Executes `build_static_site()` (`admin/build.php`) to synchronize pre-rendered sections and Schema.org `@graph` JSON-LD in `index.html` and `projects/index.html`, refresh `index.md`, `projects/index.md`, and `llms-full.txt`, and update `<lastmod>` dates in `sitemap.xml`.
+  3. Sends an IndexNow notification (`ping_indexnow()`) with a short timeout so offline local edits still save cleanly.
+- **Manual CLI rebuild:** Run `php admin/build.php` from the repository root after editing `data/data.json` by hand.
 
-**Key behaviors:**
-- `data-loader.js` uses synchronous `XMLHttpRequest` so the DOM is ready before other scripts init
-- `reveal.js` uses `IntersectionObserver` for scroll-triggered reveals + nav theme switching
-- `smooth-scroll.js` is disabled on touch devices (`hover: none` + `pointer: coarse`)
-- `cursor.js` hides the custom cursor on touch devices
-- `prefers-reduced-motion: reduce` disables all animations and transitions
-- `footer-life.js` plays the brand scramble once per session (via `sessionStorage`)
+---
 
-## CSS Architecture
+## Discovery & Machine-Readable Endpoints
 
-All CSS custom properties (colors, spacing, radii, easing) live in `tokens.css`. No preprocessor. BEM-like class naming (`.block__elem--mod`).
-
-## Running Locally
-
-Open `index.html` directly in a browser, or use any static server:
-
-```bash
-# Python
-python -m http.server 8000
-
-# Node
-npx serve .
-
-# VS Code
-# Live Server extension (configured on port 5501)
-```
-
-## CV Page
-
-`cv.html` is a print-ready page with an `html2pdf` download button (CDN). A page-wipe transition animates between the two pages via `page-wipe.js` + `sessionStorage`.
+| Endpoint | Format | Purpose |
+| --- | --- | --- |
+| `/` · `/projects/` · `/cv.html` | HTML5 | Pre-rendered semantic pages with Schema.org JSON-LD `@graph` |
+| `/index.md` · `/projects/index.md` · `/cv.md` | `text/markdown` | Clean Markdown twins (also served when `Accept: text/markdown` is sent) |
+| `/llms.txt` · `/llms-full.txt` | `text/plain` | AI-agent discovery index and single-file portfolio briefing |
+| `/resume.json` | `application/json` | JSON Resume schema representation |
+| `/data/data.json` | `application/json` | Full structured portfolio, projects, and disclosure dataset |
+| `/openapi.json` | `application/json` | OpenAPI 3.1 spec describing public endpoints |
+| `/.well-known/api-catalog` | `application/linkset+json` | RFC 9727 machine-readable linkset catalog |
+| `/.well-known/security.txt` | `text/plain` | RFC 9116 security disclosure contact policy |
+| `/feed.xml` | `application/atom+xml` | Atom syndication feed for releases and security disclosures |

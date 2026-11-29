@@ -84,3 +84,10 @@ function csrf_verify(): bool {
     $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
 }
+
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'auth.php' && ($_GET['action'] ?? '') === 'logout') {
+    auth_logout();
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => true]);
+    exit;
+}

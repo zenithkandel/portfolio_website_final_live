@@ -1,0 +1,34 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://zenithkandel.com.np/data/data.json",
+      "service-desc": [
+        {
+          "href": "https://zenithkandel.com.np/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://zenithkandel.com.np/llms.txt",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://zenithkandel.com.np/resume.json",
+      "service-desc": [
+        {
+          "href": "https://zenithkandel.com.np/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://zenithkandel.com.np/cv.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

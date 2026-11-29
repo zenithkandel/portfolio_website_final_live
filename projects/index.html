@@ -2,181 +2,555 @@
 <html lang="en">
   <head>
     <script>
-      (function() {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark-mode');
-        }
+      document.documentElement.classList.add('js');
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+          }
+        } catch (_) {}
       })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects and Security Archive, Zenith Kandel</title>
     <meta
       name="description"
-      content="Zenith Kandel — Projects Archive. Civic tech, off-grid disaster hardware, transit companions, and security vulnerability disclosures."
+      content="Complete archive of civic web apps, off-grid RF disaster hardware, Kathmandu transit tools, IoT agriculture builds, and security disclosures by Zenith Kandel."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Zenith Kandel — Projects & Archive" />
+    <meta name="author" content="Zenith Kandel" />
     <meta
-      property="og:description"
-      content="All builds, hardware prototypes, civic tools, and security research by Zenith Kandel."
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://zenithkandel.com.np/assets/images/me-with-transparent-background.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Projects &amp; Archive — Zenith Kandel</title>
+    <meta name="is-agentic-site-type" content="content" />
+    <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1214" media="(prefers-color-scheme: dark)" />
 
     <link rel="canonical" href="https://zenithkandel.com.np/projects/" />
+    <link rel="alternate" type="text/markdown" href="https://zenithkandel.com.np/projects/index.md" title="Markdown version" />
+    <link rel="alternate" type="application/json" href="https://zenithkandel.com.np/data/data.json" title="Portfolio JSON dataset" />
+    <link rel="describedby" type="text/markdown" href="https://zenithkandel.com.np/llms.txt" />
 
-    <!-- Preload key cursor assets -->
-    <link rel="preload" href="../assets/svg/cursors/arrow.svg" as="image" />
-    <link rel="preload" href="../assets/svg/cursors/pointer.svg" as="image" />
-    <link rel="preload" href="../assets/svg/cursors/text.svg" as="image" />
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Zenith Kandel" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zenithkandel.com.np/projects/" />
+    <meta property="og:title" content="Projects and Security Archive, Zenith Kandel" />
+    <meta
+      property="og:description"
+      content="Civic tech, off-grid RF emergency systems, Kathmandu transit apps, IoT agriculture, and responsible security disclosures by Zenith Kandel."
+    />
+    <meta property="og:image" content="https://zenithkandel.com.np/assets/images/zenith-kandel-og.jpg" />
+    <meta property="og:image:secure_url" content="https://zenithkandel.com.np/assets/images/zenith-kandel-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Projects and Security Archive by Zenith Kandel" />
 
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects and Security Archive, Zenith Kandel" />
+    <meta
+      name="twitter:description"
+      content="Civic tech, off-grid RF emergency systems, Kathmandu transit apps, IoT agriculture, and security disclosures by Zenith Kandel."
+    />
+    <meta name="twitter:image" content="https://zenithkandel.com.np/assets/images/zenith-kandel-og.jpg" />
+    <meta name="twitter:image:alt" content="Projects and Security Archive by Zenith Kandel" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../assets/icons/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="../assets/icons/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Rethink+Sans:wght@700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Core & Modular Stylesheets -->
+    <!-- CollectionPage + BreadcrumbList + ItemList Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://zenithkandel.com.np/#website",
+                "url": "https://zenithkandel.com.np/",
+                "name": "Zenith Kandel"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://zenithkandel.com.np/#person",
+                "name": "Zenith Kandel",
+                "url": "https://zenithkandel.com.np/",
+                "sameAs": [
+                    "https://github.com/zenithkandel",
+                    "https://www.linkedin.com/in/zenithkandel",
+                    "https://instagram.com/kandel.zenith"
+                ]
+            },
+            {
+                "@type": "CollectionPage",
+                "@id": "https://zenithkandel.com.np/projects/#webpage",
+                "url": "https://zenithkandel.com.np/projects/",
+                "name": "Projects and Security Archive, Zenith Kandel",
+                "description": "Complete archive of civic web apps, off-grid RF disaster hardware, Kathmandu transit tools, IoT agriculture builds, and security disclosures by Zenith Kandel.",
+                "inLanguage": "en",
+                "dateModified": "2026-11-29T00:00:00+05:45",
+                "isPartOf": {
+                    "@id": "https://zenithkandel.com.np/#website"
+                },
+                "author": {
+                    "@id": "https://zenithkandel.com.np/#person"
+                },
+                "about": {
+                    "@id": "https://zenithkandel.com.np/#person"
+                },
+                "mainEntity": {
+                    "@id": "https://zenithkandel.com.np/projects/#project-list"
+                },
+                "breadcrumb": {
+                    "@id": "https://zenithkandel.com.np/projects/#breadcrumb"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://zenithkandel.com.np/projects/#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Portfolio",
+                        "item": "https://zenithkandel.com.np/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Projects Archive",
+                        "item": "https://zenithkandel.com.np/projects/"
+                    }
+                ]
+            },
+            {
+                "@type": "ItemList",
+                "@id": "https://zenithkandel.com.np/projects/#project-list",
+                "name": "Projects and Security Disclosures Archive",
+                "numberOfItems": 7,
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#sastomahango",
+                            "name": "Sastomahango",
+                            "description": "Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.",
+                            "programmingLanguage": [
+                                "PHP",
+                                "SQL"
+                            ],
+                            "keywords": "Civic Tech, PHP, MySQL, Crowdsourced data, Hackathon build, RESTful API",
+                            "dateCreated": "2024",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#sastomahango"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "item": {
+                            "@type": "CreativeWork",
+                            "@id": "https://zenithkandel.com.np/projects/#lifeline",
+                            "name": "Lifeline",
+                            "genre": "Hardware & IoT",
+                            "description": "Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.",
+                            "keywords": "RF modules, Arduino, Resilience tech, Field-tested, Sub-GHz",
+                            "dateCreated": "2024",
+                            "image": {
+                                "@type": "ImageObject",
+                                "url": "https://zenithkandel.com.np/assets/images/projects/lifeline-rf-emergency-beacon.webp",
+                                "contentUrl": "https://zenithkandel.com.np/assets/images/projects/lifeline-rf-emergency-beacon.webp",
+                                "width": 1000,
+                                "height": 1184,
+                                "creator": {
+                                    "@id": "https://zenithkandel.com.np/#person"
+                                },
+                                "creditText": "Zenith Kandel"
+                            },
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#lifeline"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#sawari",
+                            "name": "Sawari",
+                            "description": "Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.",
+                            "programmingLanguage": "JavaScript",
+                            "keywords": "Transit, JavaScript, Routing logic, Kathmandu transit, Leaflet Maps",
+                            "dateCreated": "2025",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#sawari"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 4,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#agropan",
+                            "name": "AgroPan",
+                            "description": "Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.",
+                            "keywords": "Hardware & IoT, ESP series, Sensors, Precision agriculture, Field prototype, IoT",
+                            "dateCreated": "2024",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#agropan"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 5,
+                        "item": {
+                            "@type": "SoftwareSourceCode",
+                            "@id": "https://zenithkandel.com.np/projects/#edutrackpro",
+                            "name": "Edu Track Pro",
+                            "description": "RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.",
+                            "programmingLanguage": [
+                                "PHP",
+                                "SQL"
+                            ],
+                            "keywords": "EdTech, RFID, PHP, MySQL, EdTech, School pilot",
+                            "dateCreated": "2025",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#edutrackpro"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 6,
+                        "item": {
+                            "@type": "CreativeWork",
+                            "@id": "https://zenithkandel.com.np/projects/#kantipur-disclosure",
+                            "name": "Kantipur TV Polling System Disclosure",
+                            "genre": "Security vulnerability disclosure",
+                            "description": "Responsible disclosure of a critical poll manipulation and authorization boundary flaw on the web platform of Kantipur Television.",
+                            "keywords": "Vulnerability research, Responsible disclosure, Web security, Authorization",
+                            "dateCreated": "2025",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#kantipur-disclosure"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 7,
+                        "item": {
+                            "@type": "CreativeWork",
+                            "@id": "https://zenithkandel.com.np/projects/#monkeytype-disclosure",
+                            "name": "Monkeytype Security Bug Report",
+                            "genre": "Security vulnerability disclosure",
+                            "description": "Responsible disclosure of a client-side logic vulnerability in Monkeytype, the open-source typing platform.",
+                            "keywords": "Vulnerability research, Responsible disclosure, Client-side logic, Open source",
+                            "dateCreated": "2025",
+                            "author": {
+                                "@id": "https://zenithkandel.com.np/#person"
+                            },
+                            "url": "https://zenithkandel.com.np/projects/#monkeytype-disclosure"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
     <link rel="stylesheet" href="../assets/css/tokens.css" />
     <link rel="stylesheet" href="../assets/css/nav.css" />
-    <link rel="stylesheet" href="../assets/css/hero.css" />
-    <link rel="stylesheet" href="../assets/css/sections.css" />
     <link rel="stylesheet" href="../assets/css/footer.css" />
-    <link rel="stylesheet" href="../assets/css/svg-art.css" />
-    <link rel="stylesheet" href="../assets/css/animations.css" />
     <link rel="stylesheet" href="../assets/css/life.css" />
-    <link rel="stylesheet" href="../assets/css/responsive.css" />
     <link rel="stylesheet" href="../assets/css/projects.css" />
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000d10'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,sans-serif' font-size='18' font-weight='800' fill='%23ffffff'%3EZ%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
   </head>
   <body class="surface--light">
-    <!-- Custom cursor (macOS-style) -->
-    <div class="cursor" id="cursor" aria-hidden="true">
-      <img
-        class="cursor__arrow"
-        data-cursor="arrow"
-        src="../assets/svg/cursors/arrow.svg"
-        alt=""
-        draggable="false"
-      />
-      <img
-        class="cursor__pointer"
-        data-cursor="pointer"
-        src="../assets/svg/cursors/pointer.svg"
-        alt=""
-        draggable="false"
-      />
-      <img
-        class="cursor__text"
-        data-cursor="text"
-        src="../assets/svg/cursors/text.svg"
-        alt=""
-        draggable="false"
-      />
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Page loader -->
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader__inner">
-        <div class="loader__bar"><span></span></div>
-        <span class="loader__text">ARCHIVE · KTM / NP</span>
-      </div>
-    </div>
-
-    <!-- ============ NAVIGATION ============ -->
     <header class="nav" id="nav">
       <div class="nav__inner">
-        <a href="../index.html#work" class="nav__brand" aria-label="Zenith Kandel — Back to Portfolio">
+        <a href="../index.html#work" class="nav__brand" aria-label="Zenith Kandel, Back to portfolio">
           <span class="nav__mark" aria-hidden="true">ZK</span>
-          <span class="nav__word">← Back to Portfolio</span>
+          <span class="nav__word">Back to portfolio</span>
         </a>
 
         <div class="nav__actions">
           <button
+            type="button"
             class="theme-toggle"
             id="themeToggle"
-            aria-label="Toggle theme"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
           >
-            <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-            <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+            <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
           </button>
 
-          <a href="../cv.html" class="nav__cta">
-            <span>View CV</span>
-          </a>
+          <a href="../cv.html" class="nav__cta">View CV</a>
         </div>
       </div>
     </header>
 
-    <main class="archive-main">
+    <main id="main" class="archive-main">
       <div class="archive-container">
-        <!-- ============ EDITORIAL HEADER ============ -->
         <header class="archive-header">
-          <span class="archive-header__index">02 — Archive</span>
           <div class="archive-header__title-row">
-            <h1 class="archive-header__title">All Projects.</h1>
-            <span class="archive-header__count" id="archiveCount">[ Loading... ]</span>
+            <h1 class="archive-header__title">Projects and Security Archive</h1>
+            <span class="archive-header__count" id="archiveCount">7 entries</span>
           </div>
+          <p class="archive-header__lede">
+            Civic web apps, RF hardware, IoT, and security disclosures, 2024 to 2025.
+          </p>
         </header>
 
-        <!-- ============ MINIMAL TOOLBAR ============ -->
         <div class="archive-toolbar">
-          <div class="archive-search-wrap">
-            <svg class="archive-search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <form
+            class="archive-search-wrap"
+            id="archiveSearchForm"
+            role="search"
+            toolname="filter_projects"
+            tooldescription="Filter Zenith Kandel projects and security disclosures by keyword"
+          >
+            <svg class="archive-search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
             <input
-              type="text"
+              type="search"
               class="archive-search-input"
               id="archiveSearch"
-              placeholder="Search by title, description, or stack..."
-              aria-label="Search projects"
+              name="query"
+              placeholder="Search projects"
+              aria-label="Search projects by title, description, or technology"
+              toolparamdescription="Keyword across titles, descriptions, or technologies"
             />
-            <button class="archive-search-clear" id="archiveClear" aria-label="Clear search">&times;</button>
-          </div>
+            <button type="button" class="archive-search-clear" id="archiveClear" aria-label="Clear search">&times;</button>
+          </form>
 
-          <!-- Clean Text Category Tabs -->
-          <nav class="archive-categories" id="archiveCategories" aria-label="Project categories">
-            <!-- Populated by projects.js -->
-          </nav>
+          <div class="archive-categories" id="archiveCategories" role="group" aria-label="Filter by category">
+            <button type="button" class="archive-cat-btn is-active" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="archive-cat-btn" data-cat="featured" aria-pressed="false">Featured</button>
+            <button type="button" class="archive-cat-btn" data-cat="Civic Tech" aria-pressed="false">Civic Tech</button>
+            <button type="button" class="archive-cat-btn" data-cat="Hardware &amp; IoT" aria-pressed="false">Hardware &amp; IoT</button>
+            <button type="button" class="archive-cat-btn" data-cat="Transit" aria-pressed="false">Transit</button>
+            <button type="button" class="archive-cat-btn" data-cat="EdTech" aria-pressed="false">EdTech</button>
+            <button type="button" class="archive-cat-btn" data-cat="Security Research" aria-pressed="false">Security Research</button>
+          </div>
         </div>
 
-        <!-- ============ PROJECTS GRID ============ -->
-        <section class="archive-grid" id="projectsGrid">
-          <!-- Populated by projects.js -->
+        <section class="archive-grid" id="projectsGrid" aria-label="Project list">
+          <article class="archive-item" id="sastomahango" data-id="sastomahango">
+            <div class="archive-item__top">
+              <span class="archive-item__num">01</span>
+              <span class="archive-item__year">2024</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="sastomahango" aria-label="Open gallery and details for Sastomahango">
+              <img src="../assets/svg/projects/sastomahango.svg" alt="Sastomahango project diagram" width="200" height="200" loading="lazy" />
+            </button>
+            <span class="archive-item__tag">Civic tech, Web</span>
+            <h2 class="archive-item__title">Sastomahango</h2>
+            <p class="archive-item__desc">Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">Built to reduce price opacity in traditional Nepali retail and vegetable bazaars. Shoppers across municipal wards submit crowdsourced item prices and receipts, and the PHP and MySQL backend aggregates median local rates so consumers can spot sudden vendor markups.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>PHP</span><span>MySQL</span><span>Crowdsourced data</span><span>Hackathon build</span><span>RESTful API</span>
+            </div>
+            <div class="archive-item__footer">
+              <a href="https://github.com/zenithkandel" target="_blank" rel="noopener noreferrer" class="archive-cta-btn archive-cta-btn--secondary"><span>GitHub</span></a>
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="sastomahango"><span>Full details</span></button>
+            </div>
+          </article>
+          <article class="archive-item" id="lifeline" data-id="lifeline">
+            <div class="archive-item__top">
+              <span class="archive-item__num">02</span>
+              <span class="archive-item__year">2024</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="lifeline" aria-label="Open gallery and details for Lifeline">
+              <img src="../assets/images/projects/lifeline-rf-emergency-beacon.webp" alt="Lifeline hardware prototype and unit" width="1000" height="1184" loading="lazy" />
+              <span class="archive-item__photo-count">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>2</span>
+              </span>
+            </button>
+            <span class="archive-item__tag">Hardware, Off-grid</span>
+            <h2 class="archive-item__title">Lifeline</h2>
+            <p class="archive-item__desc">Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">Designed for Nepal’s rugged terrain during landslides and post-earthquake connectivity blackouts. The handheld Arduino and sub-GHz RF unit provides a physical 4x4 keypad and menu display (Emergency, Medical Emerg, Med Shortage, Evacuation) to transmit low-power radio alerts to a populated-area base station with a web portal relay, independent of cellular towers or internet.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>RF modules</span><span>Arduino</span><span>Resilience tech</span><span>Field-tested</span><span>Sub-GHz</span>
+            </div>
+            <div class="archive-item__footer">
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="lifeline"><span>Full details</span></button>
+            </div>
+          </article>
+          <article class="archive-item" id="sawari" data-id="sawari">
+            <div class="archive-item__top">
+              <span class="archive-item__num">03</span>
+              <span class="archive-item__year">2025</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="sawari" aria-label="Open gallery and details for Sawari">
+              <img src="../assets/svg/projects/sawari.svg" alt="Sawari project diagram" width="200" height="200" loading="lazy" />
+            </button>
+            <span class="archive-item__tag">Transit, Web app</span>
+            <h2 class="archive-item__title">Sawari</h2>
+            <p class="archive-item__desc">Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">Kathmandu’s public transit network lacks centralized timetables and unified route maps. Sawari models microbus, Sajha Yatayat, and tempo corridors using graph routing logic and Leaflet Maps to give riders step-by-step transfer instructions, fare estimates, road notes, and estimated travel times.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>JavaScript</span><span>Routing logic</span><span>Kathmandu transit</span><span>Leaflet Maps</span>
+            </div>
+            <div class="archive-item__footer">
+              <a href="https://github.com/zenithkandel" target="_blank" rel="noopener noreferrer" class="archive-cta-btn archive-cta-btn--secondary"><span>GitHub</span></a>
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="sawari"><span>Full details</span></button>
+            </div>
+          </article>
+          <article class="archive-item" id="agropan" data-id="agropan">
+            <div class="archive-item__top">
+              <span class="archive-item__num">04</span>
+              <span class="archive-item__year">2024</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="agropan" aria-label="Open gallery and details for AgroPan">
+              <img src="../assets/svg/projects/agropan.svg" alt="AgroPan project diagram" width="200" height="200" loading="lazy" />
+            </button>
+            <span class="archive-item__tag">IoT, Agriculture</span>
+            <h2 class="archive-item__title">AgroPan</h2>
+            <p class="archive-item__desc">Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">AgroPan pairs soil moisture, pH, and NPK nutrient probes with ESP microcontroller nodes to read live field chemistry. Readings feed a dashboard that matches measured soil conditions against seasonal crop requirements for Nepali growers.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>ESP series</span><span>Sensors</span><span>Precision agriculture</span><span>Field prototype</span><span>IoT</span>
+            </div>
+            <div class="archive-item__footer">
+              <a href="https://github.com/zenithkandel" target="_blank" rel="noopener noreferrer" class="archive-cta-btn archive-cta-btn--secondary"><span>GitHub</span></a>
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="agropan"><span>Full details</span></button>
+            </div>
+          </article>
+          <article class="archive-item" id="edutrackpro" data-id="edutrackpro">
+            <div class="archive-item__top">
+              <span class="archive-item__num">05</span>
+              <span class="archive-item__year">2025</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="edutrackpro" aria-label="Open gallery and details for Edu Track Pro">
+              <img src="../assets/svg/projects/edutrackpro.svg" alt="Edu Track Pro project diagram" width="200" height="200" loading="lazy" />
+            </button>
+            <span class="archive-item__tag">RFID, EdTech</span>
+            <h2 class="archive-item__title">Edu Track Pro</h2>
+            <p class="archive-item__desc">RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">Paper roll-calls consume classroom time across secondary schools. Edu Track Pro pairs gate-mounted RFID card readers with a PHP and MySQL dashboard so student taps log arrival times immediately and teachers see live classroom attendance.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>RFID</span><span>PHP</span><span>MySQL</span><span>EdTech</span><span>School pilot</span>
+            </div>
+            <div class="archive-item__footer">
+              <a href="https://github.com/zenithkandel" target="_blank" rel="noopener noreferrer" class="archive-cta-btn archive-cta-btn--secondary"><span>GitHub</span></a>
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="edutrackpro"><span>Full details</span></button>
+            </div>
+          </article>
+          <article class="archive-item" id="kantipur-disclosure" data-id="kantipur-disclosure">
+            <div class="archive-item__top">
+              <span class="archive-item__num">06</span>
+              <span class="archive-item__year">2025</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="kantipur-disclosure" aria-label="Open gallery and details for Kantipur TV Polling System Disclosure">
+              <img src="../assets/svg/emblems/research.svg" alt="Kantipur TV Polling System Disclosure project diagram" width="200" height="200" loading="lazy" />
+            </button>
+            <span class="archive-item__tag">Security, Disclosure</span>
+            <h2 class="archive-item__title">Kantipur TV Polling System Disclosure</h2>
+            <p class="archive-item__desc">Responsible disclosure of a critical poll manipulation and authorization boundary flaw on the web platform of Kantipur Television.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">Identified an authorization boundary and poll manipulation vulnerability on Kantipur.tv, one of Nepal’s major national news broadcasters. Coordinated responsibly with the technical team to verify root cause and confirm the upstream patch.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>Vulnerability research</span><span>Responsible disclosure</span><span>Web security</span><span>Authorization</span>
+            </div>
+            <div class="archive-item__footer">
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="kantipur-disclosure"><span>Full details</span></button>
+            </div>
+          </article>
+          <article class="archive-item" id="monkeytype-disclosure" data-id="monkeytype-disclosure">
+            <div class="archive-item__top">
+              <span class="archive-item__num">07</span>
+              <span class="archive-item__year">2025</span>
+            </div>
+            <button type="button" class="archive-item__banner" data-open-project="monkeytype-disclosure" aria-label="Open gallery and details for Monkeytype Security Bug Report">
+              <img src="../assets/svg/emblems/research.svg" alt="Monkeytype Security Bug Report project diagram" width="200" height="200" loading="lazy" />
+            </button>
+            <span class="archive-item__tag">Security, Disclosure</span>
+            <h2 class="archive-item__title">Monkeytype Security Bug Report</h2>
+            <p class="archive-item__desc">Responsible disclosure of a client-side logic vulnerability in Monkeytype, the open-source typing platform.</p>
+            <details class="archive-item__specs">
+              <summary>Architecture and context</summary>
+              <p class="archive-item__long">Discovered a client-side logic bug in the open-source typing platform Monkeytype, documented reproducible steps, and coordinated privately with project maintainers until the fix shipped upstream.</p>
+            </details>
+            <div class="archive-item__chips">
+              <span>Vulnerability research</span><span>Responsible disclosure</span><span>Client-side logic</span><span>Open source</span>
+            </div>
+            <div class="archive-item__footer">
+              <button type="button" class="archive-cta-btn archive-cta-btn--ghost" data-open-project="monkeytype-disclosure"><span>Full details</span></button>
+            </div>
+          </article>
         </section>
 
-        <!-- Empty State -->
-        <div class="archive-empty" id="archiveEmpty">
-          <p class="archive-empty__text">No projects found matching your search.</p>
-          <button class="archive-empty__btn" id="archiveReset">Clear filters</button>
+        <div class="archive-empty" id="archiveEmpty" aria-live="polite">
+          <p class="archive-empty__text">No matching projects found for that query or filter.</p>
+          <button type="button" class="btn btn--primary" id="archiveReset">Reset filters</button>
         </div>
       </div>
     </main>
 
-    <!-- ============ PROJECT OVERVIEW MODAL ============ -->
-    <div class="archive-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <!-- Project Overview Modal -->
+    <div class="archive-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
       <div class="archive-modal__backdrop"></div>
-      <div class="archive-modal__dialog" id="projectModalDialog">
-        <!-- Populated by projects.js -->
-      </div>
+      <div class="archive-modal__dialog" id="projectModalDialog"></div>
     </div>
 
-    <!-- ============ FOOTER ============ -->
     <footer class="footer surface surface--light">
       <div class="section">
         <div class="footer__top">
           <span class="footer__brand" data-scramble aria-label="Zenith Kandel">Zenith Kandel</span>
-          <span class="footer__role">Developer · Security Researcher · Builder</span>
+          <span class="footer__role">Full-stack developer and security researcher</span>
         </div>
 
         <hr class="footer__rule" aria-hidden="true" />
@@ -186,21 +560,210 @@
           <a href="../index.html#work" class="footer__link">Work</a>
           <a href="../index.html#stack" class="footer__link">Stack</a>
           <a href="../index.html#research" class="footer__link">Research</a>
+          <a href="../cv.html" class="footer__link">CV</a>
           <a href="../index.html#contact" class="footer__link">Contact</a>
         </nav>
 
         <div class="footer__bottom">
-          <span>© 2026 Zenith Kandel — Built in Kathmandu, Nepal.</span>
-          <span class="footer__mono">v 2.0 · Projects Archive</span>
+          <span>© 2026 Zenith Kandel, Kathmandu, Nepal.</span>
+          <div class="footer__meta-links">
+            <a href="../llms.txt" class="footer__meta-link">llms.txt</a>
+            <a href="../data/data.json" class="footer__meta-link">data.json</a>
+            <a href="../.well-known/security.txt" class="footer__meta-link">security.txt</a>
+          </div>
         </div>
       </div>
     </footer>
 
-    <!-- Page-wipe transition overlay -->
     <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
-    <!-- Scripts -->
-    <script src="../assets/js/cursor.js" defer></script>
+    <script id="projectsData" type="application/json">
+    {
+        "projects": [
+            {
+                "id": "sastomahango",
+                "slug": "sastomahango",
+                "num": "01",
+                "title": "Sastomahango",
+                "tag": "Civic tech, Web",
+                "category": "Civic Tech",
+                "year": "2024",
+                "featured": true,
+                "badge": "Hackathon build",
+                "description": "Crowdsourced price index for everyday goods in Kathmandu. Shoppers submit local bazaar prices so buyers can check fair market rates before paying.",
+                "longDescription": "Built to reduce price opacity in traditional Nepali retail and vegetable bazaars. Shoppers across municipal wards submit crowdsourced item prices and receipts, and the PHP and MySQL backend aggregates median local rates so consumers can spot sudden vendor markups.",
+                "chips": [
+                    "PHP",
+                    "MySQL",
+                    "Crowdsourced data",
+                    "Hackathon build",
+                    "RESTful API"
+                ],
+                "coverImage": "assets/svg/projects/sastomahango.svg",
+                "images": [
+                    "assets/svg/projects/sastomahango.svg"
+                ],
+                "githubUrl": "https://github.com/zenithkandel",
+                "liveUrl": ""
+            },
+            {
+                "id": "lifeline",
+                "slug": "lifeline",
+                "num": "02",
+                "title": "Lifeline",
+                "tag": "Hardware, Off-grid",
+                "category": "Hardware & IoT",
+                "year": "2024",
+                "featured": true,
+                "badge": "Field prototype",
+                "description": "Off-grid sub-GHz RF emergency beacon for landslides and post-quake blackouts. When cellular towers fail, the handheld keypad sends distress alerts to a base receiver.",
+                "longDescription": "Designed for Nepal’s rugged terrain during landslides and post-earthquake connectivity blackouts. The handheld Arduino and sub-GHz RF unit provides a physical 4x4 keypad and menu display (Emergency, Medical Emerg, Med Shortage, Evacuation) to transmit low-power radio alerts to a populated-area base station with a web portal relay, independent of cellular towers or internet.",
+                "chips": [
+                    "RF modules",
+                    "Arduino",
+                    "Resilience tech",
+                    "Field-tested",
+                    "Sub-GHz"
+                ],
+                "coverImage": "assets/images/projects/lifeline-rf-emergency-beacon.webp",
+                "images": [
+                    "assets/images/projects/lifeline-rf-emergency-beacon.webp",
+                    "assets/svg/projects/lifeline.svg"
+                ],
+                "githubUrl": "",
+                "liveUrl": ""
+            },
+            {
+                "id": "sawari",
+                "slug": "sawari",
+                "num": "03",
+                "title": "Sawari",
+                "tag": "Transit, Web app",
+                "category": "Transit",
+                "year": "2025",
+                "featured": true,
+                "badge": "Web prototype",
+                "description": "Kathmandu public transport companion. Pick an origin and destination to get the bus line, route, fare estimate, road notes, and travel time.",
+                "longDescription": "Kathmandu’s public transit network lacks centralized timetables and unified route maps. Sawari models microbus, Sajha Yatayat, and tempo corridors using graph routing logic and Leaflet Maps to give riders step-by-step transfer instructions, fare estimates, road notes, and estimated travel times.",
+                "chips": [
+                    "JavaScript",
+                    "Routing logic",
+                    "Kathmandu transit",
+                    "Leaflet Maps"
+                ],
+                "coverImage": "assets/svg/projects/sawari.svg",
+                "images": [
+                    "assets/svg/projects/sawari.svg"
+                ],
+                "githubUrl": "https://github.com/zenithkandel",
+                "liveUrl": ""
+            },
+            {
+                "id": "agropan",
+                "slug": "agropan",
+                "num": "04",
+                "title": "AgroPan",
+                "tag": "IoT, Agriculture",
+                "category": "Hardware & IoT",
+                "year": "2024",
+                "featured": true,
+                "badge": "Field prototype",
+                "description": "Soil sensor rig measuring moisture, pH, and nutrient levels in the field to recommend seasonal crops suited to what is actually in the ground.",
+                "longDescription": "AgroPan pairs soil moisture, pH, and NPK nutrient probes with ESP microcontroller nodes to read live field chemistry. Readings feed a dashboard that matches measured soil conditions against seasonal crop requirements for Nepali growers.",
+                "chips": [
+                    "ESP series",
+                    "Sensors",
+                    "Precision agriculture",
+                    "Field prototype",
+                    "IoT"
+                ],
+                "coverImage": "assets/svg/projects/agropan.svg",
+                "images": [
+                    "assets/svg/projects/agropan.svg"
+                ],
+                "githubUrl": "https://github.com/zenithkandel",
+                "liveUrl": ""
+            },
+            {
+                "id": "edutrackpro",
+                "slug": "edutrackpro",
+                "num": "05",
+                "title": "Edu Track Pro",
+                "tag": "RFID, EdTech",
+                "category": "EdTech",
+                "year": "2025",
+                "featured": true,
+                "badge": "School pilot",
+                "description": "RFID student attendance system for Nepali schools. Students tap ID cards at the gate to log attendance for teachers, replacing paper registers.",
+                "longDescription": "Paper roll-calls consume classroom time across secondary schools. Edu Track Pro pairs gate-mounted RFID card readers with a PHP and MySQL dashboard so student taps log arrival times immediately and teachers see live classroom attendance.",
+                "chips": [
+                    "RFID",
+                    "PHP",
+                    "MySQL",
+                    "EdTech",
+                    "School pilot"
+                ],
+                "coverImage": "assets/svg/projects/edutrackpro.svg",
+                "images": [
+                    "assets/svg/projects/edutrackpro.svg"
+                ],
+                "githubUrl": "https://github.com/zenithkandel",
+                "liveUrl": ""
+            },
+            {
+                "id": "kantipur-disclosure",
+                "slug": "kantipur-disclosure",
+                "num": "06",
+                "title": "Kantipur TV Polling System Disclosure",
+                "tag": "Security, Disclosure",
+                "category": "Security Research",
+                "year": "2025",
+                "featured": false,
+                "badge": "Resolved upstream",
+                "description": "Responsible disclosure of a critical poll manipulation and authorization boundary flaw on the web platform of Kantipur Television.",
+                "longDescription": "Identified an authorization boundary and poll manipulation vulnerability on Kantipur.tv, one of Nepal’s major national news broadcasters. Coordinated responsibly with the technical team to verify root cause and confirm the upstream patch.",
+                "chips": [
+                    "Vulnerability research",
+                    "Responsible disclosure",
+                    "Web security",
+                    "Authorization"
+                ],
+                "coverImage": "assets/svg/emblems/research.svg",
+                "images": [
+                    "assets/svg/emblems/research.svg"
+                ],
+                "githubUrl": "",
+                "liveUrl": ""
+            },
+            {
+                "id": "monkeytype-disclosure",
+                "slug": "monkeytype-disclosure",
+                "num": "07",
+                "title": "Monkeytype Security Bug Report",
+                "tag": "Security, Disclosure",
+                "category": "Security Research",
+                "year": "2025",
+                "featured": false,
+                "badge": "Resolved upstream",
+                "description": "Responsible disclosure of a client-side logic vulnerability in Monkeytype, the open-source typing platform.",
+                "longDescription": "Discovered a client-side logic bug in the open-source typing platform Monkeytype, documented reproducible steps, and coordinated privately with project maintainers until the fix shipped upstream.",
+                "chips": [
+                    "Vulnerability research",
+                    "Responsible disclosure",
+                    "Client-side logic",
+                    "Open source"
+                ],
+                "coverImage": "assets/svg/emblems/research.svg",
+                "images": [
+                    "assets/svg/emblems/research.svg"
+                ],
+                "githubUrl": "",
+                "liveUrl": ""
+            }
+        ]
+    }
+    </script>
+
     <script src="../assets/js/reveal.js" defer></script>
     <script src="../assets/js/footer-life.js" defer></script>
     <script src="../assets/js/page-wipe.js" defer></script>

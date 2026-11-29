@@ -1,0 +1,101 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Zenith Kandel Portfolio Public Data API",
+    "version": "2.0.0",
+    "description": "Static read-only JSON endpoints exposing Zenith Kandel's portfolio dataset, project catalog, security disclosures, and JSON Resume.",
+    "contact": {
+      "name": "Zenith Kandel",
+      "url": "https://zenithkandel.com.np/#contact",
+      "email": "zenithkandel0@gmail.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://zenithkandel.com.np",
+      "description": "Production origin"
+    }
+  ],
+  "paths": {
+    "/data/data.json": {
+      "get": {
+        "operationId": "getPortfolioData",
+        "summary": "Get complete portfolio dataset",
+        "description": "Returns profile metadata, hero summary, about metrics, featured work, stack, security disclosures, contact fields, and full projects catalog.",
+        "responses": {
+          "200": {
+            "description": "Canonical portfolio JSON document",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PortfolioData" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resume.json": {
+      "get": {
+        "operationId": "getJsonResume",
+        "summary": "Get JSON Resume",
+        "description": "Returns Zenith Kandel's curriculum vitae conforming to the jsonresume.org schema.",
+        "responses": {
+          "200": {
+            "description": "JSON Resume document",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "readOnly": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PortfolioData": {
+        "type": "object",
+        "readOnly": true,
+        "properties": {
+          "meta": { "type": "object", "readOnly": true },
+          "brand": { "type": "object", "readOnly": true },
+          "hero": { "type": "object", "readOnly": true },
+          "about": { "type": "object", "readOnly": true },
+          "work": { "type": "object", "readOnly": true },
+          "stack": { "type": "object", "readOnly": true },
+          "research": { "type": "object", "readOnly": true },
+          "contact": { "type": "object", "readOnly": true },
+          "projects": {
+            "type": "array",
+            "readOnly": true,
+            "items": { "$ref": "#/components/schemas/Project" }
+          }
+        },
+        "required": ["meta", "brand", "hero", "about", "work", "stack", "research", "contact", "projects"]
+      },
+      "Project": {
+        "type": "object",
+        "readOnly": true,
+        "properties": {
+          "id": { "type": "string", "readOnly": true },
+          "slug": { "type": "string", "readOnly": true },
+          "num": { "type": "string", "readOnly": true },
+          "title": { "type": "string", "readOnly": true },
+          "tag": { "type": "string", "readOnly": true },
+          "category": { "type": "string", "readOnly": true },
+          "year": { "type": "string", "readOnly": true },
+          "featured": { "type": "boolean", "readOnly": true },
+          "badge": { "type": "string", "readOnly": true },
+          "description": { "type": "string", "readOnly": true },
+          "longDescription": { "type": "string", "readOnly": true },
+          "chips": { "type": "array", "items": { "type": "string" }, "readOnly": true },
+          "githubUrl": { "type": "string", "readOnly": true },
+          "liveUrl": { "type": "string", "readOnly": true }
+        },
+        "required": ["id", "title", "description", "year"]
+      }
+    }
+  }
+}
