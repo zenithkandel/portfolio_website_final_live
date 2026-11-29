@@ -1,0 +1,103 @@
+/* ==========================================================================
+   LOADER — Apple-inspired monochrome cursive signature intro
+   Identical centered composition across 16:9, 9:16, tablet, and ultrawide.
+   ========================================================================== */
+
+.zk-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  transition:
+    opacity 0.65s var(--ease-apple),
+    transform 0.65s var(--ease-apple),
+    visibility 0.65s;
+}
+
+.zk-loader.is-done {
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.zk-loader__stage {
+  width: min(88vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.zk-loader__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.zk-loader__path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zk-loader__path--thin {
+  stroke-width: 4.5;
+}
+
+.zk-loader__skip {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  right: max(20px, env(safe-area-inset-right, 20px));
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  animation: zk-fade-in 0.4s var(--ease-apple) 0.5s forwards;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.zk-loader__skip:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+@keyframes zk-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .zk-loader__stage {
+    width: min(92vw, 420px);
+  }
+  .zk-loader__path {
+    stroke-width: 6.5;
+  }
+  .zk-loader__path--thin {
+    stroke-width: 5.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zk-loader {
+    transition: opacity 0.2s linear, visibility 0.2s;
+  }
+}
