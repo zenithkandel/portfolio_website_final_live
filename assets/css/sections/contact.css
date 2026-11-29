@@ -1,56 +1,95 @@
 /* ==========================================================================
-   CONTACT — Walkable Monochrome Nodes Stage (Zero Slop)
-   Zenith can walk & jump across the 5 contact nodes.
+   CONTACT — Framed Monochrome Nodes Stage & Quick Copy Actions
    ========================================================================== */
 
 .zk-contact__stage {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(32px, 6vh, 64px);
+  gap: clamp(28px, 5vh, 52px);
   min-height: calc(100dvh - 210px);
+}
+
+.zk-contact__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
 .zk-contact__lead {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
   font-weight: 700;
   line-height: 1.32;
   letter-spacing: -0.03em;
   max-width: 22ch;
 }
 
+.zk-contact__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zk-copy-btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+
+.zk-copy-btn:hover {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg-elevated));
+}
+
 .zk-contact__nodes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  padding-top: 32px;
+  gap: 12px;
 }
 
 .zk-cnode {
+  border: 1px solid var(--rule);
   border-top: 2px solid var(--rule-strong);
-  padding: 14px 8px 12px 0;
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition: border-color 0.2s var(--ease-out);
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 112px;
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
 }
 
 .zk-cnode:hover,
 .zk-cnode.is-zenith-here {
+  border-color: var(--rule-strong);
   border-top-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg-elevated));
 }
 
 .zk-cnode__label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
 .zk-cnode__val {
-  font-size: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--ink);
   word-break: break-word;
 }
@@ -64,7 +103,7 @@
   align-items: center;
   gap: 16px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-muted);
   flex-wrap: wrap;
 }
@@ -72,12 +111,14 @@
 @media (max-width: 960px), (max-aspect-ratio: 4/5) {
   .zk-contact__nodes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
   }
 }
 
 @media (max-width: 500px) {
   .zk-contact__nodes {
     grid-template-columns: 1fr;
+  }
+  .zk-cnode {
+    min-height: auto;
   }
 }

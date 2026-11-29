@@ -132,6 +132,9 @@
     pushUpPhase: 0,
     pushUpReps: 0,
     dropCooldown: 0,
+    dropThroughY: -1,
+    targetEl: null,
+    lastDownTap: 0,
     coyoteFrames: 0,
     facing: 1,
     runCycle: 0,
@@ -180,11 +183,13 @@
     }
   };
 
-  const jumpTo = (tx, ty, isAuto = false) => {
+  const jumpTo = (tx, ty, isAuto = false, targetEl = null) => {
     zenith.hanging = false;
     zenith.hungHook = null;
     zenith.swing = null;
     zenith.pushUp = false;
+    zenith.targetEl = targetEl;
+    zenith.dropThroughY = targetEl ? ty - 6 : -1;
     const dx = tx - zenith.x;
     const dy = ty - zenith.y;
     zenith.facing = dx >= 0 ? 1 : -1;
@@ -327,7 +332,7 @@
     markInteracted();
     collectGeometry();
     const r = platTarget.getBoundingClientRect();
-    jumpTo(r.left + Math.min(36, r.width * 0.4), r.top, false);
+    jumpTo(r.left + Math.min(36, r.width * 0.4), r.top, false, platTarget);
   });
 
   // Hovering hero CTAs or contact nodes invites Zenith over
@@ -431,11 +436,24 @@
       } else if (zenith.grounded) {
         e.preventDefault();
         markInteracted();
+        const nowTap = performance.now();
         if (!keys.down) {
-          keys.down = true;
-          zenith.pushUp = true;
-          zenith.pushUpPhase = 0;
-          zenith.vx = 0;
+          if (nowTap - zenith.lastDownTap < 320) {
+            // Double-tap Down/S drops cleanly through current row to the row below
+            zenith.pushUp = false;
+            zenith.grounded = false;
+            zenith.dropThroughY = zenith.y + 18;
+            zenith.targetEl = null;
+            zenith.y += 4;
+            zenith.vy = 2;
+            zenith.lastDownTap = 0;
+          } else {
+            zenith.lastDownTap = nowTap;
+            keys.down = true;
+            zenith.pushUp = true;
+            zenith.pushUpPhase = 0;
+            zenith.vx = 0;
+          }
         }
       }
     } else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') {
@@ -926,7 +944,11 @@
     let landed = false;
     if (!zenith.hanging && zenith.vy >= 0) {
       for (const p of platforms) {
+        if (zenith.targetEl && p.el !== zenith.targetEl && p.el !== null) continue;
+        if (!zenith.targetEl && zenith.dropThroughY > 0 && p.top < zenith.dropThroughY) continue;
         if (zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && prevY <= p.top + 8 && zenith.y >= p.top) {
+          zenith.targetEl = null;
+          zenith.dropThroughY = -1;
           const impactVy = zenith.vy;
           zenith.y = p.top;
           if (!zenith.grounded && impactVy > 2.5) {
@@ -964,6 +986,8 @@
     if (zenith.x < 16) { zenith.x = 16; zenith.vx = Math.max(0, zenith.vx); }
     if (zenith.x > w - 16) { zenith.x = w - 16; zenith.vx = Math.min(0, zenith.vx); }
     if (zenith.y > h - 12) {
+      zenith.targetEl = null;
+      zenith.dropThroughY = -1;
       const impactVy = zenith.vy;
       zenith.y = h - 12;
       if (!zenith.grounded && manual && impactVy >= HURT_VY_THRESHOLD) {
