@@ -29,9 +29,9 @@
 }
 
 .zk-step--1 { margin-bottom: 0; }
-.zk-step--2 { margin-bottom: 32px; }
-.zk-step--3 { margin-bottom: 64px; }
-.zk-step--4 { margin-bottom: 96px; }
+.zk-step--2 { margin-bottom: 20px; }
+.zk-step--3 { margin-bottom: 40px; }
+.zk-step--4 { margin-bottom: 60px; }
 
 .zk-step:hover,
 .zk-step.is-zenith-here {

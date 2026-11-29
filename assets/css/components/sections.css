@@ -130,7 +130,7 @@ html.js .zk-page.is-visible .zk-anim {
   }
   .zk-page {
     padding-top: calc(68px + 32px);
-    padding-bottom: 64px;
+    padding-bottom: 88px;
   }
   .zk-page__head {
     flex-direction: column;
