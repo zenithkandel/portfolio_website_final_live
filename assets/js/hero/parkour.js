@@ -81,6 +81,7 @@
   };
 
   const INTERACTION_COOLDOWN_MS = 35000;
+  const INITIAL_WAIT_MS = 5000;
   const GRAVITY = 0.46;
   const JUMP_VY = -10.8;
   const HURT_VY_THRESHOLD = 11.2;
@@ -91,7 +92,7 @@
     y: 80,
     vx: 0,
     vy: 0,
-    grounded: false,
+    grounded: true,
     coyoteFrames: 0,
     facing: 1,
     runCycle: 0,
@@ -103,10 +104,11 @@
     mouseX: -999,
     mouseY: -999,
     active: false,
+    startedAt: 0,
     lastInteractionAt: -INTERACTION_COOLDOWN_MS,
     hasInteractedOnce: false,
     bubbleText: 'play with me · ← ↑ →',
-    bubbleUntil: Infinity,
+    bubbleUntil: 0,
     hurtUntil: 0
   };
 
@@ -226,12 +228,12 @@
 
   const drawThoughtBubble = (ink, bg, rule) => {
     const now = performance.now();
-    const showPrompt = !runner.hasInteractedOnce || (!isManualMode() && runner.idleFrames > 45);
-    const activeBubble = now < runner.bubbleUntil;
+    const inInitial5s = (now - runner.startedAt) < INITIAL_WAIT_MS;
+    const activeHurt = isManualMode() && now < runner.bubbleUntil;
 
     let text = null;
-    if (activeBubble) text = runner.bubbleText;
-    else if (showPrompt) text = 'play with me · ← ↑ →';
+    if (activeHurt) text = runner.bubbleText;
+    else if (!runner.hasInteractedOnce && inInitial5s) text = 'play with me · ← ↑ →';
 
     if (!text) return;
 
@@ -387,7 +389,9 @@
   const update = () => {
     if (!runner.active) return;
 
+    const now = performance.now();
     const manual = isManualMode();
+    const inInitial5s = (now - runner.startedAt) < INITIAL_WAIT_MS;
 
     // Smooth horizontal acceleration for keyboard walking
     if (keys.left && !keys.right) {
@@ -401,14 +405,14 @@
       if (Math.abs(runner.vx) < 0.08) runner.vx = 0;
     }
 
-    // Autonomous parkour ONLY when 35s have passed without user interaction
+    // Autonomous parkour ONLY after initial 5s and 35s cooldown after interaction
     if (runner.grounded) {
       runner.coyoteFrames = 6;
       runner.idleFrames++;
       if (!keys.left && !keys.right && runner.mouseX > 0 && Math.abs(runner.vx) < 0.2) {
         runner.facing = runner.mouseX >= runner.x ? 1 : -1;
       }
-      if (!manual && runner.idleFrames > runner.nextHopAt) {
+      if (!inInitial5s && !manual && runner.idleFrames > runner.nextHopAt) {
         runner.idleFrames = 0;
         runner.nextHopAt = 110 + Math.random() * 120;
         pickRandomPlatformHop();
@@ -433,7 +437,7 @@
           const impactVy = runner.vy;
           runner.y = p.top;
           if (!runner.grounded && impactVy > 2.5) {
-            if (impactVy >= HURT_VY_THRESHOLD) {
+            if (manual && impactVy >= HURT_VY_THRESHOLD) {
               runner.squash = 0.56;
               runner.hurtUntil = performance.now() + 2200;
               spawnDust(runner.x, runner.y, 14, 4.5);
@@ -464,7 +468,7 @@
     if (runner.y > h - 12) {
       const impactVy = runner.vy;
       runner.y = h - 12;
-      if (!runner.grounded && impactVy >= HURT_VY_THRESHOLD) {
+      if (!runner.grounded && manual && impactVy >= HURT_VY_THRESHOLD) {
         runner.squash = 0.56;
         runner.hurtUntil = performance.now() + 2200;
         spawnDust(runner.x, runner.y, 14, 4.5);
@@ -511,10 +515,12 @@
     if (platforms.length) {
       const titlePlat = platforms[0];
       runner.x = titlePlat.left + 44;
-      runner.y = -20;
-      runner.vy = 2;
-      runner.vx = 1.2;
+      runner.y = titlePlat.top;
+      runner.vy = 0;
+      runner.vx = 0;
+      runner.grounded = true;
     }
+    runner.startedAt = performance.now();
     runner.active = true;
   };
 
