@@ -1,0 +1,745 @@
+{
+  "featured": [
+    {
+      "slug": "pos",
+      "folder_name": "pos",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\pos",
+      "tag": "Commercial / POS",
+      "tech_stack": [
+        "Python",
+        "JavaScript"
+      ],
+      "score": 94,
+      "loc": 48963,
+      "files_count": 981,
+      "created_at": "2026-09-26 13:20:05",
+      "modified_at": "2026-11-08 12:37:11",
+      "catalog_description": "Comprehensive Point-of-Sale (POS) & Retail Management System featuring billing, inventory tracking, product catalog, sales reporting, and thermal receipt printing.",
+      "readme_excerpt": "# Himalix POS\n\nEnterprise-grade, offline-first Point of Sale (POS), Inventory Master, and Nepal IRD-compliant billing system built for retail operations in Nepal. Engineered with Python 3.11+ (Django 5.2 LTS), MariaDB / MySQL InnoDB, Waitress WSGI, and HTMX.\n\n---\n\n## 🚀 Quick Start\n\n### 1. Launch Services\n\n```powershell\n# Step 1: Ensure MariaDB (MySQL) is running on port 3306\n& \"C:\\xampp\\mysql\\bin\\mysqld.exe\" --defaults-file=\"C:\\xampp\\mysql\\bin\\my.ini\" --standalone\n\n# Step 2: Launch Waitress POS Production Server on port 8000\npython run_pos_server.py\n```\n\n### 2. Access the Application\n\n- **POS",
+      "git_remote": "https://github.com/zenithkandel/himalix-pos.git",
+      "dependencies": []
+    },
+    {
+      "slug": "sawari111",
+      "folder_name": "sawari111",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\sawari111",
+      "tag": "Public Transit / Navigation",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 87,
+      "loc": 26549,
+      "files_count": 100,
+      "created_at": "2026-02-04 14:13:53",
+      "modified_at": "2026-03-11 13:19:15",
+      "catalog_description": "Public Transit & Route Navigation Platform ('Sawari') for Nepal, featuring bus route mapping, fare calculator, stop search, and transit schedules.",
+      "readme_excerpt": "# SAWARI\n\n**Navigate Nepal's Public Transport with Ease**\n\nSAWARI is a community-driven public transportation guide for Nepal. It helps users find optimal bus routes, fare information, and real-time guidance for navigating the crowded cities using public transport.\n\n## Features\n\n- **Smart Route Planning** — Find the best bus routes between any two points\n- **Bus Transfer Guidance** — Seamless switching between buses with clear instructions\n- **Fare Calculation** — Accurate fare estimates with student/senior discounts\n- **Tourist Mode** — Helpful phrases and safety tips for visitors\n- **Communi",
+      "git_remote": "https://github.com/zenithkandel/sawari.git",
+      "dependencies": []
+    },
+    {
+      "slug": "lifeline-new",
+      "folder_name": "lifeline-new",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\lifeline-new",
+      "tag": "Healthcare / Emergency",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 86,
+      "loc": 27583,
+      "files_count": 102,
+      "created_at": "2026-07-30 23:15:22",
+      "modified_at": "2026-09-16 15:49:35",
+      "catalog_description": "Emergency Response & Healthcare Coordination Network ('LifeLine') connecting emergency responders, hospitals, blood donors, and citizens.",
+      "readme_excerpt": "# 🌐 LifeLine — Master Cloud API & Mission Command Architecture\n\n> **The Definitive, Production-Ready Server, Two-Way LoRa Downlink & Command Center Specification**  \n> **Firmware Version Compatibility:** v4.2 PRO (LifeLine RX Pro Gateway & TX Pro Handheld)  \n> **UI/UX Architecture:** LifeLine Mission Command Console (Obsidian Sidebar, Minimalist HUD, Zero-Noise Cognitive Design, Zero Emojis)  \n> **Server Stack:** Ubuntu / Debian Linux / Windows XAMPP, Nginx / Apache, PHP 8.1+ (FPM), MariaDB / MySQL 8.0+  \n> **Default Gateway Ingestion Target:** `https://<YOUR_DOMAIN>/lifeline/API/Create/messag",
+      "git_remote": "https://github.com/zenithkandel/lifeline-new.git",
+      "dependencies": [
+        "google/auth",
+        "google/apiclient",
+        "phpmailer/phpmailer"
+      ]
+    },
+    {
+      "slug": "cosmos-bondpay",
+      "folder_name": "cosmos-bondpay",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\cosmos-bondpay",
+      "tag": "Fintech / Escrow",
+      "tech_stack": [
+        "TypeScript"
+      ],
+      "score": 85,
+      "loc": 1182,
+      "files_count": 1,
+      "created_at": "2026-06-27 21:21:27",
+      "modified_at": "2026-06-28 06:18:21",
+      "catalog_description": "Fintech escrow and smart payment guarantee platform ('BondPay') enabling secure milestone-based bonded transactions and escrow releases.",
+      "readme_excerpt": "",
+      "git_remote": "",
+      "dependencies": []
+    },
+    {
+      "slug": "himalix-lab-mimo",
+      "folder_name": "himalix-lab-mimo",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\himalix-lab-mimo",
+      "tag": "Platform / Corporate",
+      "tech_stack": [
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 83,
+      "loc": 31781,
+      "files_count": 362,
+      "created_at": "2026-06-09 12:28:31",
+      "modified_at": "2026-10-10 14:50:00",
+      "catalog_description": "Himalix Labs digital ecosystem platform: internal tools, service showcase, branding rollouts, and multi-tenant portal.",
+      "readme_excerpt": "# Himalix Labs Unified Platform\n\n> Nepal's premier technology solutions provider — Electronics Store, 3D Printing Studio, Engineering Projects Marketplace, and Portfolio CMS — unified into a single full-stack platform.\n\n![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)\n![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)\n![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)\n![Vite](https://img.shields.io/badge/Vite-4-646CFF?logo=vite&logoColor=white)\n![License](https://img.shields.io/badge/License-",
+      "git_remote": "https://github.com/zenithkandel/himalix-lab-mimo.git",
+      "dependencies": []
+    },
+    {
+      "slug": "zenchat",
+      "folder_name": "zenchat",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\zenchat",
+      "tag": "Real-time Messaging",
+      "tech_stack": [
+        "React",
+        "TypeScript"
+      ],
+      "score": 79,
+      "loc": 4041,
+      "files_count": 73,
+      "created_at": "2026-08-27 18:42:03",
+      "modified_at": "2026-08-29 17:16:33",
+      "catalog_description": "Real-time encrypted web messaging and chat application supporting multi-room websockets, instant messaging, and responsive UI.",
+      "readme_excerpt": "# ZENCHAT ⚡\n\n> **Minimal Nearby Device Discovery + One-to-One Message Sending**\n> Pure 1-Hop Bluetooth Low Energy • Black & White Neo-Brutalism • Expo & TypeScript\n\nZenChat is a minimal mobile application designed to discover nearby people and send direct text messages directly between devices without using the internet, servers, accounts, or databases.\n\n---\n\n## 🎯 The Core Flow\n\n```\nOPEN APP  →  SEE NEARBY PEOPLE  →  TAP PERSON  →  WRITE MESSAGE  →  SEND  →  RECIPIENT SEES MESSAGE\n```\n\n- **Zero Servers**: No Firebase, Supabase, REST APIs, or WebSockets.\n- **Zero Accounts**: No phone numbers, e",
+      "git_remote": "https://github.com/zenithkandel/zenchat.git",
+      "dependencies": [
+        "@react-native-async-storage/async-storage",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-font",
+        "expo-status-bar",
+        "lucide-react-native",
+        "react",
+        "react-native",
+        "react-native-safe-area-context"
+      ]
+    },
+    {
+      "slug": "ss",
+      "folder_name": "ss",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\ss",
+      "tag": "EdTech / Management",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 78,
+      "loc": 18891,
+      "files_count": 47,
+      "created_at": "2025-11-30 20:21:05",
+      "modified_at": "2025-11-30 20:22:48",
+      "catalog_description": "Edu Track Pro: Smart student attendance tracking system with classroom analytics, attendance rosters, and reporting.",
+      "readme_excerpt": "",
+      "git_remote": "",
+      "dependencies": []
+    },
+    {
+      "slug": "kushma-art-project-0",
+      "folder_name": "kushma-art-project-0",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\kushma-art-project-0",
+      "tag": "Community / Culture",
+      "tech_stack": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      "score": 75,
+      "loc": 31260,
+      "files_count": 142,
+      "created_at": "2025-11-22 10:08:43",
+      "modified_at": "2025-08-23 14:41:50",
+      "catalog_description": "Community initiative, tourist destination portal, and cultural art exhibition web project for Kushma municipality.",
+      "readme_excerpt": "# Kushma Art Project\n\nA modern, dynamic website for Kushma Art Project built with Next.js, TypeScript, and MongoDB.\n\n## Features\n\n- Fully responsive design with dark/light theme support\n- Bilingual support (English/Nepali)\n- Dynamic content management through admin dashboard\n- Image gallery with compression and optimization\n- Blog system with comments and reactions\n- Event management and registration\n- Volunteer management system\n- Secure authentication and authorization\n- Contact form with admin notifications\n- Donation system integration\n\n## Tech Stack\n\n- **Frontend**: Next.js 14, TypeScript",
+      "git_remote": "https://github.com/zenith-001/kushma-art-project-ai.git",
+      "dependencies": [
+        "@headlessui/react",
+        "@heroicons/react",
+        "@hookform/resolvers",
+        "@reduxjs/toolkit",
+        "bcryptjs",
+        "framer-motion",
+        "jsonwebtoken",
+        "lucide-react",
+        "mongoose",
+        "multer"
+      ]
+    },
+    {
+      "slug": "filemanager",
+      "folder_name": "filemanager",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\filemanager",
+      "tag": "System / Utility",
+      "tech_stack": [
+        "PHP",
+        "JavaScript"
+      ],
+      "score": 75,
+      "loc": 6046,
+      "files_count": 37,
+      "created_at": "2026-03-17 12:49:09",
+      "modified_at": "2026-03-17 18:01:07",
+      "catalog_description": "Web-based file explorer and directory manager enabling file uploads, renaming, code viewing, and archive extraction on server.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/filemanager.git",
+      "dependencies": []
+    },
+    {
+      "slug": "insta_bot",
+      "folder_name": "insta_bot",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\insta_bot",
+      "tag": "Application Module",
+      "tech_stack": [
+        "Python",
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 3916,
+      "files_count": 12,
+      "created_at": "2026-11-17 16:33:17",
+      "modified_at": "2026-11-20 18:29:17",
+      "catalog_description": "Web application titled 'InstaDM — High-Speed Local Instagram DM Outreach & Campaign Manager'.",
+      "readme_excerpt": "# InstaDM — High-Speed Local Instagram DM Outreach & Campaign Manager\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/Release-v2.4.0-blue?style=flat-square\" alt=\"Version\" />\n  <img src=\"https://img.shields.io/badge/License-MIT-green?style=flat-square\" alt=\"License\" />\n  <img src=\"https://img.shields.io/badge/Privacy-100%25_On--Device-success?style=flat-square\" alt=\"Privacy\" />\n  <img src=\"https://img.shields.io/badge/Node.js-%3E%3D18.0-339933?style=flat-square&logo=node.js&logoColor=white\" alt=\"Node\" />\n  <img src=\"https://img.shields.io/badge/Python-%3E%3D3.10-3776AB?style=flat-s",
+      "git_remote": "https://github.com/zenithkandel/insta_bot.git",
+      "dependencies": []
+    },
+    {
+      "slug": "prince",
+      "folder_name": "prince",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\prince",
+      "tag": "Application Module",
+      "tech_stack": [
+        "PHP",
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 3148,
+      "files_count": 31,
+      "created_at": "2026-04-18 21:03:43",
+      "modified_at": "2026-06-03 23:35:08",
+      "catalog_description": "Web application titled 'Prince Neupane | Artist, Musician &#38; Creative Portfolio'.",
+      "readme_excerpt": "﻿# Prince Neupane - Portfolio\n\nA highly expressive, production-level portfolio designed for Prince Neupane - a young music artist, vocalist, and guitarist.\n\n## Theme & Design Concept\n\nThe core identity of this portfolio is built around a **\"Nostalgic digital scrapbook + playful 90s interface\"** and **\"Neo-brutalism\"**.\n\nSince Prince is a young, creative artist with a background in *Voice of Nepal Kids*, we completely avoided boring \"corporate SaaS\" templates. Instead, the UI feels human, raw, wonderfully chaotic, and highly interactive.\n\n**Key visual elements:**\n* **Neo-brutalism Layout**: Thi",
+      "git_remote": "https://github.com/zenithkandel/prince.git",
+      "dependencies": []
+    },
+    {
+      "slug": "devtools-pro",
+      "folder_name": "devtools-pro",
+      "tier": "featured",
+      "path": "C:\\xampp\\htdocs\\codes\\devtools-pro",
+      "tag": "Application Module",
+      "tech_stack": [
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 2647,
+      "files_count": 11,
+      "created_at": "2026-03-29 18:16:55",
+      "modified_at": "2026-03-30 20:56:04",
+      "catalog_description": "Application module (devtools-pro) with JavaScript codebase.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/devtools-pro.git",
+      "dependencies": []
+    }
+  ],
+  "see_more": [
+    {
+      "slug": "sastomahango_istn",
+      "folder_name": "sastomahango_istn",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\sastomahango_istn",
+      "tag": "E-Commerce",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 86,
+      "loc": 26594,
+      "files_count": 113,
+      "created_at": "2025-12-13 08:53:31",
+      "modified_at": "2025-12-13 19:31:33",
+      "catalog_description": "E-Commerce price comparison and product marketplace platform ('SastoMahango') comparing commodity and gadget prices across vendors.",
+      "readme_excerpt": "# Sasto Mahango (सस्तो महँगो)\n\n**Nepal's Premier Market Intelligence Platform**\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)\n[![PHP Version](https://img.shields.io/badge/PHP-7.4%2B-blue)](https://www.php.net/)\n[![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-orange)](https://www.mysql.com/)\n\nSasto Mahango is a comprehensive market intelligence platform designed to provide real-time, accurate pricing information for commodities across Nepal's markets. The platform empowers consumers, vendors, and market analysts with transparent p",
+      "git_remote": "https://github.com/zenithkandel/sastomahango_istn.git",
+      "dependencies": []
+    },
+    {
+      "slug": "kadam",
+      "folder_name": "kadam",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\projects\\kadam",
+      "tag": "Talent Marketplace",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 84,
+      "loc": 20905,
+      "files_count": 96,
+      "created_at": "2025-11-22 10:10:58",
+      "modified_at": "2025-12-10 21:40:36",
+      "catalog_description": "Student Freelance & Talent Marketplace ('KADAM') connecting university students with freelance gigs, task listings, and employer hires.",
+      "readme_excerpt": "#Readme.md",
+      "git_remote": "https://github.com/zenithkandel/kadam.git",
+      "dependencies": []
+    },
+    {
+      "slug": "github-streak-cleaner",
+      "folder_name": "github-streak-cleaner",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\github-streak-cleaner",
+      "tag": "Reverse Engineering",
+      "tech_stack": [
+        "React",
+        "Vite",
+        "Express.js",
+        "TypeScript"
+      ],
+      "score": 80,
+      "loc": 9600,
+      "files_count": 59,
+      "created_at": "2026-09-15 16:17:52",
+      "modified_at": "2026-09-15 17:02:26",
+      "catalog_description": "Reverse Engineering Anything (REA) environment: binary analysis tools, disassembler integration, and program reconstruction scripts.",
+      "readme_excerpt": "# Git Streak Cleaner 🧹\n\n> **A local-first, forensic commit history cleanup utility built with Node.js, TypeScript, and Git internals. It surgically removes artificial GitHub contribution streak commits while strictly ensuring that the latest state of the repository at HEAD remains 100% cryptographically identical.**\n\n---\n\n## 1. What This Tool Does\n\n- **Forensic History Surgery**: Audits commit history (focusing on the target streak period: **June 22, 2025 → April 5, 2026**) to distinguish artificial streak commits from legitimate engineering work.\n- **Multi-Signal Heuristic Classification**: U",
+      "git_remote": "",
+      "dependencies": [
+        "cors",
+        "express"
+      ]
+    },
+    {
+      "slug": "aircontrol",
+      "folder_name": "aircontrol",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\aircontrol",
+      "tag": "IoT / Remote Control",
+      "tech_stack": [
+        "Python"
+      ],
+      "score": 80,
+      "loc": 709,
+      "files_count": 43,
+      "created_at": "2026-10-22 07:13:39",
+      "modified_at": "2026-10-22 13:26:27",
+      "catalog_description": "Wireless remote control & media bridge system with Android companion app (aircontrol.apk) for controlling PC/device media and inputs over Wi-Fi.",
+      "readme_excerpt": "# AirControl — Universal Wireless Spatial Remote & Trackpad for Android\n\n[![Platform](https://img.shields.io/badge/Platform-Android%209.0%2B%20%28API%2028%2B%29-brightgreen.svg)]()\n[![Language](https://img.shields.io/badge/Language-Kotlin%20%2F%20Android%20SDK-purple.svg)]()\n[![Design](https://img.shields.io/badge/Design-Apple%20Human%20Interface-007AFF.svg)]()\n[![Author](https://img.shields.io/badge/Author-Zenith%20Kandel-black.svg)](https://zenithkandel.com.np)\n[![License](https://img.shields.io/badge/License-MIT-blue.svg)]()\n\n**AirControl** is a high-precision, wireless spatial controller a",
+      "git_remote": "https://github.com/zenithkandel/aircontrol.git",
+      "dependencies": []
+    },
+    {
+      "slug": "monkeytype-com",
+      "folder_name": "monkeytype.com",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\monkeytype.com",
+      "tag": "Security & Telemetry",
+      "tech_stack": [
+        "PHP",
+        "Python",
+        "TypeScript",
+        "JavaScript"
+      ],
+      "score": 78,
+      "loc": 21582,
+      "files_count": 211,
+      "created_at": "2026-03-31 08:05:17",
+      "modified_at": "2026-04-01 23:09:29",
+      "catalog_description": "MonkeyType speed-typing telemetry analyzer, automated packet generator, and anticheat security bypass testing suite.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/monkeytype.com.git",
+      "dependencies": [
+        "object-hash"
+      ]
+    },
+    {
+      "slug": "reliance",
+      "folder_name": "reliance",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\reliance",
+      "tag": "Full-Stack Project",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 78,
+      "loc": 13563,
+      "files_count": 127,
+      "created_at": "2026-02-11 10:27:56",
+      "modified_at": "2026-02-11 10:34:12",
+      "catalog_description": "Web application titled 'AgroPan — Smart Agriculture Platform for Nepal'.",
+      "readme_excerpt": "",
+      "git_remote": "",
+      "dependencies": []
+    },
+    {
+      "slug": "art",
+      "folder_name": "art",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\art",
+      "tag": "Full-Stack Project",
+      "tech_stack": [
+        "Express.js",
+        "MySQL/SQL"
+      ],
+      "score": 78,
+      "loc": 10816,
+      "files_count": 63,
+      "created_at": "2025-11-22 10:07:02",
+      "modified_at": "2026-03-17 14:31:20",
+      "catalog_description": "A modern, lightweight art marketplace and gallery built with Node.js, Express, EJS, and MySQL.",
+      "readme_excerpt": "# 🎨 Kala Art Platform\n\nA modern, lightweight art marketplace and gallery built with Node.js, Express, EJS, and MySQL.  \nBrowse curated artworks, learn about artists, and manage the platform with a secure admin dashboard.\n\n![Hero](public/img/placeholder-art.jpg)\n\n<p align=\"center\">\n  <img alt=\"Node.js\" src=\"https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white\">\n  <img alt=\"Express\" src=\"https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white\">\n  <img alt=\"MySQL\" src=\"https://img.shields.io/badge/MySQL-8.x-4479A1?logo=mysql&logoColor=white\">\n  <img",
+      "git_remote": "https://github.com/zenithkandel/kala-art-platform.git",
+      "dependencies": [
+        "bcrypt",
+        "bcryptjs",
+        "compression",
+        "cors",
+        "csurf",
+        "dotenv",
+        "ejs",
+        "express",
+        "express-ejs-layouts",
+        "express-rate-limit"
+      ]
+    },
+    {
+      "slug": "chitram",
+      "folder_name": "chitram",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\chitram",
+      "tag": "Creative / Graphics",
+      "tech_stack": [
+        "Express.js",
+        "MySQL/SQL"
+      ],
+      "score": 76,
+      "loc": 20267,
+      "files_count": 135,
+      "created_at": "2025-11-22 10:07:13",
+      "modified_at": "2025-09-05 14:26:12",
+      "catalog_description": "Digital image canvas, creative drawing/sketching application and artwork gallery with multi-tool drawing palette.",
+      "readme_excerpt": "# चित्रम् (Chitram) - Art Selling Platform\n\nA complete art selling platform built with Node.js, Express, MySQL, and EJS templates.\n\n## 🎨 Features\n\n- **Admin Dashboard**: Comprehensive admin panel for managing all aspects\n- **Artist Management**: Add, edit, and manage artist profiles\n- **Artwork Management**: Upload and manage artwork with images\n- **Order Management**: Track and manage customer orders\n- **Message System**: Handle customer inquiries with read/archive functionality\n- **Application System**: Review and approve artist applications\n- **File Upload**: Secure image upload with valida",
+      "git_remote": "https://github.com/zenithkandel/chitram.git",
+      "dependencies": [
+        "bcryptjs",
+        "cookie-parser",
+        "cors",
+        "dateformatter",
+        "dotenv",
+        "ejs",
+        "express",
+        "express-rate-limit",
+        "express-validator",
+        "helmet"
+      ]
+    },
+    {
+      "slug": "monkeytype-final",
+      "folder_name": "monkeytype-final",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\monkeytype-final",
+      "tag": "Web Application",
+      "tech_stack": [
+        "PHP",
+        "Python",
+        "JavaScript"
+      ],
+      "score": 74,
+      "loc": 9342,
+      "files_count": 39,
+      "created_at": "2026-04-29 20:25:15",
+      "modified_at": "2026-04-30 17:07:29",
+      "catalog_description": "Full-featured MonkeyType typing test clone/client with real-time WPM calculation, accuracy tracking, custom words, and analytics.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/monkeytype-final.git",
+      "dependencies": []
+    },
+    {
+      "slug": "high-volume-file-transfer",
+      "folder_name": "high-volume-file-transfer",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\high-volume-file-transfer",
+      "tag": "Networking",
+      "tech_stack": [
+        "JavaScript"
+      ],
+      "score": 73,
+      "loc": 5058,
+      "files_count": 16,
+      "created_at": "2026-04-08 17:13:04",
+      "modified_at": "2026-04-08 19:38:51",
+      "catalog_description": "High-throughput chunked file streaming and transfer pipeline for transmitting large binary datasets reliably.",
+      "readme_excerpt": "# High-Volume File Transfer 🚀\n\nA production-grade, heavy-duty file storage and transfer web application designed as a self-hostable alternative to WeTransfer / Google Drive.\n\n## Step 9: Final Implementation Checklist\n\n✅ Scaffolded Node.js backend using Fastify and AWS SDK\n✅ SQL Schema for PostgreSQL including Folders, Files, File Chunks, and File Shares (Schema in `backend/schema.sql`)\n✅ Robust chunk-upload system that uploads chunks concurrently in parallel using S3 Presigned URLs (`backend/src/routes/upload.js`)\n✅ Vanilla JS Frontend with a `ChunkUploader` class (`frontend/src/utils/ChunkUpl",
+      "git_remote": "https://github.com/zenithkandel/high-volume-file-transfer.git",
+      "dependencies": []
+    },
+    {
+      "slug": "movei",
+      "folder_name": "movei",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\movei",
+      "tag": "Media Streaming",
+      "tech_stack": [
+        "PHP"
+      ],
+      "score": 71,
+      "loc": 354,
+      "files_count": 10,
+      "created_at": "2025-11-22 10:09:53",
+      "modified_at": "2025-05-16 18:43:11",
+      "catalog_description": "Media streaming web portal ('Streamflix') featuring movie catalog, video player, trailer embeds, and genre categorization.",
+      "readme_excerpt": "",
+      "git_remote": "",
+      "dependencies": []
+    },
+    {
+      "slug": "pixelforge",
+      "folder_name": "pixelforge",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\pixelforge",
+      "tag": "Creative Tool",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 69,
+      "loc": 10262,
+      "files_count": 65,
+      "created_at": "2026-05-14 07:59:44",
+      "modified_at": "2026-06-05 15:40:17",
+      "catalog_description": "Sprite and pixel art editing workbench with palette management, layer support, and PNG sprite export.",
+      "readme_excerpt": "# PixelForge\n\n**Play. Earn. Create.**\n\nA collaborative pixel art canvas powered by a Match-3 puzzle game. Players earn gems by playing an addictive match-3 game with power-ups and boosters, then use those gems to place pixels on a shared 200x200 canvas.\n\n## Features\n\n- **Match-3 Gem Forge** — Swap and match gems, create special gems, chain combos, use boosters\n- **5 Boosters** — Hammer, Shuffle, +5 Moves, Color Burst, Lightning\n- **4 Special Gems** — Rocket, Bomb, Color Blast, Nova\n- **Collaborative Canvas** — 200x200 pixel grid, draw with thousands of players\n- **Achievement System** — 16 ach",
+      "git_remote": "https://github.com/zenithkandel/pixelforge.git",
+      "dependencies": []
+    },
+    {
+      "slug": "karuna-clinic",
+      "folder_name": "karuna-clinic",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\karuna-clinic",
+      "tag": "Web Application",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 68,
+      "loc": 4715,
+      "files_count": 44,
+      "created_at": "2025-11-22 10:07:51",
+      "modified_at": "2026-03-21 17:08:02",
+      "catalog_description": "Web application titled 'Karuna Swasthya Clinic'.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/karuna-clinic-new.git",
+      "dependencies": []
+    },
+    {
+      "slug": "zendrop",
+      "folder_name": "zendrop",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\zendrop",
+      "tag": "P2P / File Transfer",
+      "tech_stack": [
+        "PHP"
+      ],
+      "score": 68,
+      "loc": 436,
+      "files_count": 3,
+      "created_at": "2025-11-22 10:10:58",
+      "modified_at": "2025-08-23 14:41:50",
+      "catalog_description": "Local network file drop and P2P peer sharing utility for transferring files seamlessly across devices.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenith-001/zendrop.git",
+      "dependencies": []
+    },
+    {
+      "slug": "smashkarts-hacked",
+      "folder_name": "smashkarts-hacked",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\smashkarts-hacked",
+      "tag": "Game Modding",
+      "tech_stack": [
+        "Python",
+        "JavaScript"
+      ],
+      "score": 65,
+      "loc": 8272,
+      "files_count": 231,
+      "created_at": "2026-11-08 12:11:39",
+      "modified_at": "2026-11-15 18:10:06",
+      "catalog_description": "Reverse engineering and custom script modification toolkit for the SmashKarts browser multiplayer game.",
+      "readme_excerpt": "# Smash Karts — Research & Customization Client\n\nThis repository contains a reverse-engineered and locally hosted client environment for **Smash Karts** (Unity 2022.3 WebGL build). It includes client-side unlocking for cosmetics, custom username configuration via browser DevTools, and comprehensive architectural documentation detailing how Unity, Firebase Cloud Functions, WebAssembly, and Photon PUN multiplayer interact.\n\n---\n\n## Table of Contents\n1. [Quick Start](#quick-start)\n2. [Features & Capabilities](#features--capabilities)\n3. [The Advantage Suite](#the-advantage-suite)\n4. [How to Custo",
+      "git_remote": "https://github.com/zenithkandel/smashkarts-source.git",
+      "dependencies": []
+    },
+    {
+      "slug": "rabbit",
+      "folder_name": "rabbit",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\rabbit",
+      "tag": "Backend / Messaging",
+      "tech_stack": [
+        "PHP",
+        "MySQL/SQL",
+        "JavaScript"
+      ],
+      "score": 62,
+      "loc": 13535,
+      "files_count": 52,
+      "created_at": "2026-01-07 23:58:07",
+      "modified_at": "2026-02-23 13:18:23",
+      "catalog_description": "RabbitMQ / message broker consumer testbed and queue latency benchmarking scripts.",
+      "readme_excerpt": "<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/version-1.0.0-B94A2C?style=flat-square\" alt=\"Version\">\n  <img src=\"https://img.shields.io/badge/license-MIT-5C6B55?style=flat-square\" alt=\"License\">\n  <img src=\"https://img.shields.io/badge/php-%3E%3D8.0-777BB4?style=flat-square\" alt=\"PHP\">\n  <img src=\"https://img.shields.io/badge/status-active-5C6B55?style=flat-square\" alt=\"Status\">\n</p>\n\n<h1 align=\"center\">🐰 Rabbit</h1>\n\n<p align=\"center\">\n  <strong>A minimalist, self-hosted notification service for developers</strong>\n  <br>\n  <em>Send notifications from any app with a simple API c",
+      "git_remote": "https://github.com/zenithkandel/rabbit.git",
+      "dependencies": []
+    },
+    {
+      "slug": "nerd-tab",
+      "folder_name": "nerd-tab",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\nerd-tab",
+      "tag": "Browser Extension",
+      "tech_stack": [
+        "HTML5/CSS3"
+      ],
+      "score": 61,
+      "loc": 48,
+      "files_count": 2,
+      "created_at": "2026-05-10 21:27:43",
+      "modified_at": "2026-05-14 06:27:16",
+      "catalog_description": "Custom browser 'New Tab' replacement dashboard featuring developer widgets, system monitors, quick links, and terminal style UI.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/nerd-tab.git",
+      "dependencies": []
+    },
+    {
+      "slug": "insta-image-downloader",
+      "folder_name": "insta-image-downloader",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\insta-image-downloader",
+      "tag": "Application Module",
+      "tech_stack": [
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 3372,
+      "files_count": 19,
+      "created_at": "2026-10-02 20:29:58",
+      "modified_at": "2026-10-02 20:52:24",
+      "catalog_description": "A modern, high-performance Chrome Extension (Manifest V3) that injects a native-style download button onto every Instagram post, allowing you to downl",
+      "readme_excerpt": "# Instagram Media Downloader (ZIP & PDF) - Chrome Extension\n\nA modern, high-performance Chrome Extension (Manifest V3) that injects a native-style download button onto every Instagram post, allowing you to download all post media in your desired format (**ZIP** or **PDF**).\n\n---\n\n## 🚀 Key Features\n\n* **📦 Download as ZIP (Images + Videos)**:\n  * Automatically bundles **all images and videos** from single posts or carousel posts into a single `.zip` archive.\n  * Preserves original quality and highest resolution (1080p+).\n  * Automatically formats filenames cleanly: `{username}_{shortcode}_{slide",
+      "git_remote": "https://github.com/zenithkandel/insta-image-downloader.git",
+      "dependencies": []
+    },
+    {
+      "slug": "bell-web",
+      "folder_name": "bell-web",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\bell-web",
+      "tag": "Application Module",
+      "tech_stack": [
+        "PHP",
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 3296,
+      "files_count": 7,
+      "created_at": "2026-04-20 14:38:29",
+      "modified_at": "2026-04-21 14:37:43",
+      "catalog_description": "Web application titled 'Smart Bell System'.",
+      "readme_excerpt": "",
+      "git_remote": "https://github.com/zenithkandel/bell-web.git",
+      "dependencies": []
+    },
+    {
+      "slug": "photo-transfer",
+      "folder_name": "photo-transfer",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\projects\\photo-transfer",
+      "tag": "Application Module",
+      "tech_stack": [
+        "PHP",
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 2845,
+      "files_count": 19,
+      "created_at": "2026-01-05 21:07:52",
+      "modified_at": "2026-01-06 07:55:01",
+      "catalog_description": "Web application titled 'File Transfer - Share Files Instantly'.",
+      "readme_excerpt": "# File Transfer\n\nA simple, elegant file sharing application that allows users to share files instantly using unique 6-character codes. No registration required, no database needed.\n\n![File Transfer](https://img.shields.io/badge/version-1.0.0-blue.svg)\n![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)\n![License](https://img.shields.io/badge/license-MIT-green.svg)\n\n## Features\n\n- **Instant Sharing** - Generate a unique 6-character code and start sharing immediately\n- **No Registration** - No sign-up required, just generate a code and share\n- **Multiple File Types** - Support for images, d",
+      "git_remote": "https://github.com/zenithkandel/photo-transfer.git",
+      "dependencies": []
+    },
+    {
+      "slug": "fb-post-image-downloader",
+      "folder_name": "fb-post-image-downloader",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\fb-post-image-downloader",
+      "tag": "Application Module",
+      "tech_stack": [
+        "JavaScript"
+      ],
+      "score": 55,
+      "loc": 1820,
+      "files_count": 26,
+      "created_at": "2026-09-12 13:17:40",
+      "modified_at": "2026-09-12 13:35:33",
+      "catalog_description": "Node.js application: Chrome Extension (MV3) to download images from Facebook posts as ZIP or PDF locally..",
+      "readme_excerpt": "# Facebook Post Image Downloader (Chrome Extension — Manifest V3)\n\nA production-quality, privacy-first, 100% client-side Chrome Extension that allows users to download all images attached to any Facebook post directly as a **ZIP archive** or **PDF document**.\n\n---\n\n## Key Highlights\n\n- **100% Client-Side**: No backend, no cloud processing, no database, no external APIs. All image detection, retrieval, ZIP compression, and PDF generation happen directly inside the user's browser.\n- **Zero Data Leakage**: No images, URLs, or metadata ever leave your computer.\n- **High-Resolution Engine**: Automa",
+      "git_remote": "https://github.com/zenithkandel/fb-post-image-downloader.git",
+      "dependencies": []
+    },
+    {
+      "slug": "periods",
+      "folder_name": "periods",
+      "tier": "see_more",
+      "path": "C:\\xampp\\htdocs\\codes\\periods",
+      "tag": "Script / Component",
+      "tech_stack": [
+        "HTML5/CSS3"
+      ],
+      "score": 45,
+      "loc": 489,
+      "files_count": 1,
+      "created_at": "2025-11-22 10:09:57",
+      "modified_at": "2025-11-27 21:52:06",
+      "catalog_description": "Web application titled 'FlowTrack — Simple Period Tracker'.",
+      "readme_excerpt": "",
+      "git_remote": "",
+      "dependencies": []
+    }
+  ]
+}
