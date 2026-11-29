@@ -104,6 +104,8 @@
     mouseX: -999,
     mouseY: -999,
     active: false,
+    autoWalkTarget: null,
+    autoGravity: false,
     startedAt: 0,
     lastInteractionAt: -INTERACTION_COOLDOWN_MS,
     hasInteractedOnce: false,
@@ -128,32 +130,42 @@
     runner.bubbleUntil = performance.now() + durationMs;
   };
 
-  const jumpTo = (tx, ty) => {
+  const jumpTo = (tx, ty, isAuto = false) => {
     const dx = tx - runner.x;
     const dy = ty - runner.y;
     runner.facing = dx >= 0 ? 1 : -1;
-    const peakOffset = Math.min(-45, dy - 60);
-    const vy = -Math.sqrt(Math.max(32, -2 * GRAVITY * peakOffset));
-    const tUp = -vy / GRAVITY;
+    runner.autoWalkTarget = null;
+    runner.autoGravity = isAuto;
+    const g = isAuto ? 0.22 : GRAVITY;
+    const peakOffset = Math.min(isAuto ? -32 : -45, dy - (isAuto ? 42 : 60));
+    const vy = -Math.sqrt(Math.max(24, -2 * g * peakOffset));
+    const tUp = -vy / g;
     const fallDist = Math.max(10, (runner.y + peakOffset) < ty ? (ty - (runner.y + peakOffset)) : 20);
-    const tDown = Math.sqrt((2 * fallDist) / GRAVITY);
-    const totalT = Math.max(18, tUp + tDown);
+    const tDown = Math.sqrt((2 * fallDist) / g);
+    const totalT = Math.max(24, tUp + tDown);
 
     runner.vx = dx / totalT;
     runner.vy = vy;
     runner.grounded = false;
-    runner.squash = 1.24;
-    runner.flipping = Math.abs(dx) > 170 || Math.random() < 0.3;
+    runner.squash = isAuto ? 1.12 : 1.24;
+    runner.flipping = !isAuto && (Math.abs(dx) > 170 || Math.random() < 0.3);
     runner.spin = 0;
-    spawnDust(runner.x, runner.y, 7);
+    spawnDust(runner.x, runner.y, isAuto ? 3 : 7);
   };
 
   const pickRandomPlatformHop = () => {
     if (!platforms.length) return;
+    const currentPlat = platforms.find((p) => runner.x >= p.left - 6 && runner.x <= p.right + 6 && Math.abs(runner.y - p.top) < 4);
+    if (currentPlat && (currentPlat.right - currentPlat.left) > 90 && Math.random() < 0.5) {
+      // Gentle stroll along current platform
+      const pad = 24;
+      runner.autoWalkTarget = currentPlat.left + pad + Math.random() * ((currentPlat.right - currentPlat.left) - pad * 2);
+      return;
+    }
     const p = platforms[Math.floor(Math.random() * platforms.length)];
     const pad = Math.min(24, (p.right - p.left) * 0.2);
     const tx = p.left + pad + Math.random() * Math.max(10, (p.right - p.left) - pad * 2);
-    jumpTo(tx, p.top);
+    jumpTo(tx, p.top, true);
   };
 
   // Click anywhere in hero to leap there
@@ -395,11 +407,24 @@
 
     // Smooth horizontal acceleration for keyboard walking
     if (keys.left && !keys.right) {
+      runner.autoWalkTarget = null;
+      runner.autoGravity = false;
       runner.vx += (-3.6 - runner.vx) * 0.22;
       runner.facing = -1;
     } else if (keys.right && !keys.left) {
+      runner.autoWalkTarget = null;
+      runner.autoGravity = false;
       runner.vx += (3.6 - runner.vx) * 0.22;
       runner.facing = 1;
+    } else if (!manual && runner.grounded && runner.autoWalkTarget !== null) {
+      const dist = runner.autoWalkTarget - runner.x;
+      if (Math.abs(dist) < 4) {
+        runner.autoWalkTarget = null;
+        runner.vx = 0;
+      } else {
+        runner.facing = dist > 0 ? 1 : -1;
+        runner.vx += (runner.facing * 1.15 - runner.vx) * 0.12;
+      }
     } else if (runner.grounded) {
       runner.vx *= 0.78;
       if (Math.abs(runner.vx) < 0.08) runner.vx = 0;
@@ -409,12 +434,12 @@
     if (runner.grounded) {
       runner.coyoteFrames = 6;
       runner.idleFrames++;
-      if (!keys.left && !keys.right && runner.mouseX > 0 && Math.abs(runner.vx) < 0.2) {
+      if (!keys.left && !keys.right && runner.autoWalkTarget === null && runner.mouseX > 0 && Math.abs(runner.vx) < 0.2) {
         runner.facing = runner.mouseX >= runner.x ? 1 : -1;
       }
-      if (!inInitial5s && !manual && runner.idleFrames > runner.nextHopAt) {
+      if (!inInitial5s && !manual && runner.autoWalkTarget === null && runner.idleFrames > runner.nextHopAt) {
         runner.idleFrames = 0;
-        runner.nextHopAt = 110 + Math.random() * 120;
+        runner.nextHopAt = 220 + Math.random() * 160;
         pickRandomPlatformHop();
       }
     } else if (runner.coyoteFrames > 0) {
@@ -425,7 +450,7 @@
     runner.x += runner.vx;
     runner.y += runner.vy;
     if (!runner.grounded) {
-      runner.vy += GRAVITY;
+      runner.vy += runner.autoGravity ? 0.22 : GRAVITY;
       if (runner.flipping) runner.spin += 0.26;
     }
 
