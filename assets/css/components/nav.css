@@ -26,11 +26,28 @@
 }
 
 .zk-nav__brand {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
   color: var(--ink);
+}
+
+.zk-nav__sig {
+  height: 26px;
+  width: auto;
+  display: block;
+  overflow: visible;
+}
+
+.zk-nav__sig-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zk-nav__sig-path--thin {
+  stroke-width: 5.5;
 }
 
 .zk-nav__right {
