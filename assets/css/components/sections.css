@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SECTIONS — Even-Sized 100dvh Frames & Smooth Animated Transitions
+   SECTIONS — Even-Sized 100dvh Editorial Frames & Touch Controls
    ========================================================================== */
 
 html {
@@ -9,14 +9,11 @@ html {
 .zk-page {
   position: relative;
   min-height: 100dvh;
-  padding: calc(68px + clamp(28px, 4.5vh, 56px)) var(--gutter) clamp(44px, 6vh, 72px);
+  padding: calc(68px + clamp(28px, 4.5vh, 56px)) var(--gutter) clamp(28px, 4.5vh, 56px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   border-top: 1px solid var(--rule);
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: 0 0;
   scroll-snap-align: start;
 }
 
@@ -26,93 +23,54 @@ html {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(22px, 3.6vh, 42px);
+  gap: clamp(24px, 4vh, 44px);
 }
 
 .zk-page__head {
-  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.zk-page__head::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 48px;
-  height: 1px;
-  background: var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 .zk-page__title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.2vw, 3.5rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1;
   letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
-.zk-page__index {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.zk-page__sub {
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
-/* Active Nav Link Indicator */
-.zk-nav__link {
-  position: relative;
-}
-
-.zk-nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 1px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s var(--ease-out);
-}
-
-.zk-nav__link.is-active {
-  color: var(--ink);
-}
-
-.zk-nav__link.is-active::after {
-  transform: scaleX(1);
-}
-
-/* Section Entrance & Page-Switch Transitions */
+/* Entrance Reveals (visible by default under reduced-motion or no-JS) */
 .zk-anim {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.72s var(--ease-out),
-    transform 0.72s var(--ease-out);
-  will-change: opacity, transform;
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
 }
 
-.zk-page.is-visible .zk-anim {
+html.js .zk-anim {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+html.js .zk-page.is-visible .zk-anim {
   opacity: 1;
   transform: translateY(0);
 }
 
-.zk-page.is-visible .zk-anim--d1 { transition-delay: 80ms; }
-.zk-page.is-visible .zk-anim--d2 { transition-delay: 160ms; }
-.zk-page.is-visible .zk-anim--d3 { transition-delay: 240ms; }
-.zk-page.is-visible .zk-anim--d4 { transition-delay: 320ms; }
+.zk-page.is-visible .zk-anim--d1 { transition-delay: 70ms; }
+.zk-page.is-visible .zk-anim--d2 { transition-delay: 140ms; }
+.zk-page.is-visible .zk-anim--d3 { transition-delay: 210ms; }
 
-/* Smooth monochrome curtain pulse when jumping via navbar */
+/* Subtle monochrome page wipe on nav click */
 .zk-wipe {
   position: fixed;
   inset: 0;
@@ -120,281 +78,47 @@ html {
   pointer-events: none;
   background: var(--bg);
   opacity: 0;
-  transition: opacity 0.28s var(--ease-out);
+  transition: opacity 0.24s var(--ease-out);
 }
 
 .zk-wipe.is-active {
   opacity: 0.92;
 }
 
-/* --------------------------------------------------------------------------
-   COLLECTIBLE SKILL ORBS (.zk-orb) & CHECKPOINTS (.zk-checkpoint)
-   -------------------------------------------------------------------------- */
-@keyframes zkOrbFloat {
-  0%, 100% {
-    transform: translate(-50%, 0);
-  }
-  50% {
-    transform: translate(-50%, -6px);
-  }
-}
-
-@keyframes zkOrbSpin {
-  0% {
-    transform: rotate(45deg) scale(1);
-  }
-  50% {
-    transform: rotate(135deg) scale(1.06);
-  }
-  100% {
-    transform: rotate(225deg) scale(1);
-  }
-}
-
-@keyframes zkOrbPop {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: translate(-50%, -12px) scale(1.55);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -18px) scale(2);
-  }
-}
-
-.zk-orb {
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 6;
-  transform: translate(-50%, 0);
-  animation: zkOrbFloat 2.4s ease-in-out infinite;
-}
-
-.zk-orb::before {
-  content: '';
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 1px solid var(--ink);
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--ink) 28%, transparent);
-  transform: rotate(45deg);
-  animation: zkOrbSpin 5.6s linear infinite;
-}
-
-.zk-orb::after {
-  content: '';
-  position: relative;
-  width: 5px;
-  height: 5px;
-  background: var(--ink);
-  transform: rotate(45deg);
-}
-
-.zk-orb.is-collected {
-  animation: zkOrbPop 0.36s var(--ease-out) forwards;
-}
-
-.zk-orb.is-collected::before,
-.zk-orb.is-collected::after {
-  animation: none;
-}
-
-/* Checkpoint Flag Marker */
-.zk-checkpoint__flag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 7px;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  color: var(--ink-muted);
-  background: var(--bg);
-  transition:
-    color 0.2s var(--ease-out),
-    background 0.2s var(--ease-out),
-    border-color 0.2s var(--ease-out),
-    box-shadow 0.25s var(--ease-out);
-}
-
-.zk-checkpoint__flag::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
-
-.zk-checkpoint.is-activated .zk-checkpoint__flag,
-.zk-checkpoint.is-reached .zk-checkpoint__flag,
-.zk-checkpoint.is-active .zk-checkpoint__flag,
-.zk-checkpoint.is-unlocked .zk-checkpoint__flag,
-.zk-checkpoint.is-visited .zk-checkpoint__flag,
-.zk-checkpoint.is-zenith-here .zk-checkpoint__flag,
-.zk-checkpoint__flag.is-activated,
-.zk-checkpoint__flag.is-reached,
-.zk-checkpoint__flag.is-active {
-  color: var(--bg);
-  background: var(--ink);
-  border-color: var(--ink);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--ink) 32%, transparent);
-}
-
-.zk-checkpoint.is-activated .zk-checkpoint__flag::before,
-.zk-checkpoint.is-reached .zk-checkpoint__flag::before,
-.zk-checkpoint.is-active .zk-checkpoint__flag::before,
-.zk-checkpoint.is-unlocked .zk-checkpoint__flag::before,
-.zk-checkpoint.is-visited .zk-checkpoint__flag::before,
-.zk-checkpoint.is-zenith-here .zk-checkpoint__flag::before,
-.zk-checkpoint__flag.is-activated::before,
-.zk-checkpoint__flag.is-reached::before,
-.zk-checkpoint__flag.is-active::before {
-  background: var(--bg);
-}
-
-/* --------------------------------------------------------------------------
-   FIXED MONOCHROME GAME HUD PILL (#gameHud)
-   -------------------------------------------------------------------------- */
-@keyframes zkHudPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-#gameHud,
-.zk-hud {
-  position: fixed;
-  left: var(--gutter);
-  bottom: max(16px, env(safe-area-inset-bottom, 16px));
-  z-index: 86;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.35;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  pointer-events: none;
-  box-shadow: 0 2px 12px color-mix(in srgb, var(--bg) 55%, transparent);
-}
-
-.zk-hud__dot {
-  width: 6px;
-  height: 6px;
-  background: var(--ink);
-  flex-shrink: 0;
-  animation: zkHudPulse 2.4s ease-in-out infinite;
-}
-
-.zk-hud__item {
-  white-space: nowrap;
-}
-
-.zk-hud__sep {
-  color: var(--ink-muted);
-  user-select: none;
-}
-
-#hudOrbs {
-  color: var(--ink-secondary);
-}
-
-#hudOrbs.is-complete {
-  color: var(--ink);
-}
-
-/* --------------------------------------------------------------------------
-   COMPACT TOUCH D-PAD + JUMP (#touchControls)
-   -------------------------------------------------------------------------- */
-#touchControls,
+/* Mobile / Portrait Touch Controls (hidden on desktop 16:9) */
 .zk-touch {
   display: none;
   position: fixed;
   right: 16px;
-  bottom: max(16px, env(safe-area-inset-bottom, 16px));
-  z-index: 88;
-  align-items: center;
+  bottom: 16px;
+  z-index: 102;
   gap: 8px;
-  pointer-events: auto;
 }
 
-.zk-touch__dpad {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.zk-touch__btn,
-#touchControls button {
-  min-width: 38px;
-  height: 38px;
-  padding: 0 10px;
+.zk-touch__btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--rule-strong);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.1s ease, color 0.1s ease, transform 0.08s ease;
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
 }
 
-.zk-touch__btn--jump,
-#tcJump {
-  min-width: 46px;
-  border-color: var(--ink);
-  font-weight: 600;
-}
-
-.zk-touch__btn:active,
 .zk-touch__btn.is-active,
-.zk-touch__btn.is-pressed,
-#touchControls button:active,
-#touchControls button.is-active,
-#touchControls button.is-pressed {
+.zk-touch__btn:active {
   background: var(--ink);
   color: var(--bg);
-  transform: translateY(1px);
-  border-bottom-width: 1px;
 }
 
-@media (hover: none) and (pointer: coarse), (max-width: 820px), (max-aspect-ratio: 4/5) {
-  #touchControls,
+@media (pointer: coarse), (max-width: 820px), (max-aspect-ratio: 4/5) {
   .zk-touch {
     display: flex;
   }
@@ -404,73 +128,12 @@ html {
   html {
     scroll-snap-type: none;
   }
-
   .zk-page {
     padding-top: calc(68px + 32px);
-    padding-bottom: 84px;
+    padding-bottom: 64px;
   }
-
   .zk-page__head {
     flex-direction: column;
     gap: 8px;
-  }
-}
-
-@media (max-width: 520px) {
-  #gameHud,
-  .zk-hud {
-    left: 12px;
-    bottom: max(14px, env(safe-area-inset-bottom, 14px));
-    padding: 6px 9px;
-    gap: 7px;
-    max-width: calc(100vw - 204px);
-    overflow: hidden;
-  }
-
-  .zk-hud__dot {
-    display: none;
-  }
-
-  #touchControls,
-  .zk-touch {
-    right: 12px;
-    bottom: max(14px, env(safe-area-inset-bottom, 14px));
-    gap: 6px;
-  }
-
-  .zk-touch__dpad {
-    gap: 4px;
-  }
-
-  .zk-touch__btn,
-  #touchControls button {
-    min-width: 36px;
-    height: 36px;
-    padding: 0 8px;
-    font-size: 12px;
-  }
-
-  .zk-touch__btn--jump,
-  #tcJump {
-    min-width: 42px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zk-anim {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .zk-orb,
-  .zk-orb::before,
-  .zk-hud__dot {
-    animation: none !important;
-  }
-
-  .zk-orb.is-collected {
-    animation: none !important;
-    opacity: 0;
   }
 }

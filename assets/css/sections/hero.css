@@ -42,6 +42,9 @@
   color: var(--ink);
   width: fit-content;
   max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .zk-hero__statement-row {
@@ -68,53 +71,30 @@
 .zk-link-line {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 15px;
   font-weight: 500;
   color: var(--ink);
   padding-bottom: 4px;
   border-bottom: 1px solid var(--rule-strong);
-  transition: border-color 0.2s var(--ease-out), gap 0.2s var(--ease-out);
+  transition: border-color 0.2s var(--ease-out);
 }
 
 .zk-link-line:hover {
   border-bottom-color: var(--ink);
-  gap: 14px;
 }
 
-/* Bottom 3-column unboxed editorial strip */
-.zk-hero__strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 40px;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
-}
-
-.zk-hero__col-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 6px;
-}
-
-.zk-hero__col-val {
-  display: block;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-/* Staggered entrance synced with split-shutter loader */
+/* Staggered entrance synced with split-shutter loader (visible without JS) */
 .zk-reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
 }
 
-body.is-hero-ready .zk-reveal {
+html.js .zk-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+html.js body.is-hero-ready .zk-reveal {
   opacity: 1;
   transform: translateY(0);
 }

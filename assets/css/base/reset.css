@@ -26,13 +26,14 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
@@ -53,6 +54,12 @@ button {
 :focus-visible {
   outline: 1.5px solid var(--ink);
   outline-offset: 4px;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
