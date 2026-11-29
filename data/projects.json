@@ -6,8 +6,11 @@
       "tier": "featured",
       "tag": "POS · Retail",
       "tech_stack": [
-        "Python",
-        "JavaScript"
+        "Python 3.11+",
+        "Django 5.2 LTS",
+        "MariaDB / MySQL",
+        "HTMX",
+        "Waitress WSGI"
       ],
       "score": 94,
       "loc": 48963,
@@ -16,7 +19,7 @@
       "modified_at": "2026-11-08 12:37:11",
       "dependencies": [],
       "title": "Himalix POS",
-      "description": "Offline-first point-of-sale and inventory system for Nepali retailers with Nepal IRD-compliant billing and thermal receipt printing, built with Python, Django, and JavaScript.",
+      "description": "Himalix POS is an offline-first point-of-sale, inventory, and Nepal IRD-compliant billing system for retail stores, built with Python 3.11+, Django 5.2 LTS, MariaDB/MySQL, Waitress WSGI, and HTMX.",
       "repo_url": "https://github.com/zenithkandel/himalix-pos"
     },
     {
@@ -27,7 +30,8 @@
       "tech_stack": [
         "PHP",
         "MySQL",
-        "JavaScript"
+        "JavaScript",
+        "Leaflet Maps"
       ],
       "score": 87,
       "loc": 26549,
@@ -36,7 +40,7 @@
       "modified_at": "2026-03-11 13:19:15",
       "dependencies": [],
       "title": "Sawari",
-      "description": "Kathmandu public transit web app that maps bus and microbus routes, calculates fare estimates, and searches stops using PHP, MySQL, and JavaScript.",
+      "description": "Sawari is a public transport guide for Nepal that calculates bus routes, transfer steps, and student or senior fares across Kathmandu using PHP, MySQL, and JavaScript.",
       "repo_url": "https://github.com/zenithkandel/sawari"
     },
     {
@@ -45,8 +49,10 @@
       "tier": "featured",
       "tag": "Emergency · Hardware & Web",
       "tech_stack": [
-        "PHP",
-        "MySQL",
+        "PHP 8.1+",
+        "MySQL 8.0+",
+        "LoRa RF",
+        "Arduino",
         "JavaScript"
       ],
       "score": 86,
@@ -60,7 +66,7 @@
         "phpmailer/phpmailer"
       ],
       "title": "LifeLine",
-      "description": "Off-grid emergency response network pairing sub-GHz LoRa handheld beacons with a PHP and MySQL command center for disaster alerts when cellular networks fail.",
+      "description": "LifeLine is an off-grid emergency response system pairing two-way LoRa handheld beacons (v4.2) with a PHP 8.1+ and MySQL 8.0+ command center for disaster alerts when cellular networks fail.",
       "repo_url": "https://github.com/zenithkandel/lifeline-new"
     },
     {
@@ -69,7 +75,9 @@
       "tier": "featured",
       "tag": "Fintech · Escrow",
       "tech_stack": [
-        "TypeScript"
+        "React",
+        "TypeScript",
+        "Python"
       ],
       "score": 85,
       "loc": 1182,
@@ -78,7 +86,7 @@
       "modified_at": "2026-06-28 06:18:21",
       "dependencies": [],
       "title": "BondPay",
-      "description": "Milestone-based escrow payment platform built with React, TypeScript, and Python for holding and releasing funds between buyers and sellers.",
+      "description": "BondPay is a milestone-based escrow payment platform built with React, TypeScript, and Python for holding and releasing funds between buyers and sellers.",
       "repo_url": ""
     },
     {
@@ -87,8 +95,10 @@
       "tier": "featured",
       "tag": "Web Platform · Commerce",
       "tech_stack": [
-        "MySQL",
-        "JavaScript"
+        "React 18",
+        "Vite 4",
+        "Node.js 18+",
+        "MySQL 8.0"
       ],
       "score": 83,
       "loc": 31781,
@@ -97,7 +107,7 @@
       "modified_at": "2026-10-10 14:50:00",
       "dependencies": [],
       "title": "Himalix Labs",
-      "description": "Unified web platform for Himalix Labs combining an electronics store, 3D printing studio, engineering projects marketplace, and portfolio CMS.",
+      "description": "Himalix Labs is a full-stack platform combining an electronics store, 3D printing studio, engineering projects marketplace, and portfolio CMS, built with React 18, Vite 4, Node.js 18+, and MySQL 8.0.",
       "repo_url": "https://github.com/zenithkandel/himalix-lab-mimo"
     },
     {
@@ -106,8 +116,10 @@
       "tier": "featured",
       "tag": "Mobile · Offline Messaging",
       "tech_stack": [
-        "React",
-        "TypeScript"
+        "Expo",
+        "React Native",
+        "TypeScript",
+        "Bluetooth Low Energy"
       ],
       "score": 79,
       "loc": 4041,
@@ -127,7 +139,7 @@
         "react-native-safe-area-context"
       ],
       "title": "ZenChat",
-      "description": "Offline 1-hop Bluetooth Low Energy (BLE) messenger built with Expo and TypeScript for phone-to-phone texting without servers, accounts, or internet.",
+      "description": "ZenChat is an offline 1-hop Bluetooth Low Energy (BLE) mobile messenger built with Expo and TypeScript for direct phone-to-phone texting without servers, accounts, or internet.",
       "repo_url": "https://github.com/zenithkandel/zenchat"
     },
     {
@@ -138,7 +150,8 @@
       "tech_stack": [
         "PHP",
         "MySQL",
-        "JavaScript"
+        "JavaScript",
+        "RFID"
       ],
       "score": 78,
       "loc": 18891,
@@ -147,7 +160,7 @@
       "modified_at": "2025-11-30 20:22:48",
       "dependencies": [],
       "title": "Edu Track Pro",
-      "description": "RFID student attendance system for Nepali schools using gate card readers with a PHP and MySQL roster and reporting dashboard.",
+      "description": "Edu Track Pro is an RFID student attendance system for Nepali schools using gate card readers with a PHP and MySQL roster and reporting dashboard.",
       "repo_url": ""
     },
     {
@@ -156,10 +169,11 @@
       "tier": "featured",
       "tag": "Community · Web App",
       "tech_stack": [
-        "React",
-        "Next.js",
+        "Next.js 14",
+        "TypeScript",
         "Tailwind CSS",
-        "TypeScript"
+        "MongoDB",
+        "i18next"
       ],
       "score": 75,
       "loc": 31260,
@@ -179,7 +193,7 @@
         "multer"
       ],
       "title": "Kushma Art Project",
-      "description": "Website for the Kushma municipality art exhibition and local tourism, built with Next.js, TypeScript, Tailwind CSS, and MongoDB.",
+      "description": "Kushma Art Project is a bilingual (English/Nepali) cultural exhibition, events, and tourism portal for Kushma municipality built with Next.js 14, TypeScript, Tailwind CSS, MongoDB, and i18next.",
       "repo_url": "https://github.com/zenith-001/kushma-art-project-ai"
     },
     {
@@ -198,7 +212,7 @@
       "modified_at": "2026-03-17 18:01:07",
       "dependencies": [],
       "title": "Web File Manager",
-      "description": "Browser-based server file manager built with PHP and JavaScript for uploads, renaming, code viewing, and archive extraction.",
+      "description": "Web File Manager is a browser-based server file explorer built with PHP and JavaScript for file uploads, renaming, code viewing, and archive extraction.",
       "repo_url": "https://github.com/zenithkandel/filemanager"
     },
     {
@@ -207,7 +221,9 @@
       "tier": "featured",
       "tag": "Automation · Desktop & Web",
       "tech_stack": [
-        "Python",
+        "Node.js 18+",
+        "Python 3.10+",
+        "Chrome CDP",
         "JavaScript"
       ],
       "score": 55,
@@ -217,7 +233,7 @@
       "modified_at": "2026-11-20 18:29:17",
       "dependencies": [],
       "title": "InstaDM",
-      "description": "Local Instagram DM outreach and campaign manager built with Python and JavaScript.",
+      "description": "InstaDM is a local-first Instagram DM outreach and campaign manager built with Node.js 18+, Python 3.10+, and Chrome Headless CDP.",
       "repo_url": "https://github.com/zenithkandel/insta_bot"
     },
     {
@@ -236,16 +252,18 @@
       "modified_at": "2026-06-03 23:35:08",
       "dependencies": [],
       "title": "Prince Neupane Portfolio",
-      "description": "Portfolio website for Nepali musician, vocalist, and guitarist Prince Neupane, built with PHP and JavaScript.",
+      "description": "Prince Neupane Portfolio is a neo-brutalist artist website built with PHP and JavaScript for Nepali musician and Voice of Nepal Kids vocalist Prince Neupane.",
       "repo_url": "https://github.com/zenithkandel/prince"
     },
     {
       "slug": "devtools-pro",
       "folder_name": "devtools-pro",
       "tier": "featured",
-      "tag": "Developer Tool · Web App",
+      "tag": "Browser Extension · MV3",
       "tech_stack": [
-        "JavaScript"
+        "JavaScript",
+        "Chrome MV3",
+        "Debugger API"
       ],
       "score": 55,
       "loc": 2647,
@@ -254,7 +272,7 @@
       "modified_at": "2026-03-30 20:56:04",
       "dependencies": [],
       "title": "DevTools Pro",
-      "description": "Browser-based developer utilities suite built in JavaScript.",
+      "description": "DevTools Pro is a Manifest V3 Chrome DevTools extension built with JavaScript and the Chrome Debugger API for network monitoring and Burp-style HTTP request interception.",
       "repo_url": "https://github.com/zenithkandel/devtools-pro"
     }
   ],

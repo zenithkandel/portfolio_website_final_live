@@ -632,5 +632,38 @@
             "githubUrl": "",
             "liveUrl": ""
         }
-    ]
+    ],
+    "person": {
+        "name": "Zenith Kandel",
+        "givenName": "Zenith",
+        "familyName": "Kandel",
+        "jobTitle": "Full-Stack Developer & Security Researcher",
+        "birthDate": "2009-05-12",
+        "nationality": "Nepali",
+        "homeLocation": "Kathmandu, Nepal",
+        "alumniOf": "Kathmandu Model Secondary School (KMSS), Bagbazar, Kathmandu",
+        "knowsAbout": [
+            "Full-Stack Web Development",
+            "Web Application Security",
+            "Responsible Vulnerability Disclosure",
+            "Point-of-Sale (POS) Systems",
+            "Civic Technology",
+            "Kathmandu Public Transit Software",
+            "Off-Grid LoRa & Sub-GHz RF Hardware",
+            "IoT & Embedded Systems",
+            "PHP",
+            "Python",
+            "Django",
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "Next.js",
+            "MySQL"
+        ],
+        "sameAs": [
+            "https://github.com/zenithkandel",
+            "https://www.linkedin.com/in/zenithkandel",
+            "https://instagram.com/kandel.zenith"
+        ]
+    }
 }
