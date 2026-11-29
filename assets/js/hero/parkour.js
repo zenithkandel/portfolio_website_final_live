@@ -1,10 +1,10 @@
 /* ==========================================================================
-   PARKOUR — Interactive Monochrome Articulated Stick-Figure Runner
-   - True 2-segment walking/running gait with knee lift & torso bob
-   - "play with me" monochrome thought bubble
+   ZENITH — Interactive Monochrome Parkour Character
+   - Jumps across hero typography and hangs from the bottom of navbar items
+   - "play with me · ← ↑ →" monochrome thought bubble
    - 35-second autonomous pause after any user interaction
-   - Hard-landing / high-drop "ow!" hurt reaction
-   - Supports Arrow keys / WASD / Space, click-to-leap, and link-hover perch
+   - Hard-landing / high-drop hurt reaction (manual mode only)
+   - Controls: Arrows / WASD / Space, Enter to activate hung nav item, click
    ========================================================================== */
 (() => {
   'use strict';
@@ -18,8 +18,9 @@
   const canvas = document.createElement('canvas');
   canvas.id = 'heroParkour';
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;';
-  hero.appendChild(canvas);
+  // Fixed overlay above nav (z-index: 101) so Zenith can hang cleanly from nav bottoms
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101;';
+  document.body.appendChild(canvas);
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -27,11 +28,14 @@
   let w = 0;
   let h = 0;
   let dpr = 1;
-  let heroRect = hero.getBoundingClientRect();
   let platforms = [];
+  let navHooks = [];
 
-  const collectPlatforms = () => {
-    heroRect = hero.getBoundingClientRect();
+  const collectGeometry = () => {
+    const scrollY = window.scrollY;
+    // Fade out canvas if scrolled past hero
+    canvas.style.opacity = scrollY > hero.offsetHeight * 0.85 ? '0' : '1';
+
     const targets = hero.querySelectorAll('.zk-hero__title, .zk-hero__lead, .zk-link-line');
     const list = [];
     targets.forEach((el) => {
@@ -39,10 +43,10 @@
       if (r.width > 10 && r.height > 10) {
         list.push({
           el,
-          left: r.left - heroRect.left,
-          right: r.right - heroRect.left,
-          top: r.top - heroRect.top,
-          bottom: r.bottom - heroRect.top
+          left: r.left,
+          right: r.right,
+          top: r.top,
+          bottom: r.bottom
         });
       }
     });
@@ -50,20 +54,36 @@
       el: null,
       left: 16,
       right: Math.max(200, w - 16),
-      top: Math.max(120, h - 22),
+      top: Math.max(140, h - 22),
       bottom: h
     });
     platforms = list;
+
+    // Collect visible navbar items so Zenith can hang from their bottom edge
+    const hooks = [];
+    document.querySelectorAll('.zk-nav__brand, .zk-nav__link, .zk-theme-btn, .zk-menu-btn').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        hooks.push({
+          el,
+          left: r.left,
+          right: r.right,
+          grabY: r.bottom + 2,
+          centerX: r.left + r.width / 2
+        });
+      }
+    });
+    navHooks = hooks;
   };
 
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = hero.clientWidth;
-    h = hero.clientHeight;
+    w = window.innerWidth;
+    h = window.innerHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    collectPlatforms();
+    collectGeometry();
   };
 
   const dust = [];
@@ -87,12 +107,16 @@
   const HURT_VY_THRESHOLD = 14.8;
   const HURT_LINES = ['ow, that hurt!', 'ouch! my knees', 'too high! ow', 'oof, hard landing'];
 
-  const runner = {
+  const zenith = {
     x: 120,
     y: 80,
     vx: 0,
     vy: 0,
-    grounded: true,
+    grounded: false,
+    hanging: false,
+    hungHook: null,
+    hangSway: 0,
+    dropCooldown: 0,
     coyoteFrames: 0,
     facing: 1,
     runCycle: 0,
@@ -100,7 +124,7 @@
     spin: 0,
     flipping: false,
     idleFrames: 0,
-    nextHopAt: 110,
+    nextHopAt: 130,
     mouseX: -999,
     mouseY: -999,
     active: false,
@@ -115,51 +139,72 @@
   };
 
   const markInteracted = () => {
-    runner.lastInteractionAt = performance.now();
-    runner.hasInteractedOnce = true;
-    runner.idleFrames = 0;
-    if (performance.now() > runner.hurtUntil) {
-      runner.bubbleUntil = 0;
+    zenith.lastInteractionAt = performance.now();
+    zenith.hasInteractedOnce = true;
+    zenith.idleFrames = 0;
+    if (performance.now() > zenith.hurtUntil) {
+      zenith.bubbleUntil = 0;
     }
   };
 
-  const isManualMode = () => (performance.now() - runner.lastInteractionAt) < INTERACTION_COOLDOWN_MS;
+  const isManualMode = () => (performance.now() - zenith.lastInteractionAt) < INTERACTION_COOLDOWN_MS;
 
   const say = (text, durationMs = 2400) => {
-    runner.bubbleText = text;
-    runner.bubbleUntil = performance.now() + durationMs;
+    zenith.bubbleText = text;
+    zenith.bubbleUntil = performance.now() + durationMs;
   };
 
   const jumpTo = (tx, ty, isAuto = false) => {
-    const dx = tx - runner.x;
-    const dy = ty - runner.y;
-    runner.facing = dx >= 0 ? 1 : -1;
-    runner.autoWalkTarget = null;
-    runner.autoGravity = isAuto;
+    zenith.hanging = false;
+    zenith.hungHook = null;
+    const dx = tx - zenith.x;
+    const dy = ty - zenith.y;
+    zenith.facing = dx >= 0 ? 1 : -1;
+    zenith.autoWalkTarget = null;
+    zenith.autoGravity = isAuto;
     const g = isAuto ? 0.32 : GRAVITY;
     const peakOffset = Math.min(isAuto ? -36 : -45, dy - (isAuto ? 48 : 60));
     const vy = -Math.sqrt(Math.max(28, -2 * g * peakOffset));
     const tUp = -vy / g;
-    const fallDist = Math.max(10, (runner.y + peakOffset) < ty ? (ty - (runner.y + peakOffset)) : 20);
+    const fallDist = Math.max(10, (zenith.y + peakOffset) < ty ? (ty - (zenith.y + peakOffset)) : 20);
     const tDown = Math.sqrt((2 * fallDist) / g);
     const totalT = Math.max(20, tUp + tDown);
 
-    runner.vx = dx / totalT;
-    runner.vy = vy;
-    runner.grounded = false;
-    runner.squash = isAuto ? 1.12 : 1.24;
-    runner.flipping = !isAuto && (Math.abs(dx) > 170 || Math.random() < 0.3);
-    runner.spin = 0;
-    spawnDust(runner.x, runner.y, isAuto ? 3 : 7);
+    zenith.vx = dx / totalT;
+    zenith.vy = vy;
+    zenith.grounded = false;
+    zenith.squash = isAuto ? 1.12 : 1.24;
+    zenith.flipping = !isAuto && (Math.abs(dx) > 170 || Math.random() < 0.3);
+    zenith.spin = 0;
+    spawnDust(zenith.x, zenith.y, isAuto ? 3 : 7);
   };
 
-  const pickRandomPlatformHop = () => {
+  const jumpToNavHook = (hook, isAuto = false) => {
+    const tx = Math.max(hook.left + 8, Math.min(hook.right - 8, hook.centerX));
+    // Target slightly below grabY so upward arc catches the bottom of the nav element
+    jumpTo(tx, hook.grabY + 42, isAuto);
+  };
+
+  const pickRandomAutoMove = () => {
     if (!platforms.length) return;
-    const currentPlat = platforms.find((p) => runner.x >= p.left - 6 && runner.x <= p.right + 6 && Math.abs(runner.y - p.top) < 4);
-    if (currentPlat && (currentPlat.right - currentPlat.left) > 90 && Math.random() < 0.5) {
-      // Gentle stroll along current platform
+    // 25% chance to hop up and hang from a nav item
+    if (navHooks.length && !zenith.hanging && Math.random() < 0.25) {
+      const hook = navHooks[Math.floor(Math.random() * navHooks.length)];
+      jumpToNavHook(hook, true);
+      return;
+    }
+    if (zenith.hanging) {
+      // Drop smoothly back to title or CTA
+      zenith.hanging = false;
+      zenith.hungHook = null;
+      zenith.dropCooldown = 25;
+      zenith.vy = 1;
+      return;
+    }
+    const currentPlat = platforms.find((p) => zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && Math.abs(zenith.y - p.top) < 4);
+    if (currentPlat && (currentPlat.right - currentPlat.left) > 90 && Math.random() < 0.48) {
       const pad = 24;
-      runner.autoWalkTarget = currentPlat.left + pad + Math.random() * ((currentPlat.right - currentPlat.left) - pad * 2);
+      zenith.autoWalkTarget = currentPlat.left + pad + Math.random() * ((currentPlat.right - currentPlat.left) - pad * 2);
       return;
     }
     const p = platforms[Math.floor(Math.random() * platforms.length)];
@@ -172,37 +217,54 @@
   hero.addEventListener('click', (e) => {
     if (e.target.closest('a, button')) return;
     markInteracted();
-    const r = hero.getBoundingClientRect();
-    jumpTo(e.clientX - r.left, e.clientY - r.top);
+    jumpTo(e.clientX, e.clientY, false);
   });
 
-  // Hovering a CTA link makes him jump onto it
+  // Hovering a hero CTA link makes Zenith jump onto it
   hero.querySelectorAll('.zk-link-line').forEach((link) => {
     link.addEventListener('mouseenter', () => {
       markInteracted();
-      collectPlatforms();
+      collectGeometry();
       const r = link.getBoundingClientRect();
-      jumpTo(r.left - heroRect.left + r.width * 0.35, r.top - heroRect.top);
+      jumpTo(r.left + r.width * 0.35, r.top, false);
     });
   });
 
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
-    runner.mouseX = e.clientX - r.left;
-    runner.mouseY = e.clientY - r.top;
+  // Hovering a nav item (while at top) makes Zenith leap up & hang from its bottom
+  document.querySelectorAll('.zk-nav__brand, .zk-nav__link, .zk-theme-btn').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      if (window.scrollY > 80) return;
+      markInteracted();
+      collectGeometry();
+      const hook = navHooks.find((h) => h.el === el);
+      if (hook) jumpToNavHook(hook, false);
+    });
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    zenith.mouseX = e.clientX;
+    zenith.mouseY = e.clientY;
   }, { passive: true });
 
-  // Responsive Keyboard Controls (Arrows + WASD + Space)
+  // Keyboard Controls (Arrows + WASD + Space + Enter to activate hung nav item)
   const keys = { left: false, right: false };
 
   const triggerJump = () => {
-    if (runner.grounded || runner.coyoteFrames > 0) {
-      runner.vy = JUMP_VY;
-      runner.grounded = false;
-      runner.coyoteFrames = 0;
-      runner.squash = 1.26;
-      runner.flipping = false;
-      spawnDust(runner.x, runner.y, 7);
+    if (zenith.hanging) {
+      zenith.hanging = false;
+      zenith.hungHook = null;
+      zenith.dropCooldown = 22;
+      zenith.vy = -5.2;
+      zenith.squash = 1.15;
+      return;
+    }
+    if (zenith.grounded || zenith.coyoteFrames > 0) {
+      zenith.vy = JUMP_VY;
+      zenith.grounded = false;
+      zenith.coyoteFrames = 0;
+      zenith.squash = 1.26;
+      zenith.flipping = false;
+      spawnDust(zenith.x, zenith.y, 7);
     }
   };
 
@@ -219,10 +281,22 @@
       e.preventDefault();
       keys.right = true;
       markInteracted();
+    } else if (k === 'ArrowDown' || k === 's' || k === 'S') {
+      if (zenith.hanging) {
+        e.preventDefault();
+        markInteracted();
+        zenith.hanging = false;
+        zenith.hungHook = null;
+        zenith.dropCooldown = 24;
+        zenith.vy = 1.5;
+      }
     } else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') {
       if (window.scrollY < hero.offsetHeight * 0.7) e.preventDefault();
       markInteracted();
       triggerJump();
+    } else if (k === 'Enter' && zenith.hanging && zenith.hungHook && zenith.hungHook.el) {
+      e.preventDefault();
+      zenith.hungHook.el.click();
     }
   });
 
@@ -240,12 +314,17 @@
 
   const drawThoughtBubble = (ink, bg, rule) => {
     const now = performance.now();
-    const inInitial5s = (now - runner.startedAt) < INITIAL_WAIT_MS;
-    const activeHurt = isManualMode() && now < runner.bubbleUntil;
+    const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
+    const activeHurt = isManualMode() && now < zenith.bubbleUntil;
 
     let text = null;
-    if (activeHurt) text = runner.bubbleText;
-    else if (!runner.hasInteractedOnce && inInitial5s) text = 'play with me · ← ↑ →';
+    if (activeHurt) text = zenith.bubbleText;
+    else if (zenith.hanging && zenith.hungHook) {
+      const label = (zenith.hungHook.el.textContent || 'Zenith').trim();
+      text = `enter: ${label.toLowerCase()} · ↓ drop`;
+    } else if (!zenith.hasInteractedOnce && inInitial5s) {
+      text = 'play with me · ← ↑ →';
+    }
 
     if (!text) return;
 
@@ -254,10 +333,10 @@
     const padX = 10;
     const bw = ctx.measureText(text).width + padX * 2;
     const bh = 24;
-    const bx = Math.max(10, Math.min(w - bw - 10, runner.x - bw / 2));
-    const by = Math.max(74, runner.y - 78);
+    const bx = Math.max(10, Math.min(w - bw - 10, zenith.x - bw / 2));
+    // If hanging near top, place bubble below feet; otherwise above head
+    const by = zenith.hanging ? zenith.y + 58 : Math.max(74, zenith.y - 78);
 
-    // Thought dots
     ctx.fillStyle = bg;
     ctx.strokeStyle = rule;
     ctx.lineWidth = 1;
@@ -267,16 +346,16 @@
     ctx.fill();
     ctx.stroke();
 
-    // Two tiny thought circles leading to head
-    ctx.beginPath();
-    ctx.arc(runner.x, by + bh + 5, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(runner.x, by + bh + 11, 1.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    if (!zenith.hanging) {
+      ctx.beginPath();
+      ctx.arc(zenith.x, by + bh + 5, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(zenith.x, by + bh + 11, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
 
     ctx.fillStyle = ink;
     ctx.textAlign = 'center';
@@ -285,17 +364,71 @@
     ctx.restore();
   };
 
-  const drawStickFigure = (ink) => {
+  const drawHangingPose = (ink) => {
     ctx.save();
-    ctx.translate(runner.x, runner.y);
+    ctx.translate(zenith.x, zenith.y); // y = grabY (hands at 0,0)
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
-    const sx = 1 / Math.sqrt(runner.squash);
-    const sy = runner.squash;
-    ctx.scale(runner.facing * sx, sy);
+    const sway = Math.sin(zenith.hangSway) * 3.5 + zenith.vx * 1.4;
+    const shimmy = Math.abs(zenith.vx) > 0.2 ? Math.sin(zenith.runCycle * 1.4) * 3 : 0;
 
-    if (runner.flipping && !runner.grounded) {
+    // Hands gripping bottom of nav item
+    ctx.beginPath();
+    ctx.moveTo(-5, 0);
+    ctx.lineTo(-4 + sway * 0.25, 11 + shimmy);
+    ctx.lineTo(sway * 0.35, 16);
+    ctx.moveTo(5, 0);
+    ctx.lineTo(4 + sway * 0.25, 11 - shimmy);
+    ctx.lineTo(sway * 0.35, 16);
+    ctx.stroke();
+
+    // Head tucked between arms
+    ctx.beginPath();
+    ctx.arc(sway * 0.3, 12, 4.6, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Torso
+    const hipX = sway * 0.65;
+    const hipY = 32;
+    ctx.beginPath();
+    ctx.moveTo(sway * 0.35, 17);
+    ctx.lineTo(hipX, hipY);
+    ctx.stroke();
+
+    // Dangling legs
+    const footX1 = hipX - 3 + sway * 0.55;
+    const footX2 = hipX + 3 + sway * 0.7;
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(hipX - 2 + sway * 0.3, 41);
+    ctx.lineTo(footX1, 50);
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(hipX + 2 + sway * 0.4, 41);
+    ctx.lineTo(footX2, 51);
+    ctx.stroke();
+
+    ctx.restore();
+  };
+
+  const drawStickFigure = (ink) => {
+    if (zenith.hanging) {
+      drawHangingPose(ink);
+      return;
+    }
+
+    ctx.save();
+    ctx.translate(zenith.x, zenith.y);
+
+    const sx = 1 / Math.sqrt(zenith.squash);
+    const sy = zenith.squash;
+    ctx.scale(zenith.facing * sx, sy);
+
+    if (zenith.flipping && !zenith.grounded) {
       ctx.translate(0, -22);
-      ctx.rotate(runner.spin);
+      ctx.rotate(zenith.spin);
       ctx.translate(0, 22);
     }
 
@@ -305,34 +438,30 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const speed = Math.abs(runner.vx);
-    const isMoving = runner.grounded && speed > 0.25;
-    const t = runner.runCycle;
-    const isHurt = performance.now() < runner.hurtUntil;
+    const speed = Math.abs(zenith.vx);
+    const isMoving = zenith.grounded && speed > 0.25;
+    const t = zenith.runCycle;
+    const isHurt = performance.now() < zenith.hurtUntil;
 
-    // Natural vertical bob while walking/running
     const bob = isMoving ? Math.abs(Math.sin(t)) * 2.4 : (isHurt ? 3.5 : 0);
-    const lean = runner.grounded ? Math.min(0.24, speed * 0.045) : 0.14;
+    const lean = zenith.grounded ? Math.min(0.24, speed * 0.045) : 0.14;
     const hipY = -20 + bob;
     const shoulderY = -36 + bob;
     const shoulderX = Math.sin(lean) * 14;
     const headX = shoulderX + 1.5;
     const headY = shoulderY - 7;
 
-    // Head
     ctx.beginPath();
     ctx.arc(headX, headY, 4.8, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Torso
     ctx.beginPath();
     ctx.moveTo(0, hipY);
     ctx.lineTo(shoulderX, shoulderY);
     ctx.stroke();
 
-    // Articulated 2-segment limb solver (hips/shoulders -> knee/elbow -> foot/hand)
     const drawLeg = (phase) => {
-      if (!runner.grounded) {
+      if (!zenith.grounded) {
         const thigh = phase > 0 ? 0.65 : -0.4;
         const knee = phase > 0 ? 1.1 : 0.55;
         const kx = Math.sin(thigh) * 10.5;
@@ -346,7 +475,6 @@
         ctx.stroke();
         return;
       }
-
       if (!isMoving) {
         const stance = phase > 0 ? 0.14 : -0.14;
         const kx = Math.sin(stance) * 10;
@@ -358,8 +486,6 @@
         ctx.stroke();
         return;
       }
-
-      // Smooth stride with real knee lift on forward swing
       const swing = Math.sin(t + phase);
       const lift = Math.max(0, Math.cos(t + phase));
       const thighAngle = swing * 0.72;
@@ -377,7 +503,7 @@
     };
 
     const drawArm = (phase) => {
-      const swing = isMoving ? Math.sin(t + phase) * 0.65 : (!runner.grounded ? -0.95 : 0.14 * (phase > 0 ? 1 : -1));
+      const swing = isMoving ? Math.sin(t + phase) * 0.65 : (!zenith.grounded ? -0.95 : 0.14 * (phase > 0 ? 1 : -1));
       const elbowBend = isMoving ? -0.45 : -0.25;
       const ex = shoulderX + Math.sin(swing) * 8.5;
       const ey = shoulderY + 1 + Math.cos(swing) * 8.5;
@@ -399,113 +525,166 @@
   };
 
   const update = () => {
-    if (!runner.active) return;
+    if (!zenith.active) return;
 
     const now = performance.now();
     const manual = isManualMode();
-    const inInitial5s = (now - runner.startedAt) < INITIAL_WAIT_MS;
+    const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
+    if (zenith.dropCooldown > 0) zenith.dropCooldown--;
 
-    // Smooth horizontal acceleration for keyboard walking
-    if (keys.left && !keys.right) {
-      runner.autoWalkTarget = null;
-      runner.autoGravity = false;
-      runner.vx += (-3.6 - runner.vx) * 0.22;
-      runner.facing = -1;
-    } else if (keys.right && !keys.left) {
-      runner.autoWalkTarget = null;
-      runner.autoGravity = false;
-      runner.vx += (3.6 - runner.vx) * 0.22;
-      runner.facing = 1;
-    } else if (!manual && runner.grounded && runner.autoWalkTarget !== null) {
-      const dist = runner.autoWalkTarget - runner.x;
-      if (Math.abs(dist) < 4) {
-        runner.autoWalkTarget = null;
-        runner.vx = 0;
+    // Hanging on navbar item behavior
+    if (zenith.hanging) {
+      zenith.hangSway += 0.06;
+      if (keys.left && !keys.right) {
+        zenith.vx += (-2.6 - zenith.vx) * 0.22;
+        zenith.facing = -1;
+      } else if (keys.right && !keys.left) {
+        zenith.vx += (2.6 - zenith.vx) * 0.22;
+        zenith.facing = 1;
       } else {
-        runner.facing = dist > 0 ? 1 : -1;
-        runner.vx += (runner.facing * 1.9 - runner.vx) * 0.16;
+        zenith.vx *= 0.78;
       }
-    } else if (runner.grounded) {
-      runner.vx *= 0.78;
-      if (Math.abs(runner.vx) < 0.08) runner.vx = 0;
+
+      zenith.x += zenith.vx;
+      zenith.runCycle += Math.abs(zenith.vx) * 0.12;
+
+      // Update hung hook if shimmying across nav items
+      const hook = navHooks.find((hk) => zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8);
+      if (hook) {
+        zenith.hungHook = hook;
+        zenith.y = hook.grabY;
+      } else {
+        // Shimmying off the end of nav items drops down
+        zenith.hanging = false;
+        zenith.hungHook = null;
+        zenith.vy = 1;
+      }
+
+      zenith.idleFrames++;
+      if (!inInitial5s && !manual && zenith.idleFrames > zenith.nextHopAt) {
+        zenith.idleFrames = 0;
+        zenith.nextHopAt = 120 + Math.random() * 90;
+        pickRandomAutoMove();
+      }
+      return;
     }
 
-    // Autonomous parkour ONLY after initial 5s and 35s cooldown after interaction
-    if (runner.grounded) {
-      runner.coyoteFrames = 6;
-      runner.idleFrames++;
-      if (!keys.left && !keys.right && runner.autoWalkTarget === null && runner.mouseX > 0 && Math.abs(runner.vx) < 0.2) {
-        runner.facing = runner.mouseX >= runner.x ? 1 : -1;
+    // Grounded / airborne horizontal movement
+    if (keys.left && !keys.right) {
+      zenith.autoWalkTarget = null;
+      zenith.autoGravity = false;
+      zenith.vx += (-3.6 - zenith.vx) * 0.22;
+      zenith.facing = -1;
+    } else if (keys.right && !keys.left) {
+      zenith.autoWalkTarget = null;
+      zenith.autoGravity = false;
+      zenith.vx += (3.6 - zenith.vx) * 0.22;
+      zenith.facing = 1;
+    } else if (!manual && zenith.grounded && zenith.autoWalkTarget !== null) {
+      const dist = zenith.autoWalkTarget - zenith.x;
+      if (Math.abs(dist) < 4) {
+        zenith.autoWalkTarget = null;
+        zenith.vx = 0;
+      } else {
+        zenith.facing = dist > 0 ? 1 : -1;
+        zenith.vx += (zenith.facing * 1.9 - zenith.vx) * 0.16;
       }
-      if (!inInitial5s && !manual && runner.autoWalkTarget === null && runner.idleFrames > runner.nextHopAt) {
-        runner.idleFrames = 0;
-        runner.nextHopAt = 120 + Math.random() * 90;
-        pickRandomPlatformHop();
-      }
-    } else if (runner.coyoteFrames > 0) {
-      runner.coyoteFrames--;
+    } else if (zenith.grounded) {
+      zenith.vx *= 0.78;
+      if (Math.abs(zenith.vx) < 0.08) zenith.vx = 0;
     }
 
-    const prevY = runner.y;
-    runner.x += runner.vx;
-    runner.y += runner.vy;
-    if (!runner.grounded) {
-      runner.vy += runner.autoGravity ? 0.32 : GRAVITY;
-      if (runner.flipping) runner.spin += 0.26;
+    if (zenith.grounded) {
+      zenith.coyoteFrames = 6;
+      zenith.idleFrames++;
+      if (!keys.left && !keys.right && zenith.autoWalkTarget === null && zenith.mouseX > 0 && Math.abs(zenith.vx) < 0.2) {
+        zenith.facing = zenith.mouseX >= zenith.x ? 1 : -1;
+      }
+      if (!inInitial5s && !manual && zenith.autoWalkTarget === null && zenith.idleFrames > zenith.nextHopAt) {
+        zenith.idleFrames = 0;
+        zenith.nextHopAt = 120 + Math.random() * 90;
+        pickRandomAutoMove();
+      }
+    } else if (zenith.coyoteFrames > 0) {
+      zenith.coyoteFrames--;
+    }
+
+    const prevY = zenith.y;
+    zenith.x += zenith.vx;
+    zenith.y += zenith.vy;
+    if (!zenith.grounded) {
+      zenith.vy += zenith.autoGravity ? 0.32 : GRAVITY;
+      if (zenith.flipping) zenith.spin += 0.26;
+    }
+
+    // Grab onto bottom of nav item when jumping/reaching near nav bar
+    if (!zenith.grounded && zenith.dropCooldown === 0 && window.scrollY < 80) {
+      const headY = zenith.y - 44;
+      for (const hk of navHooks) {
+        if (zenith.x >= hk.left - 6 && zenith.x <= hk.right + 6 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
+          zenith.hanging = true;
+          zenith.hungHook = hk;
+          zenith.y = hk.grabY;
+          zenith.vy = 0;
+          zenith.vx *= 0.3;
+          zenith.flipping = false;
+          zenith.idleFrames = 0;
+          break;
+        }
+      }
     }
 
     // Platform collision
     let landed = false;
-    if (runner.vy >= 0) {
+    if (!zenith.hanging && zenith.vy >= 0) {
       for (const p of platforms) {
-        if (runner.x >= p.left - 6 && runner.x <= p.right + 6 && prevY <= p.top + 8 && runner.y >= p.top) {
-          const impactVy = runner.vy;
-          runner.y = p.top;
-          if (!runner.grounded && impactVy > 2.5) {
+        if (zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && prevY <= p.top + 8 && zenith.y >= p.top) {
+          const impactVy = zenith.vy;
+          zenith.y = p.top;
+          if (!zenith.grounded && impactVy > 2.5) {
             if (manual && impactVy >= HURT_VY_THRESHOLD) {
-              runner.squash = 0.56;
-              runner.hurtUntil = performance.now() + 2200;
-              spawnDust(runner.x, runner.y, 14, 4.5);
+              zenith.squash = 0.56;
+              zenith.hurtUntil = now + 2200;
+              spawnDust(zenith.x, zenith.y, 14, 4.5);
               say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2200);
             } else {
-              runner.squash = 0.76;
-              spawnDust(runner.x, runner.y, 6);
+              zenith.squash = 0.76;
+              spawnDust(zenith.x, zenith.y, 6);
             }
           }
-          runner.vy = 0;
-          if (!keys.left && !keys.right) runner.vx *= 0.8;
-          runner.grounded = true;
-          runner.flipping = false;
+          zenith.vy = 0;
+          if (!keys.left && !keys.right) zenith.vx *= 0.8;
+          zenith.grounded = true;
+          zenith.flipping = false;
           landed = true;
           break;
         }
       }
     }
 
-    if (!landed && runner.grounded) {
-      const stillOn = platforms.some((p) => runner.x >= p.left - 6 && runner.x <= p.right + 6 && Math.abs(runner.y - p.top) < 4);
-      if (!stillOn) runner.grounded = false;
+    if (!zenith.hanging && !landed && zenith.grounded) {
+      const stillOn = platforms.some((p) => zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && Math.abs(zenith.y - p.top) < 4);
+      if (!stillOn) zenith.grounded = false;
     }
 
-    // Bounds
-    if (runner.x < 16) { runner.x = 16; runner.vx = Math.max(0, runner.vx); }
-    if (runner.x > w - 16) { runner.x = w - 16; runner.vx = Math.min(0, runner.vx); }
-    if (runner.y > h - 12) {
-      const impactVy = runner.vy;
-      runner.y = h - 12;
-      if (!runner.grounded && manual && impactVy >= HURT_VY_THRESHOLD) {
-        runner.squash = 0.56;
-        runner.hurtUntil = performance.now() + 2200;
-        spawnDust(runner.x, runner.y, 14, 4.5);
+    if (zenith.x < 16) { zenith.x = 16; zenith.vx = Math.max(0, zenith.vx); }
+    if (zenith.x > w - 16) { zenith.x = w - 16; zenith.vx = Math.min(0, zenith.vx); }
+    if (zenith.y > h - 12) {
+      const impactVy = zenith.vy;
+      zenith.y = h - 12;
+      if (!zenith.grounded && manual && impactVy >= HURT_VY_THRESHOLD) {
+        zenith.squash = 0.56;
+        zenith.hurtUntil = now + 2200;
+        spawnDust(zenith.x, zenith.y, 14, 4.5);
         say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2200);
       }
-      runner.vy = 0;
-      runner.grounded = true;
-      runner.flipping = false;
+      zenith.vy = 0;
+      zenith.grounded = true;
+      zenith.flipping = false;
     }
 
-    runner.squash += (1 - runner.squash) * 0.22;
-    runner.runCycle += Math.abs(runner.vx) * 0.13;
+    zenith.squash += (1 - zenith.squash) * 0.22;
+    zenith.runCycle += Math.abs(zenith.vx) * 0.13;
 
     for (let i = dust.length - 1; i >= 0; i--) {
       const d = dust[i];
@@ -518,7 +697,7 @@
 
   const render = () => {
     ctx.clearRect(0, 0, w, h);
-    if (runner.active) {
+    if (zenith.active) {
       const muted = getMuted();
       dust.forEach((d) => {
         ctx.fillStyle = muted;
@@ -535,26 +714,27 @@
     requestAnimationFrame(render);
   };
 
-  const startRunner = () => {
+  const startZenith = () => {
     resize();
     if (platforms.length) {
       const titlePlat = platforms[0];
-      runner.x = titlePlat.left + 44;
-      runner.y = -30;
-      runner.vy = 2;
-      runner.vx = 0.8;
-      runner.grounded = false;
+      zenith.x = titlePlat.left + 44;
+      zenith.y = -30;
+      zenith.vy = 2;
+      zenith.vx = 0.8;
+      zenith.grounded = false;
     }
-    runner.startedAt = performance.now();
-    runner.active = true;
+    zenith.startedAt = performance.now();
+    zenith.active = true;
   };
 
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('scroll', collectGeometry, { passive: true });
   if (document.body.classList.contains('is-hero-ready')) {
-    startRunner();
+    startZenith();
   } else {
     window.addEventListener('zk:loader-done', () => {
-      setTimeout(startRunner, 350);
+      setTimeout(startZenith, 350);
     }, { once: true });
   }
 
