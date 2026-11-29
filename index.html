@@ -5,42 +5,218 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zenith Kandel — Full-Stack Developer &amp; Security Researcher</title>
   <meta name="description" content="Zenith Kandel is a full-stack developer and security researcher in Kathmandu, Nepal, building PHP/JS web apps, IoT hardware, and responsible security disclosures." />
+  <meta name="author" content="Zenith Kandel" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="theme-color" content="#09090b" />
+
+  <link rel="canonical" href="https://zenithkandel.com.np/" />
+  <link rel="me" href="https://github.com/zenithkandel" />
+  <link rel="me" href="https://www.linkedin.com/in/zenithkandel" />
+  <link rel="me" href="https://instagram.com/kandel.zenith" />
+  <link rel="me" href="mailto:zenithkandel0@gmail.com" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zenithkandel.com.np/" />
+  <meta property="og:title" content="Zenith Kandel — Full-Stack Developer &amp; Security Researcher" />
+  <meta property="og:description" content="Zenith Kandel is a full-stack developer and security researcher in Kathmandu, Nepal, building PHP/JS web apps, IoT hardware, and responsible security disclosures." />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rethink+Sans:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Rethink+Sans:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/loader.css" />
+  <link rel="stylesheet" href="assets/css/nav.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
+
+  <!-- Schema.org ProfilePage -> Person Entity Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://zenithkandel.com.np/#website",
+        "url": "https://zenithkandel.com.np/",
+        "name": "Zenith Kandel"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://zenithkandel.com.np/#webpage",
+        "url": "https://zenithkandel.com.np/",
+        "name": "Zenith Kandel — Full-Stack Developer & Security Researcher",
+        "isPartOf": { "@id": "https://zenithkandel.com.np/#website" },
+        "mainEntity": { "@id": "https://zenithkandel.com.np/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://zenithkandel.com.np/#person",
+        "name": "Zenith Kandel",
+        "givenName": "Zenith",
+        "familyName": "Kandel",
+        "jobTitle": "Full-Stack Developer & Security Researcher",
+        "birthDate": "2009-05-12",
+        "url": "https://zenithkandel.com.np/",
+        "email": "mailto:zenithkandel0@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Kathmandu, Nepal"
+        },
+        "alumniOf": {
+          "@type": "HighSchool",
+          "name": "Kathmandu Model Secondary School (KMSS), Bagbazar, Kathmandu"
+        },
+        "knowsAbout": [
+          "Full-Stack Web Development",
+          "Web Application Security",
+          "Responsible Vulnerability Disclosure",
+          "Point-of-Sale (POS) Systems",
+          "Kathmandu Public Transit Software",
+          "Off-Grid LoRa & Sub-GHz RF Hardware",
+          "PHP", "Python", "Django", "JavaScript", "TypeScript", "React", "Next.js", "MySQL"
+        ],
+        "sameAs": [
+          "https://github.com/zenithkandel",
+          "https://www.linkedin.com/in/zenithkandel",
+          "https://instagram.com/kandel.zenith"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="is-loading">
+
   <!-- Apple-inspired Monochrome Cursive Startup Loader -->
   <div id="zkLoader" class="zk-loader" role="status" aria-label="Loading Zenith Kandel portfolio">
     <div class="zk-loader__stage">
       <svg class="zk-loader__svg" viewBox="0 0 920 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- "Zenith" continuous cursive stroke -->
         <path class="zk-loader__path" data-delay="0" data-dur="2100"
           d="M 58 62 C 88 50, 128 48, 146 56 C 118 92, 82 124, 54 146 C 84 148, 124 142, 148 128 C 162 120, 174 102, 166 94 C 156 88, 144 104, 150 122 C 156 134, 176 132, 190 116 C 198 104, 204 94, 208 118 C 210 130, 212 104, 224 98 C 236 92, 240 112, 242 124 C 244 134, 258 130, 268 114 C 274 104, 278 96, 280 118 C 282 132, 294 130, 306 112 C 316 96, 326 62, 328 52 C 324 78, 320 114, 326 128 C 332 136, 348 126, 358 108 C 368 88, 378 52, 376 44 C 370 44, 362 96, 364 128 C 368 108, 382 94, 394 98 C 404 102, 404 126, 412 130 C 420 132, 434 122, 444 110" />
-        <!-- i-dot -->
         <path class="zk-loader__path zk-loader__path--thin" data-delay="1750" data-dur="200"
           d="M 278 72 L 281 72" />
-        <!-- t-crossbar -->
         <path class="zk-loader__path zk-loader__path--thin" data-delay="1880" data-dur="320"
           d="M 308 82 C 322 79, 338 78, 350 79" />
-        <!-- "K" stem -->
         <path class="zk-loader__path" data-delay="2150" data-dur="420"
           d="M 498 46 C 492 78, 486 112, 482 134" />
-        <!-- "K" arm + "andel" continuous cursive stroke -->
         <path class="zk-loader__path" data-delay="2450" data-dur="2150"
           d="M 548 48 C 526 70, 504 88, 490 94 C 508 102, 528 122, 544 130 C 554 134, 566 126, 576 114 C 588 100, 604 92, 610 102 C 612 94, 590 92, 582 112 C 576 128, 594 134, 608 116 C 612 108, 614 102, 614 122 C 614 132, 626 130, 636 114 C 644 102, 650 94, 654 118 C 656 130, 660 104, 672 98 C 684 92, 688 112, 690 124 C 692 134, 706 130, 716 114 C 728 100, 744 92, 750 102 C 750 94, 728 92, 720 112 C 714 128, 732 134, 748 114 C 758 96, 766 56, 768 44 C 762 72, 756 112, 760 128 C 764 136, 778 126, 788 112 C 800 102, 810 92, 802 86 C 792 82, 782 102, 788 122 C 794 134, 814 130, 826 112 C 838 92, 850 56, 848 44 C 842 44, 834 94, 838 124 C 842 136, 862 128, 876 110" />
       </svg>
     </div>
   </div>
 
-  <!-- Main Portfolio Shell (to be built next) -->
-  <main style="min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:var(--gutter); font-family:var(--font-mono); font-size:var(--text-sm); color:var(--muted);">
-    <span>[ Zenith Kandel — Monochrome Portfolio Ready ]</span>
+  <!-- Minimal Monochrome Navigation -->
+  <header class="zk-nav">
+    <div class="zk-nav__inner">
+      <a href="#top" class="zk-nav__brand">
+        <span class="zk-nav__mark">ZK</span>
+        <span class="zk-nav__clock" id="ktmClock" aria-label="Current time in Kathmandu">KTM --:--:--</span>
+      </a>
+
+      <nav class="zk-nav__links" aria-label="Primary">
+        <a href="#work" class="zk-nav__link">Work</a>
+        <a href="#research" class="zk-nav__link">Security</a>
+        <a href="#about" class="zk-nav__link">About</a>
+        <a href="#contact" class="zk-nav__link">Contact</a>
+      </nav>
+
+      <div class="zk-nav__actions">
+        <button id="themeToggle" class="zk-theme-btn" type="button" aria-pressed="false">Light</button>
+        <button id="menuToggle" class="zk-menu-btn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="zk-drawer" aria-label="Mobile navigation">
+    <ul class="zk-drawer__list">
+      <li><a href="#work" class="zk-drawer__link"><span>Work</span><span class="zk-drawer__num">01</span></a></li>
+      <li><a href="#research" class="zk-drawer__link"><span>Security</span><span class="zk-drawer__num">02</span></a></li>
+      <li><a href="#about" class="zk-drawer__link"><span>About</span><span class="zk-drawer__num">03</span></a></li>
+      <li><a href="#contact" class="zk-drawer__link"><span>Contact</span><span class="zk-drawer__num">04</span></a></li>
+    </ul>
+    <div style="font-family:var(--font-mono); font-size:11px; color:var(--muted);">
+      KATHMANDU, NEPAL · ZENITHKANDEL0@GMAIL.COM
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="zk-hero" aria-label="Introduction">
+      <div class="zk-hero__meta zk-reveal">
+        <span>27.7172° N, 85.3240° E · KATHMANDU, NEPAL</span>
+        <span>GRADE 12 · KMSS BAGBAZAR</span>
+      </div>
+
+      <div class="zk-hero__grid">
+        <div class="zk-hero__intro">
+          <div class="zk-hero__kicker zk-reveal zk-reveal--d1">
+            <span class="zk-hero__dot" aria-hidden="true"></span>
+            <span>Full-Stack Developer &amp; Security Researcher</span>
+          </div>
+
+          <h1 class="zk-hero__title zk-reveal zk-reveal--d2">
+            <span class="zk-hero__title-line">Zenith</span>
+            <span class="zk-hero__title-line">Kandel</span>
+          </h1>
+
+          <p class="zk-hero__sub zk-reveal zk-reveal--d3">
+            Building web software, offline-first systems, and off-grid LoRa hardware in Kathmandu, Nepal.
+          </p>
+
+          <div class="zk-hero__ctas zk-reveal zk-reveal--d4">
+            <a href="#work" class="zk-btn zk-btn--primary">Selected Work ↓</a>
+            <a href="#research" class="zk-btn zk-btn--ghost">Security Disclosures</a>
+            <a href="#contact" class="zk-btn zk-btn--ghost">Contact</a>
+          </div>
+        </div>
+
+        <aside class="zk-dossier zk-reveal zk-reveal--d3" aria-label="Technical dossier">
+          <div class="zk-dossier__head">
+            <span>DOSSIER // 2026</span>
+            <span>STATUS: ACTIVE</span>
+          </div>
+          <div class="zk-dossier__rows">
+            <div class="zk-dossier__row">
+              <span class="zk-dossier__key">01 / Focus</span>
+              <span class="zk-dossier__val">Web Systems, AppSec Research &amp; LoRa Hardware</span>
+            </div>
+            <div class="zk-dossier__row">
+              <span class="zk-dossier__key">02 / Flagships</span>
+              <span class="zk-dossier__val">Himalix POS, Sawari, LifeLine, BondPay, ZenChat</span>
+            </div>
+            <div class="zk-dossier__row">
+              <span class="zk-dossier__key">03 / Disclosures</span>
+              <span class="zk-dossier__val">Kantipur Television &amp; Monkeytype (Patched 2025)</span>
+            </div>
+            <div class="zk-dossier__row">
+              <span class="zk-dossier__key">04 / Codebase</span>
+              <span class="zk-dossier__val">111+ Public Repos · 34 Curated Builds</span>
+            </div>
+          </div>
+          <div class="zk-dossier__foot">
+            <span>LINKS</span>
+            <div class="zk-dossier__links">
+              <a href="https://github.com/zenithkandel" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/zenithkandel" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="mailto:zenithkandel0@gmail.com">Email ↗</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="zk-hero__bottom zk-reveal zk-reveal--d4">
+        <span>SCROLL TO EXPLORE</span>
+        <span>01 — SELECTED WORK</span>
+      </div>
+    </section>
   </main>
 
   <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/clock.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
