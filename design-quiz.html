@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Design Configurator — Visual Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rethink+Sans:wght@600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090b0c; --surface: #111417; --surface-2: #181c20;
+    --ink: #f4f2ee; --muted: #8b949e; --accent: #d98d70;
+    --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+    min-height: 100vh; padding: 28px 20px 60px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .brand { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .step-dots { display: flex; gap: 6px; align-items: center; }
+  .dot {
+    width: 28px; height: 6px; border-radius: 99px; background: var(--surface-2);
+    cursor: pointer; transition: background 0.2s, width 0.2s;
+  }
+  .dot.done { background: rgba(217,141,112,0.45); }
+  .dot.active { background: var(--accent); width: 42px; }
+
+  .step-head { margin-bottom: 24px; }
+  .step-kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+  .step-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .step-sub { font-size: 14px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .opt {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    display: flex; flex-direction: column; gap: 14px; position: relative;
+  }
+  .opt:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .opt.selected { border-color: var(--accent); background: rgba(217,141,112,0.06); box-shadow: 0 0 0 1px var(--accent); }
+  .opt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .opt-name { font-weight: 600; font-size: 15px; }
+  .opt-key {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    padding: 2px 7px; border-radius: 5px; background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .opt-desc { font-size: 13px; color: var(--muted); }
+
+  /* Palette Preview */
+  .pal-preview {
+    border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+    display: grid; grid-template-columns: 1fr 1fr; height: 104px;
+  }
+  .pal-half { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pal-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.7; }
+  .pal-sample { font-size: 14px; font-weight: 700; }
+  .pal-pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 600; width: fit-content; }
+  .swatches { display: flex; gap: 6px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  .swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+
+  /* Font Preview */
+  .font-box {
+    background: #07090a; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  }
+  .font-disp { font-size: 24px; line-height: 1.15; margin-bottom: 6px; color: #f4f2ee; }
+  .font-body { font-size: 13px; color: #a1a8b0; margin-bottom: 8px; }
+  .font-mono { font-size: 11px; color: var(--accent); }
+
+  /* Loader Preview */
+  .loader-stage {
+    height: 110px; background: #07090a; border: 1px solid var(--border);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; font-family: 'JetBrains Mono', monospace;
+  }
+  .replay-btn {
+    position: absolute; bottom: 8px; right: 8px; font-size: 10px;
+    font-family: 'JetBrains Mono', monospace; padding: 3px 8px;
+    background: var(--surface-2); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; cursor: pointer;
+  }
+  .replay-btn:hover { border-color: var(--accent); }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  .cursor { display: inline-block; width: 7px; height: 13px; background: #4ade80; vertical-align: middle; animation: blink 1s infinite; }
+  @keyframes wipeUp { 0% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+  .curtain { position: absolute; inset: 0; background: #181c20; border-bottom: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--accent); }
+
+  /* Wireframe Mini Previews */
+  .wire {
+    height: 130px; background: #07090a; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; display: flex; flex-direction: column;
+    gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted);
+    overflow: hidden;
+  }
+  .w-row { display: flex; gap: 6px; align-items: center; }
+  .w-box { border: 1px solid rgba(255,255,255,0.14); border-radius: 4px; padding: 6px; background: rgba(255,255,255,0.02); }
+  .w-title { font-family: 'Inter', sans-serif; font-weight: 700; color: var(--ink); font-size: 14px; letter-spacing: -0.02em; }
+  .w-accent { color: var(--accent); }
+
+  .footer-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 20px; border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--border-strong); }
+  .btn-primary { background: var(--accent); color: #090b0c; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .hidden { display: none !important; }
+  textarea {
+    width: 100%; height: 260px; background: #07090a; color: var(--ink);
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; margin: 14px 0;
+  }
+  .notes-input {
+    width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: #07090a; color: var(--ink); font-family: 'Inter', sans-serif; font-size: 14px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Zenith Kandel · Portfolio Design Quiz</div>
+    <div class="step-dots" id="stepDots"></div>
+  </div>
+
+  <div id="quizBody">
+    <div class="step-head">
+      <div class="step-kicker" id="stepKicker">STEP 01 / 07</div>
+      <h1 class="step-title" id="stepTitle">Choose your color palette</h1>
+      <p class="step-sub" id="stepSub">Click a card or press keys 1–6 to select.</p>
+    </div>
+
+    <div class="grid" id="optionsGrid"></div>
+
+    <div class="footer-nav">
+      <button class="btn" id="prevBtn" onclick="prevStep()">← Back</button>
+      <div style="font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace;" id="selectionHint"></div>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+
+  <div id="resultBody" class="hidden">
+    <div class="step-head">
+      <div class="step-kicker">COMPLETE</div>
+      <h1 class="step-title">Your Design Specification</h1>
+      <p class="step-sub">Add any extra notes if you want, then copy and paste this JSON back in chat.</p>
+    </div>
+    <label style="font-size:13px; color:var(--muted);">Optional extra notes / preferences:</label>
+    <input class="notes-input" id="extraNotes" placeholder="e.g., Make sure there is a Cmd+K search bar, keep animations super fast..." oninput="buildOutput()">
+    <textarea id="outputBox" readonly></textarea>
+    <div class="footer-nav">
+      <button class="btn" onclick="backToQuiz()">← Edit Choices</button>
+      <button class="btn btn-primary" id="copyBtn" onclick="copySpec()">Copy Design Spec to Clipboard</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+  {
+    key: 'palette',
+    title: 'Color Palette',
+    sub: 'All palettes are built for zero-image typographic contrast with Light + Dark mode support.',
+    options: [
+      {
+        id: 'swiss-international',
+        name: 'Swiss International',
+        desc: 'Stark pure white / true black with Signal Red accent.',
+        lightBg: '#FFFFFF', lightInk: '#111111', darkBg: '#0A0A0A', darkInk: '#F4F4F4', accent: '#FF3333', accentInk: '#FFFFFF'
+      },
+      {
+        id: 'mono-editorial',
+        name: 'Mono-Editorial',
+        desc: 'Warm alabaster paper, deep graphite, Burnt Sienna accent.',
+        lightBg: '#F7F6F2', lightInk: '#1A1A18', darkBg: '#121211', darkInk: '#F4F2EE', accent: '#C65D3B', accentInk: '#FFFFFF'
+      },
+      {
+        id: 'terminal-minimal',
+        name: 'Terminal Minimal',
+        desc: 'Industrial concrete / deep midnight slate with Phosphor Green.',
+        lightBg: '#EFEFEF', lightInk: '#0F1115', darkBg: '#0F1115', darkInk: '#F0F2F5', accent: '#00FF66', accentInk: '#0A0D10'
+      },
+      {
+        id: 'architectural-blueprint',
+        name: 'Architectural Blueprint',
+        desc: 'Cool technical paper / blueprint navy with Klein Blue.',
+        lightBg: '#F4F5F7', lightInk: '#0F172A', darkBg: '#0B0E14', darkInk: '#F1F5F9', accent: '#2563EB', accentInk: '#FFFFFF'
+      },
+      {
+        id: 'pure-monochrome',
+        name: 'Pure Monochrome',
+        desc: 'Zero color accents. Pure ink, paper, and 1px hairline rules.',
+        lightBg: '#FAFAFA', lightInk: '#09090B', darkBg: '#09090B', darkInk: '#FAFAFA', accent: '#71717A', accentInk: '#FFFFFF'
+      },
+      {
+        id: 'obsidian-amber',
+        name: 'Obsidian & Amber',
+        desc: 'Warm stone / deep charcoal with crisp engineering Amber.',
+        lightBg: '#F8F7F4', lightInk: '#111315', darkBg: '#0B0D0E', darkInk: '#F3F4F6', accent: '#D97706', accentInk: '#FFFFFF'
+      }
+    ],
+    renderPreview: (o) => `
+      <div class="pal-preview">
+        <div class="pal-half" style="background:${o.lightBg}; color:${o.lightInk};">
+          <span class="pal-tag">LIGHT</span>
+          <span class="pal-sample">Zenith Kandel</span>
+          <span class="pal-pill" style="background:${o.accent}; color:${o.accentInk};">Projects</span>
+        </div>
+        <div class="pal-half" style="background:${o.darkBg}; color:${o.darkInk};">
+          <span class="pal-tag">DARK</span>
+          <span class="pal-sample">Zenith Kandel</span>
+          <span class="pal-pill" style="background:${o.accent}; color:${o.accentInk};">Projects</span>
+        </div>
+      </div>
+      <div class="swatches">
+        <span class="swatch" style="background:${o.lightBg}"></span>
+        <span class="swatch" style="background:${o.darkBg}"></span>
+        <span class="swatch" style="background:${o.accent}"></span>
+        <span>${o.accent}</span>
+      </div>
+    `
+  },
+  {
+    key: 'defaultTheme',
+    title: 'Default Theme Mode',
+    sub: 'Which mode should visitors see first? (A toggle will still let them switch.)',
+    options: [
+      { id: 'dark-first', name: 'Dark Mode First', desc: 'Opens in dark mode by default; light mode toggle in nav.' },
+      { id: 'light-first', name: 'Light Mode First', desc: 'Opens in crisp light paper mode; dark mode toggle in nav.' },
+      { id: 'system-auto', name: 'System Auto', desc: 'Matches visitor OS preference automatically, with manual toggle.' }
+    ],
+    renderPreview: (o) => {
+      const bg = o.id === 'dark-first' ? '#090b0c' : o.id === 'light-first' ? '#f7f6f2' : 'linear-gradient(135deg, #f7f6f2 50%, #090b0c 50%)';
+      const ink = o.id === 'light-first' ? '#111' : '#f4f2ee';
+      return `<div class="wire" style="background:${bg}; color:${ink}; justify-content:center; align-items:center; font-size:13px; font-weight:600;">${o.name}</div>`;
+    }
+  },
+  {
+    key: 'typography',
+    title: 'Font Pairing',
+    sub: 'Rendered live in the actual Google Fonts.',
+    options: [
+      { id: 'terminal-choice', name: 'Terminal Choice', desc: 'JetBrains Mono headings + Inter body.', disp: "'JetBrains Mono', monospace", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace" },
+      { id: 'neo-swiss', name: 'Neo-Swiss Editorial', desc: 'Space Grotesk headings + IBM Plex Sans + Space Mono.', disp: "'Space Grotesk', sans-serif", body: "'IBM Plex Sans', sans-serif", mono: "'Space Mono', monospace" },
+      { id: 'quiet-tech', name: 'Quiet Technologist', desc: 'Syne display + Plus Jakarta Sans + DM Mono.', disp: "'Syne', sans-serif", body: "'Plus Jakarta Sans', sans-serif", mono: "'DM Mono', monospace" },
+      { id: 'editorial-serif', name: 'Editorial Serif', desc: 'Instrument Serif headings + Inter + JetBrains Mono.', disp: "'Instrument Serif', serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace" },
+      { id: 'clean-grotesk', name: 'Clean Grotesk', desc: 'Rethink Sans headings + IBM Plex Sans + JetBrains Mono.', disp: "'Rethink Sans', sans-serif", body: "'IBM Plex Sans', sans-serif", mono: "'JetBrains Mono', monospace" }
+    ],
+    renderPreview: (o) => `
+      <div class="font-box">
+        <div class="font-disp" style="font-family:${o.disp}">Zenith Kandel</div>
+        <div class="font-body" style="font-family:${o.body}">Full-stack developer and security researcher in Kathmandu, Nepal.</div>
+        <div class="font-mono" style="font-family:${o.mono}">[01] Django 5.2 · PHP 8.1 · LoRa RF</div>
+      </div>
+    `
+  },
+  {
+    key: 'loader',
+    title: 'Loading Screen / Intro',
+    sub: 'Click "Replay" on any preview to see the live motion.',
+    options: [
+      { id: 'none', name: 'None (Instant 0ms)', desc: 'Zero splash screen. Page renders immediately for 100/100 LCP.' },
+      { id: 'terminal-boot', name: 'Terminal Boot (350ms)', desc: 'Quick CLI check lines before revealing the page.' },
+      { id: 'counter', name: 'Monospace Counter', desc: 'Minimal 00 → 100% corner counter.' },
+      { id: 'curtain-wipe', name: '1px Curtain Wipe', desc: 'Crisp hairline rule slides upward to reveal the hero.' },
+      { id: 'type-scramble', name: 'Text Scramble', desc: 'ZK // KATHMANDU decodes from random characters.' }
+    ],
+    renderPreview: (o) => `
+      <div class="loader-stage" id="loader-${o.id}">
+        <span class="loader-text">${
+          o.id === 'none' ? 'INSTANT RENDER (0ms)' :
+          o.id === 'terminal-boot' ? '> init zenith.dev ... [OK] <span class="cursor"></span>' :
+          o.id === 'counter' ? 'LOADING // 100%' :
+          o.id === 'curtain-wipe' ? 'ZK — PORTFOLIO' :
+          'ZENITH KANDEL'
+        }</span>
+        ${o.id !== 'none' ? `<button class="replay-btn" onclick="event.stopPropagation(); replayLoader('${o.id}')">Replay</button>` : ''}
+      </div>
+    `
+  },
+  {
+    key: 'hero',
+    title: 'Hero Layout (No Photos)',
+    sub: 'How the first screen introduces you without photography.',
+    options: [
+      { id: 'terminal-split', name: 'Terminal Split Grid', desc: 'Left: Name, bio & CTAs. Right: Interactive CLI box ($ whoami, $ ls).' },
+      { id: 'swiss-poster', name: 'Swiss Typographic Poster', desc: 'Giant full-width name, 1px hairline grid, live KTM clock & coords.' },
+      { id: 'spec-sheet', name: 'Monospace Spec Sheet', desc: 'Structured key-value dossier (ROLE, LOC, STACK, DISCLOSURES).' },
+      { id: 'command-center', name: 'Command-First Center', desc: 'Ultra-sparse centered title + Cmd+K quick-jump prompt.' },
+      { id: 'asymmetric-editorial', name: 'Asymmetric Editorial', desc: 'Left index column (01/), right large statement & clean links.' }
+    ],
+    renderPreview: (o) => {
+      if (o.id === 'terminal-split') return `
+        <div class="wire">
+          <div class="w-row" style="flex:1; align-items:stretch;">
+            <div class="w-box" style="flex:1.2; display:flex; flex-direction:column; justify-content:space-between;">
+              <div class="w-title">ZENITH KANDEL</div>
+              <div>Dev & Security · KTM</div>
+            </div>
+            <div class="w-box" style="flex:1; color:#4ade80;">$ whoami<br>zenith<br>$ ls ./work<br>pos sawari</div>
+          </div>
+        </div>`;
+      if (o.id === 'swiss-poster') return `
+        <div class="wire" style="justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between;"><span>27.7172° N</span><span>KTM 09:35</span></div>
+          <div class="w-title" style="font-size:20px; border-top:1px solid rgba(255,255,255,0.15); border-bottom:1px solid rgba(255,255,255,0.15); padding:8px 0;">ZENITH KANDEL</div>
+          <div>FULL-STACK DEV · SECURITY RESEARCHER</div>
+        </div>`;
+      if (o.id === 'spec-sheet') return `
+        <div class="wire" style="justify-content:center; gap:4px;">
+          <div><span class="w-accent">NAME:</span> Zenith Kandel</div>
+          <div><span class="w-accent">LOC:</span> Kathmandu, Nepal</div>
+          <div><span class="w-accent">WORK:</span> 12 Featured · 22 Archive</div>
+          <div><span class="w-accent">SEC:</span> Kantipur.tv · Monkeytype</div>
+        </div>`;
+      if (o.id === 'command-center') return `
+        <div class="wire" style="justify-content:center; align-items:center; text-align:center;">
+          <div class="w-title" style="font-size:16px;">Zenith Kandel</div>
+          <div>Developer & Security Researcher</div>
+          <div class="w-box" style="margin-top:4px; padding:4px 14px;">⌘K Jump to projects, CV, contact...</div>
+        </div>`;
+      return `
+        <div class="wire">
+          <div class="w-row" style="flex:1; align-items:stretch;">
+            <div style="width:40px; border-right:1px solid rgba(255,255,255,0.15); padding-right:6px;">01/<br>BIO</div>
+            <div style="flex:1; padding-left:6px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="w-title">Zenith Kandel</div>
+              <div>Building web apps & LoRa hardware in Kathmandu.</div>
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+  {
+    key: 'nav',
+    title: 'Navigation Style',
+    sub: 'How visitors move between Home, Projects, Security, and CV.',
+    options: [
+      { id: 'top-minimal', name: 'Minimal Top Bar', desc: 'Brand on left, 4–5 clean links + theme toggle on right.' },
+      { id: 'floating-pill', name: 'Floating Pill', desc: 'Centered compact pill bar with subtle backdrop blur.' },
+      { id: 'cmd-palette', name: 'Top Bar + ⌘K Palette', desc: 'Minimal bar with a Cmd+K / Ctrl+K keyboard command launcher.' },
+      { id: 'side-rail', name: 'Left Index Rail', desc: 'Slim vertical index rail on desktop, clean drawer on mobile.' }
+    ],
+    renderPreview: (o) => {
+      if (o.id === 'top-minimal') return `<div class="wire" style="height:80px; justify-content:center;"><div class="w-box w-row" style="justify-content:space-between;"><span class="w-accent">ZK</span><span>Work · Security · CV · ☀</span></div></div>`;
+      if (o.id === 'floating-pill') return `<div class="wire" style="height:80px; justify-content:center; align-items:center;"><div class="w-box" style="border-radius:99px; padding:6px 16px;">ZK &nbsp;|&nbsp; Work &nbsp; Security &nbsp; CV</div></div>`;
+      if (o.id === 'cmd-palette') return `<div class="wire" style="height:80px; justify-content:center;"><div class="w-box w-row" style="justify-content:space-between;"><span>ZK</span><span style="border:1px solid rgba(255,255,255,0.2); padding:2px 6px; border-radius:4px;">⌘K Search</span></div></div>`;
+      return `<div class="wire" style="height:80px; flex-direction:row;"><div class="w-box" style="width:54px;">01 Top<br>02 Work<br>03 Sec</div><div style="flex:1; padding:8px;">Content area</div></div>`;
+    }
+  },
+  {
+    key: 'projectsLayout',
+    title: 'Projects & "See More" Layout',
+    sub: 'How your 12 Featured + 22 See More projects are displayed.',
+    options: [
+      { id: 'index-table', name: 'Clean Index Table', desc: 'Filterable rows with Title, Domain, Stack, and GitHub link.' },
+      { id: 'bento-grid', name: '1px Bordered Grid', desc: 'Strict typographic cards with tags and expandable specs.' },
+      { id: 'master-detail', name: 'Split Master-Detail', desc: 'Project list on left, full technical spec panel on right.' },
+      { id: 'accordion-rows', name: 'Expandable Accordion Rows', desc: 'Ultra-clean 1-line rows that expand inline on click.' }
+    ],
+    renderPreview: (o) => {
+      if (o.id === 'index-table') return `<div class="wire" style="height:105px; gap:4px;"><div class="w-row" style="justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:3px;"><span class="w-accent">PROJECT</span><span>STACK</span><span>LINK</span></div><div class="w-row" style="justify-content:space-between;"><span>Himalix POS</span><span>Django 5.2</span><span>↗</span></div><div class="w-row" style="justify-content:space-between;"><span>Sawari</span><span>PHP / MySQL</span><span>↗</span></div></div>`;
+      if (o.id === 'bento-grid') return `<div class="wire" style="height:105px;"><div class="w-row" style="flex:1; align-items:stretch;"><div class="w-box" style="flex:1;">01 Himalix POS<br><span class="w-accent">Django</span></div><div class="w-box" style="flex:1;">02 Sawari<br><span class="w-accent">PHP</span></div></div></div>`;
+      if (o.id === 'master-detail') return `<div class="wire" style="height:105px; flex-direction:row;"><div class="w-box" style="flex:1;">01 POS<br>02 Sawari<br>03 LifeLine</div><div class="w-box" style="flex:1.4;">Himalix POS<br>Offline-first IRD billing...</div></div>`;
+      return `<div class="wire" style="height:105px; gap:4px;"><div class="w-box">+ 01 Himalix POS (POS · Retail)</div><div class="w-box">- 02 Sawari — Kathmandu bus routing...</div></div>`;
+    }
+  }
+];
+
+let stepIdx = 0;
+const answers = {};
+
+function renderStep() {
+  const s = STEPS[stepIdx];
+  document.getElementById('stepKicker').textContent = `STEP 0${stepIdx + 1} / 0${STEPS.length}`;
+  document.getElementById('stepTitle').textContent = s.title;
+  document.getElementById('stepSub').textContent = s.sub;
+
+  // Dots
+  document.getElementById('stepDots').innerHTML = STEPS.map((st, i) =>
+    `<div class="dot ${i === stepIdx ? 'active' : answers[st.key] ? 'done' : ''}" onclick="goStep(${i})" title="${st.title}"></div>`
+  ).join('');
+
+  // Options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = s.options.map((o, i) => `
+    <div class="opt ${answers[s.key] === o.id ? 'selected' : ''}" onclick="pick('${s.key}', '${o.id}')">
+      <div class="opt-head">
+        <span class="opt-name">${o.name}</span>
+        <kbd class="opt-key">${i + 1}</kbd>
+      </div>
+      ${s.renderPreview(o)}
+      <div class="opt-desc">${o.desc}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('prevBtn').disabled = stepIdx === 0;
+  document.getElementById('nextBtn').textContent = stepIdx === STEPS.length - 1 ? 'Finish & Export →' : 'Next →';
+  document.getElementById('selectionHint').textContent = answers[s.key] ? `Selected: ${answers[s.key]}` : 'Pick an option (1–' + s.options.length + ')';
+}
+
+function pick(key, id) {
+  answers[key] = id;
+  renderStep();
+}
+
+function goStep(i) {
+  stepIdx = i;
+  renderStep();
+}
+
+function prevStep() {
+  if (stepIdx > 0) { stepIdx--; renderStep(); }
+}
+
+function nextStep() {
+  if (stepIdx < STEPS.length - 1) {
+    stepIdx++;
+    renderStep();
+  } else {
+    document.getElementById('quizBody').classList.add('hidden');
+    document.getElementById('resultBody').classList.remove('hidden');
+    buildOutput();
+  }
+}
+
+function backToQuiz() {
+  document.getElementById('resultBody').classList.add('hidden');
+  document.getElementById('quizBody').classList.remove('hidden');
+  renderStep();
+}
+
+function buildOutput() {
+  const payload = {
+    design_spec: answers,
+    notes: document.getElementById('extraNotes').value.trim()
+  };
+  document.getElementById('outputBox').value = JSON.stringify(payload, null, 2);
+}
+
+function copySpec() {
+  const box = document.getElementById('outputBox');
+  box.select();
+  navigator.clipboard.writeText(box.value).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied! Paste it back in chat';
+    setTimeout(() => btn.textContent = 'Copy Design Spec to Clipboard', 2500);
+  });
+}
+
+function replayLoader(id) {
+  const el = document.querySelector(`#loader-${id} .loader-text`);
+  if (!el) return;
+  if (id === 'terminal-boot') {
+    el.innerHTML = '> booting...';
+    setTimeout(() => el.innerHTML = '> loading data.json... [OK]', 220);
+    setTimeout(() => el.innerHTML = '> init zenith.dev ... [OK] <span class="cursor"></span>', 500);
+  } else if (id === 'counter') {
+    let n = 0;
+    const t = setInterval(() => {
+      n += 10;
+      el.textContent = `LOADING // ${String(n).padStart(2, '0')}%`;
+      if (n >= 100) clearInterval(t);
+    }, 35);
+  } else if (id === 'curtain-wipe') {
+    const stage = document.getElementById(`loader-${id}`);
+    const c = document.createElement('div');
+    c.className = 'curtain';
+    c.textContent = 'ZENITH KANDEL';
+    stage.appendChild(c);
+    setTimeout(() => { c.style.animation = 'wipeUp 0.45s cubic-bezier(0.22,1,0.36,1) forwards'; }, 120);
+    setTimeout(() => c.remove(), 650);
+  } else if (id === 'type-scramble') {
+    const target = 'ZENITH KANDEL';
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#';
+    let step = 0;
+    const t = setInterval(() => {
+      el.textContent = target.split('').map((ch, idx) => idx < step ? ch : (ch === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)])).join('');
+      step += 0.5;
+      if (step > target.length) clearInterval(t);
+    }, 35);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('resultBody').classList.contains('hidden')) return;
+  const num = parseInt(e.key, 10);
+  const s = STEPS[stepIdx];
+  if (num >= 1 && num <= s.options.length) {
+    pick(s.key, s.options[num - 1].id);
+  } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+    nextStep();
+  } else if (e.key === 'ArrowLeft') {
+    prevStep();
+  }
+});
+
+renderStep();
+</script>
+</body>
+</html>
