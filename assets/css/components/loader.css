@@ -1,0 +1,111 @@
+/* ==========================================================================
+   LOADER — Apple Cursive Stroke + 1px Hairline Split-Shutter Reveal
+   ========================================================================== */
+.zk-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zk-loader.is-hidden {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.zk-loader__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--bg);
+  transition: transform 0.85s var(--ease-expo);
+  will-change: transform;
+}
+
+.zk-loader__half--top {
+  top: 0;
+}
+
+.zk-loader__half--bottom {
+  bottom: 0;
+}
+
+.zk-loader.is-splitting .zk-loader__half--top {
+  transform: translateY(-100%);
+}
+
+.zk-loader.is-splitting .zk-loader__half--bottom {
+  transform: translateY(100%);
+}
+
+/* 1px hairline seam that cuts across center before curtains part */
+.zk-loader__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--rule-strong);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.36s var(--ease-expo), opacity 0.25s ease;
+  z-index: 2;
+}
+
+.zk-loader.is-seaming .zk-loader__seam {
+  transform: scaleX(1);
+}
+
+.zk-loader.is-splitting .zk-loader__seam {
+  opacity: 0;
+}
+
+.zk-loader__stage {
+  position: relative;
+  z-index: 3;
+  width: min(86vw, 720px);
+  padding: 0 var(--gutter);
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-expo);
+}
+
+.zk-loader.is-seaming .zk-loader__stage,
+.zk-loader.is-splitting .zk-loader__stage {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.zk-loader__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.zk-loader__path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zk-loader__path--thin {
+  stroke-width: 4.5;
+}
+
+@media (max-width: 600px) {
+  .zk-loader__stage {
+    width: min(92vw, 400px);
+    padding: 0;
+  }
+  .zk-loader__path {
+    stroke-width: 6.5;
+  }
+  .zk-loader__path--thin {
+    stroke-width: 5.5;
+  }
+}
