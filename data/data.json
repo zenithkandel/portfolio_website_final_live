@@ -1,9 +1,9 @@
 {
     "meta": {
-        "title": "Zenith Kandel, Developer and Security Researcher",
-        "description": "Zenith Kandel is a full-stack developer, security researcher, and hardware builder in Kathmandu, Nepal.",
-        "ogTitle": "Zenith Kandel, Developer and Security Researcher",
-        "ogDescription": "Full-stack developer, security researcher, and builder of civic tools and off-grid hardware in Kathmandu, Nepal.",
+        "title": "Zenith Kandel — Full-Stack Developer & Security Researcher",
+        "description": "Zenith Kandel is a full-stack developer and security researcher in Kathmandu, Nepal, building PHP/JS web apps, IoT hardware, and responsible security disclosures.",
+        "ogTitle": "Zenith Kandel — Full-Stack Developer & Security Researcher",
+        "ogDescription": "Zenith Kandel is a full-stack developer and security researcher in Kathmandu, Nepal, building PHP/JS web apps, IoT hardware, and responsible security disclosures.",
         "themeColor": "#faf9f7",
         "ogType": "website",
         "faviconInitial": "Z"
@@ -24,11 +24,11 @@
         "text": "assets/svg/cursors/text.svg"
     },
     "hero": {
-        "chip": "Open for hackathons, engineering builds, and security disclosures",
+        "chip": "Kathmandu, Nepal",
         "location": "Kathmandu, Nepal",
         "firstName": "Zenith",
         "lastName": "Kandel",
-        "subtitle": "Full-stack developer and security researcher in Kathmandu building civic software and hardware.",
+        "subtitle": "Full-stack developer and security researcher in Kathmandu, Nepal, building web software and off-grid hardware.",
         "portrait": {
             "src": "assets/images/zenith-kandel-portrait.webp",
             "alt": "Halftone portrait of Zenith Kandel",
@@ -58,33 +58,33 @@
             "Kathmandu"
         ],
         "paragraphs": [
-            "I started writing HTML in 2020 during the COVID-19 lockdowns, teaching myself the fundamentals from YouTube tutorials.",
-            "By grade nine I was building crowdsourced civic tools. By grade eleven I was reporting security vulnerabilities to a national news broadcaster. Now in grade twelve, I am learning the MERN stack and testing live web applications to see how they break.",
-            "I build for hackathons and school exhibitions, focusing on software and hardware that ship and hold up under real use."
+            "I started writing HTML in 2020 during the COVID-19 lockdowns using YouTube tutorials.",
+            "By grade nine I was building crowdsourced web tools. By grade eleven I reported security bugs to a national news broadcaster. Now in grade twelve at Kathmandu Model Secondary School (KMSS), Bagbazar, Kathmandu, I build full-stack web apps, test live sites for security flaws, and prototype hardware.",
+            "Most of my projects are built for hackathons, school exhibitions, and everyday local use in Nepal."
         ],
         "features": [
             {
                 "number": "111+",
                 "title": "Public repos",
-                "description": "Open-source repositories on GitHub covering web experiments, utilities, and hackathon builds.",
+                "description": "Open-source repositories on GitHub covering web apps, utilities, and hackathon projects.",
                 "foot": "github.com/zenithkandel"
             },
             {
                 "number": "05",
                 "title": "Hackathon builds",
-                "description": "Shipped builds in civic tech, off-grid RF, Kathmandu transit, agriculture IoT, and school attendance.",
+                "description": "Projects in civic tech, off-grid RF, Kathmandu transit, agriculture sensors, and school attendance.",
                 "foot": "2024 to 2025"
             },
             {
                 "number": "02",
                 "title": "Disclosed bugs",
-                "description": "Responsible security disclosures reported to Kantipur Television and Monkeytype, both patched upstream.",
-                "foot": "Vulnerability research"
+                "description": "Security reports sent to Kantipur Television and Monkeytype. Both were fixed.",
+                "foot": "Security research"
             },
             {
                 "number": "2009",
                 "title": "Kathmandu native",
-                "description": "Born May 12, 2009. Currently finishing Grade 12 at Kathmandu Model Secondary School, Bagbazar.",
+                "description": "Born May 12, 2009. Grade 12 student at Kathmandu Model Secondary School, Bagbazar.",
                 "foot": "KMSS Bagbazar"
             }
         ]
@@ -95,7 +95,7 @@
             "Selected",
             "projects"
         ],
-        "intro": "Five projects built for local problems in Nepal and demoed live at hackathons and school exhibitions.",
+        "intro": "Five web, IoT, and off-grid hardware projects built for real-world problems in Nepal.",
         "ornament": "assets/svg/emblems/work.svg",
         "projects": [
             {
@@ -228,6 +228,7 @@
                 "label": "Security",
                 "tools": [
                     "Burp Suite",
+                    "Authorization testing",
                     "Recon and fuzzing",
                     "Responsible disclosure"
                 ]
@@ -237,8 +238,8 @@
                 "label": "Hardware",
                 "tools": [
                     "Arduino",
-                    "ESP series",
-                    "RF modules",
+                    "ESP32 / ESP8266",
+                    "Sub-GHz RF / LoRa",
                     "RFID"
                 ]
             }
@@ -250,14 +251,14 @@
             "Security",
             "disclosures"
         ],
-        "intro": "Testing production web applications for broken assumptions and reporting issues through responsible disclosure.",
+        "intro": "Coordinated vulnerability research and responsible security disclosures for live web applications.",
         "emblem": "assets/svg/emblems/research.svg",
         "disclosures": [
             {
                 "target": "Kantipur Television",
                 "status": "Disclosed 2025",
-                "title": "Critical flaw in Kantipur polling system",
-                "description": "Identified a poll manipulation and authorization boundary flaw on Kantipur.tv, one of Nepal’s major national news broadcasters. Reported responsibly, verified, and patched upstream.",
+                "title": "Poll manipulation bug in Kantipur polling system",
+                "description": "Identified an authorization boundary and vote-integrity flaw in Kantipur.tv's polling endpoint. Submitted a reproducible report privately and verified the upstream fix with their engineering team.",
                 "tags": [
                     "Web",
                     "Authorization",
@@ -268,7 +269,7 @@
                 "target": "Monkeytype",
                 "status": "Disclosed 2025",
                 "title": "Client-side logic bug in Monkeytype",
-                "description": "Found a client-side logic flaw in the open-source typing utility Monkeytype. Coordinated responsibly with maintainers until patched upstream.",
+                "description": "Identified a client-side state and logic flaw in the open-source Monkeytype web app. Reported reproducible steps privately to maintainers and confirmed the upstream fix.",
                 "tags": [
                     "Web",
                     "Client logic",
@@ -280,10 +281,10 @@
     "contact": {
         "index": "Contact",
         "title": [
-            "Work",
-            "together"
+            "Get in",
+            "touch"
         ],
-        "intro": "Open to engineering collaborations, hackathon teams, internships, and responsible security disclosures.",
+        "intro": "Available for software projects, hackathons, internships, and security reports.",
         "emblem": "assets/svg/emblems/contact.svg",
         "fields": [
             {
@@ -462,7 +463,7 @@
             "images": [
                 "assets/svg/projects/sastomahango.svg"
             ],
-            "githubUrl": "https://github.com/zenithkandel",
+            "githubUrl": "https://github.com/zenithkandel/sastomahango_istn",
             "liveUrl": ""
         },
         {
@@ -491,7 +492,7 @@
                 "assets/images/projects/lifeline-rf-emergency-beacon.webp",
                 "assets/svg/projects/lifeline.svg"
             ],
-            "githubUrl": "",
+            "githubUrl": "https://github.com/zenithkandel/lifeline-new",
             "liveUrl": ""
         },
         {
@@ -518,7 +519,7 @@
             "images": [
                 "assets/svg/projects/sawari.svg"
             ],
-            "githubUrl": "https://github.com/zenithkandel",
+            "githubUrl": "https://github.com/zenithkandel/sawari",
             "liveUrl": ""
         },
         {
