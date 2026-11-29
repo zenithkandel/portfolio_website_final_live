@@ -37,7 +37,11 @@
   <link rel="stylesheet" href="assets/css/base/reset.css" />
   <link rel="stylesheet" href="assets/css/components/loader.css" />
   <link rel="stylesheet" href="assets/css/components/nav.css" />
+  <link rel="stylesheet" href="assets/css/components/sections.css" />
   <link rel="stylesheet" href="assets/css/sections/hero.css" />
+  <link rel="stylesheet" href="assets/css/sections/about.css" />
+  <link rel="stylesheet" href="assets/css/sections/work.css" />
+  <link rel="stylesheet" href="assets/css/sections/contact.css" />
 
   <script type="application/ld+json">
   {
@@ -107,7 +111,7 @@
     </div>
   </div>
 
-  <!-- Minimal Monochrome Navigation -->
+  <!-- Minimal Monochrome Navigation (3 items: About, Work, Contact) -->
   <header class="zk-nav">
     <div class="zk-nav__inner">
       <a href="#top" class="zk-nav__brand" aria-label="Zenith Kandel — Home">
@@ -118,11 +122,11 @@
           <path class="zk-nav__sig-path zk-nav__sig-path--thin" d="M 308 82 C 322 79, 338 78, 350 79" />
         </svg>
       </a>
+
       <div class="zk-nav__right">
         <nav class="zk-nav__links" aria-label="Primary">
-          <a href="#work" class="zk-nav__link">Work</a>
-          <a href="#research" class="zk-nav__link">Security</a>
           <a href="#about" class="zk-nav__link">About</a>
+          <a href="#work" class="zk-nav__link">Work</a>
           <a href="#contact" class="zk-nav__link">Contact</a>
         </nav>
         <button id="themeToggle" class="zk-theme-btn" type="button" aria-label="Toggle theme" aria-pressed="false">
@@ -142,17 +146,17 @@
   <!-- Mobile Navigation Drawer -->
   <div id="mobileDrawer" class="zk-drawer" aria-label="Mobile navigation">
     <ul class="zk-drawer__list">
-      <li><a href="#work" class="zk-drawer__link"><span>Work</span><span class="zk-drawer__num">01</span></a></li>
-      <li><a href="#research" class="zk-drawer__link"><span>Security</span><span class="zk-drawer__num">02</span></a></li>
-      <li><a href="#about" class="zk-drawer__link"><span>About</span><span class="zk-drawer__num">03</span></a></li>
-      <li><a href="#contact" class="zk-drawer__link"><span>Contact</span><span class="zk-drawer__num">04</span></a></li>
+      <li><a href="#about" class="zk-drawer__link"><span>About</span><span class="zk-drawer__num">01</span></a></li>
+      <li><a href="#work" class="zk-drawer__link"><span>Work</span><span class="zk-drawer__num">02</span></a></li>
+      <li><a href="#contact" class="zk-drawer__link"><span>Contact</span><span class="zk-drawer__num">03</span></a></li>
     </ul>
     <div class="zk-drawer__foot">Kathmandu, Nepal · zenithkandel0@gmail.com</div>
   </div>
 
-  <!-- Hero Section -->
-  <main id="top">
-    <section class="zk-hero" aria-label="Introduction">
+  <!-- Main Even-Sized Pages -->
+  <main>
+    <!-- 00 / Hero -->
+    <section id="top" class="zk-hero" aria-label="Introduction">
       <canvas id="heroField" class="zk-hero__canvas" aria-hidden="true"></canvas>
 
       <div class="zk-hero__inner">
@@ -170,13 +174,153 @@
         </div>
       </div>
     </section>
+
+    <!-- 01 / About -->
+    <section id="about" class="zk-page" aria-labelledby="aboutTitle">
+      <div class="zk-page__inner">
+        <div class="zk-page__head zk-anim">
+          <h2 id="aboutTitle" class="zk-page__title">About</h2>
+          <span class="zk-page__index">01 / Background &amp; Stack</span>
+        </div>
+
+        <div class="zk-about__grid">
+          <div class="zk-about__copy zk-anim zk-anim--d1">
+            <p class="zk-about__lead">
+              Started writing HTML in 2020 during lockdown. Now building full-stack software, hardware prototypes, and security research in Kathmandu, Nepal.
+            </p>
+            <p class="zk-about__text">
+              Grade 12 student at Kathmandu Model Secondary School (KMSS), Bagbazar. Previously built civic and transit tools in grade nine and reported authorization and client-logic vulnerabilities to Kantipur Television and Monkeytype (both patched upstream in 2025).
+            </p>
+
+            <div class="zk-about__facts">
+              <div>
+                <span class="zk-fact__num">111+</span>
+                <span class="zk-fact__label">Public GitHub Repos</span>
+              </div>
+              <div>
+                <span class="zk-fact__num">34</span>
+                <span class="zk-fact__label">Selected Builds</span>
+              </div>
+              <div>
+                <span class="zk-fact__num">2025</span>
+                <span class="zk-fact__label">2 Patched Disclosures</span>
+              </div>
+              <div>
+                <span class="zk-fact__num">2009</span>
+                <span class="zk-fact__label">Kathmandu, Nepal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="zk-stack zk-anim zk-anim--d2" aria-label="Technical stack">
+            <div class="zk-stack__row">
+              <span class="zk-stack__label">Frontend</span>
+              <span class="zk-stack__items">HTML5, CSS3, JavaScript, TypeScript, React, Next.js</span>
+            </div>
+            <div class="zk-stack__row">
+              <span class="zk-stack__label">Backend</span>
+              <span class="zk-stack__items">PHP, Python, Django 5.2, Node.js, Express</span>
+            </div>
+            <div class="zk-stack__row">
+              <span class="zk-stack__label">Data</span>
+              <span class="zk-stack__items">MySQL, MariaDB, MongoDB</span>
+            </div>
+            <div class="zk-stack__row">
+              <span class="zk-stack__label">Security</span>
+              <span class="zk-stack__items">Burp Suite, Authorization testing, Recon &amp; fuzzing</span>
+            </div>
+            <div class="zk-stack__row">
+              <span class="zk-stack__label">Hardware</span>
+              <span class="zk-stack__items">Arduino, ESP32 / ESP8266, Sub-GHz LoRa RF, RFID</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Work -->
+    <section id="work" class="zk-page" aria-labelledby="workTitle">
+      <div class="zk-page__inner">
+        <div class="zk-page__head zk-anim">
+          <h2 id="workTitle" class="zk-page__title">Selected Work</h2>
+          <span class="zk-page__index">02 / 12 Featured · 22 Archive</span>
+        </div>
+
+        <div id="workGrid" class="zk-work__grid zk-anim zk-anim--d1" aria-live="polite"></div>
+
+        <div class="zk-work__foot zk-anim zk-anim--d2">
+          <span class="zk-work__sub">Click any project for technical details and source repository.</span>
+          <button id="seeMoreBtn" class="zk-btn-more" type="button">See More (22) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Contact -->
+    <section id="contact" class="zk-page" aria-labelledby="contactTitle">
+      <div class="zk-page__inner" style="min-height: calc(100dvh - 180px);">
+        <div class="zk-page__head zk-anim">
+          <h2 id="contactTitle" class="zk-page__title">Contact</h2>
+          <span class="zk-page__index">03 / Direct</span>
+        </div>
+
+        <div class="zk-contact__grid">
+          <div class="zk-anim zk-anim--d1">
+            <p class="zk-contact__lead">
+              Available for software projects, hackathons, and security reports.
+            </p>
+          </div>
+
+          <div class="zk-contact__list zk-anim zk-anim--d2">
+            <a href="mailto:zenithkandel0@gmail.com" class="zk-contact__row">
+              <span class="zk-contact__label">Email</span>
+              <span class="zk-contact__val">zenithkandel0@gmail.com ↗</span>
+            </a>
+            <a href="tel:+9779806176120" class="zk-contact__row">
+              <span class="zk-contact__label">Phone / WhatsApp</span>
+              <span class="zk-contact__val">+977 980 617 6120 ↗</span>
+            </a>
+            <a href="https://github.com/zenithkandel" target="_blank" rel="noopener" class="zk-contact__row">
+              <span class="zk-contact__label">GitHub</span>
+              <span class="zk-contact__val">@zenithkandel ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/zenithkandel" target="_blank" rel="noopener" class="zk-contact__row">
+              <span class="zk-contact__label">LinkedIn</span>
+              <span class="zk-contact__val">/in/zenithkandel ↗</span>
+            </a>
+            <a href="https://instagram.com/kandel.zenith" target="_blank" rel="noopener" class="zk-contact__row">
+              <span class="zk-contact__label">Instagram</span>
+              <span class="zk-contact__val">@kandel.zenith ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="zk-footer zk-anim zk-anim--d3">
+          <span>© 2026 Zenith Kandel</span>
+          <span>Kathmandu, Nepal</span>
+        </footer>
+      </div>
+    </section>
   </main>
 
+  <!-- Accessible Monochrome Modal (Project Details & 22 See More Archive) -->
+  <div id="workModal" class="zk-modal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle" aria-hidden="true">
+    <div class="zk-modal__panel">
+      <div class="zk-modal__head">
+        <h3 id="workModalTitle" class="zk-modal__title">Project</h3>
+        <button id="workModalClose" class="zk-modal__close" type="button">Close (Esc)</button>
+      </div>
+      <div id="workModalBody" class="zk-modal__body"></div>
+    </div>
+  </div>
+
+  <script id="projectsInlineData" type="application/json">{"featured": [{"title": "Himalix POS", "tag": "POS · Retail", "description": "Himalix POS is an offline-first point-of-sale, inventory, and Nepal IRD-compliant billing system for retail stores, built with Python 3.11+, Django 5.2 LTS, MariaDB/MySQL, Waitress WSGI, and HTMX.", "tech_stack": ["Python 3.11+", "Django 5.2 LTS", "MariaDB / MySQL", "HTMX", "Waitress WSGI"], "repo_url": "https://github.com/zenithkandel/himalix-pos"}, {"title": "Sawari", "tag": "Transit · Web App", "description": "Sawari is a public transport guide for Nepal that calculates bus routes, transfer steps, and student or senior fares across Kathmandu using PHP, MySQL, and JavaScript.", "tech_stack": ["PHP", "MySQL", "JavaScript", "Leaflet Maps"], "repo_url": "https://github.com/zenithkandel/sawari"}, {"title": "LifeLine", "tag": "Emergency · Hardware & Web", "description": "LifeLine is an off-grid emergency response system pairing two-way LoRa handheld beacons (v4.2) with a PHP 8.1+ and MySQL 8.0+ command center for disaster alerts when cellular networks fail.", "tech_stack": ["PHP 8.1+", "MySQL 8.0+", "LoRa RF", "Arduino", "JavaScript"], "repo_url": "https://github.com/zenithkandel/lifeline-new"}, {"title": "BondPay", "tag": "Fintech · Escrow", "description": "BondPay is a milestone-based escrow payment platform built with React, TypeScript, and Python for holding and releasing funds between buyers and sellers.", "tech_stack": ["React", "TypeScript", "Python"], "repo_url": ""}, {"title": "Himalix Labs", "tag": "Web Platform · Commerce", "description": "Himalix Labs is a full-stack platform combining an electronics store, 3D printing studio, engineering projects marketplace, and portfolio CMS, built with React 18, Vite 4, Node.js 18+, and MySQL 8.0.", "tech_stack": ["React 18", "Vite 4", "Node.js 18+", "MySQL 8.0"], "repo_url": "https://github.com/zenithkandel/himalix-lab-mimo"}, {"title": "ZenChat", "tag": "Mobile · Offline Messaging", "description": "ZenChat is an offline 1-hop Bluetooth Low Energy (BLE) mobile messenger built with Expo and TypeScript for direct phone-to-phone texting without servers, accounts, or internet.", "tech_stack": ["Expo", "React Native", "TypeScript", "Bluetooth Low Energy"], "repo_url": "https://github.com/zenithkandel/zenchat"}, {"title": "Edu Track Pro", "tag": "EdTech · RFID", "description": "Edu Track Pro is an RFID student attendance system for Nepali schools using gate card readers with a PHP and MySQL roster and reporting dashboard.", "tech_stack": ["PHP", "MySQL", "JavaScript", "RFID"], "repo_url": ""}, {"title": "Kushma Art Project", "tag": "Community · Web App", "description": "Kushma Art Project is a bilingual (English/Nepali) cultural exhibition, events, and tourism portal for Kushma municipality built with Next.js 14, TypeScript, Tailwind CSS, MongoDB, and i18next.", "tech_stack": ["Next.js 14", "TypeScript", "Tailwind CSS", "MongoDB", "i18next"], "repo_url": "https://github.com/zenith-001/kushma-art-project-ai"}, {"title": "Web File Manager", "tag": "Utility · Web App", "description": "Web File Manager is a browser-based server file explorer built with PHP and JavaScript for file uploads, renaming, code viewing, and archive extraction.", "tech_stack": ["PHP", "JavaScript"], "repo_url": "https://github.com/zenithkandel/filemanager"}, {"title": "InstaDM", "tag": "Automation · Desktop & Web", "description": "InstaDM is a local-first Instagram DM outreach and campaign manager built with Node.js 18+, Python 3.10+, and Chrome Headless CDP.", "tech_stack": ["Node.js 18+", "Python 3.10+", "Chrome CDP", "JavaScript"], "repo_url": "https://github.com/zenithkandel/insta_bot"}, {"title": "Prince Neupane Portfolio", "tag": "Portfolio · Web App", "description": "Prince Neupane Portfolio is a neo-brutalist artist website built with PHP and JavaScript for Nepali musician and Voice of Nepal Kids vocalist Prince Neupane.", "tech_stack": ["PHP", "JavaScript"], "repo_url": "https://github.com/zenithkandel/prince"}, {"title": "DevTools Pro", "tag": "Browser Extension · MV3", "description": "DevTools Pro is a Manifest V3 Chrome DevTools extension built with JavaScript and the Chrome Debugger API for network monitoring and Burp-style HTTP request interception.", "tech_stack": ["JavaScript", "Chrome MV3", "Debugger API"], "repo_url": "https://github.com/zenithkandel/devtools-pro"}], "see_more": [{"title": "SastoMahango", "tag": "Civic Tech · Web App", "description": "Crowdsourced price index for Kathmandu bazaars where shoppers submit local rates and receipts to compare fair prices across vendors using PHP and MySQL.", "tech_stack": ["PHP", "MySQL", "JavaScript"], "repo_url": "https://github.com/zenithkandel/sastomahango_istn"}, {"title": "KADAM", "tag": "Marketplace · Web App", "description": "Student freelance and gig marketplace built with PHP, MySQL, and JavaScript connecting university students in Nepal with local employers.", "tech_stack": ["PHP", "MySQL", "JavaScript"], "repo_url": "https://github.com/zenithkandel/kadam"}, {"title": "Git Streak Cleaner", "tag": "Developer Tool · CLI", "description": "Local-first Git commit history cleanup utility built with Node.js and TypeScript to inspect and remove artificial contribution commits.", "tech_stack": ["React", "Vite", "Express.js", "TypeScript"], "repo_url": ""}, {"title": "AirControl", "tag": "Remote Control · Android & PC", "description": "Wireless spatial remote and trackpad for PC over Wi-Fi with a Python host server and an Android 9.0+ companion app.", "tech_stack": ["Python"], "repo_url": "https://github.com/zenithkandel/aircontrol"}, {"title": "MonkeyType Security Suite", "tag": "Security · Telemetry", "description": "Typing telemetry analyzer and anticheat testing scripts built with Python, TypeScript, and PHP during responsible vulnerability research.", "tech_stack": ["PHP", "Python", "TypeScript", "JavaScript"], "repo_url": "https://github.com/zenithkandel/monkeytype.com"}, {"title": "AgroPan", "tag": "IoT · Agriculture", "description": "Soil sensor and crop recommendation platform for Nepali growers measuring field moisture, pH, and NPK levels with PHP, MySQL, and ESP nodes.", "tech_stack": ["PHP", "MySQL", "JavaScript"], "repo_url": ""}, {"title": "Kala Art Platform", "tag": "E-Commerce · Web App", "description": "Art gallery and marketplace built with Node.js, Express, EJS, and MySQL for browsing artworks and managing artist listings.", "tech_stack": ["Express.js", "MySQL"], "repo_url": "https://github.com/zenithkandel/kala-art-platform"}, {"title": "Chitram", "tag": "E-Commerce · Web App", "description": "Art selling platform and admin dashboard built with Node.js, Express, MySQL, and EJS templates.", "tech_stack": ["Express.js", "MySQL"], "repo_url": "https://github.com/zenithkandel/chitram"}, {"title": "MonkeyType Clone", "tag": "Web App · Typing", "description": "Typing test web app with real-time WPM calculation, accuracy tracking, and custom word lists built with PHP, Python, and JavaScript.", "tech_stack": ["PHP", "Python", "JavaScript"], "repo_url": "https://github.com/zenithkandel/monkeytype-final"}, {"title": "High-Volume File Transfer", "tag": "Networking · Web App", "description": "Self-hostable chunked file storage and transfer web app for sending large binary files reliably over HTTP.", "tech_stack": ["JavaScript"], "repo_url": "https://github.com/zenithkandel/high-volume-file-transfer"}, {"title": "Streamflix", "tag": "Media · Web App", "description": "Movie catalog and video streaming web portal built with PHP featuring genre filtering and trailer embeds.", "tech_stack": ["PHP"], "repo_url": ""}, {"title": "PixelForge", "tag": "Game & Creative · Web App", "description": "Collaborative pixel art canvas paired with a Match-3 puzzle game where players earn gems to paint on a shared grid, built with PHP, MySQL, and JavaScript.", "tech_stack": ["PHP", "MySQL", "JavaScript"], "repo_url": "https://github.com/zenithkandel/pixelforge"}, {"title": "Karuna Swasthya Clinic", "tag": "Healthcare · Web App", "description": "Clinic website and patient appointment portal for Karuna Swasthya Clinic built with PHP, MySQL, and JavaScript.", "tech_stack": ["PHP", "MySQL", "JavaScript"], "repo_url": "https://github.com/zenithkandel/karuna-clinic-new"}, {"title": "ZenDrop", "tag": "File Sharing · Web App", "description": "Local network peer-to-peer file sharing utility built with PHP for transferring files across devices.", "tech_stack": ["PHP"], "repo_url": "https://github.com/zenith-001/zendrop"}, {"title": "SmashKarts Research Client", "tag": "Reverse Engineering · WebGL", "description": "Locally hosted, reverse-engineered Unity 2022.3 WebGL research client for Smash Karts built with Python and JavaScript.", "tech_stack": ["Python", "JavaScript"], "repo_url": "https://github.com/zenithkandel/smashkarts-source"}, {"title": "RabbitMQ Benchmark", "tag": "Backend · Messaging", "description": "RabbitMQ consumer testbed and queue latency benchmark scripts built with PHP, MySQL, and JavaScript.", "tech_stack": ["PHP", "MySQL", "JavaScript"], "repo_url": "https://github.com/zenithkandel/rabbit"}, {"title": "Nerd Tab", "tag": "Browser Extension", "description": "Terminal-style New Tab browser extension with developer widgets, system monitors, and quick links.", "tech_stack": ["HTML5/CSS3"], "repo_url": "https://github.com/zenithkandel/nerd-tab"}, {"title": "Instagram Media Downloader", "tag": "Browser Extension · MV3", "description": "Manifest V3 Chrome extension that adds a download button to Instagram posts with ZIP and PDF export.", "tech_stack": ["JavaScript"], "repo_url": "https://github.com/zenithkandel/insta-image-downloader"}, {"title": "Smart Bell System", "tag": "IoT · Web App", "description": "Web interface built with PHP and JavaScript for managing an automated school bell schedule.", "tech_stack": ["PHP", "JavaScript"], "repo_url": "https://github.com/zenithkandel/bell-web"}, {"title": "File Transfer", "tag": "File Sharing · Web App", "description": "Instant file sharing web app using 6-character transfer codes with no registration or database required.", "tech_stack": ["PHP", "JavaScript"], "repo_url": "https://github.com/zenithkandel/photo-transfer"}, {"title": "Facebook Post Image Downloader", "tag": "Browser Extension · MV3", "description": "Client-side Manifest V3 Chrome extension to download images from Facebook posts as ZIP or PDF.", "tech_stack": ["JavaScript"], "repo_url": "https://github.com/zenithkandel/fb-post-image-downloader"}, {"title": "FlowTrack", "tag": "Health · Web App", "description": "Simple period and cycle tracking web app built with HTML5 and CSS3.", "tech_stack": ["HTML5/CSS3"], "repo_url": ""}]}</script>
   <script src="assets/js/core/theme.js" defer></script>
   <script src="assets/js/core/loader.js" defer></script>
   <script src="assets/js/core/nav.js" defer></script>
+  <script src="assets/js/core/transitions.js" defer></script>
   <script src="assets/js/hero/field.js" defer></script>
   <script src="assets/js/hero/parkour.js" defer></script>
+  <script src="assets/js/sections/work.js" defer></script>
   <script>
     window.addEventListener('zk:loader-done', function () {
       document.body.classList.add('is-hero-ready');
