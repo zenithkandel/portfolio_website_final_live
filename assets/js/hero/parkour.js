@@ -30,6 +30,7 @@
   let dpr = 1;
   let platforms = [];
   let navHooks = [];
+  let navBarBottom = 68;
 
   const collectGeometry = () => {
     const scrollY = window.scrollY;
@@ -59,7 +60,10 @@
     });
     platforms = list;
 
-    // Collect visible navbar items so Zenith can hang from their bottom edge
+    // Collect visible navbar items + continuous bottom rail
+    const navEl = document.querySelector('.zk-nav');
+    if (navEl) navBarBottom = navEl.getBoundingClientRect().bottom + 2;
+
     const hooks = [];
     document.querySelectorAll('.zk-nav__brand, .zk-nav__link, .zk-theme-btn, .zk-menu-btn').forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -68,7 +72,7 @@
           el,
           left: r.left,
           right: r.right,
-          grabY: r.bottom + 2,
+          grabY: navBarBottom,
           centerX: r.left + r.width / 2
         });
       }
@@ -116,6 +120,8 @@
     hanging: false,
     hungHook: null,
     hangSway: 0,
+    pullUp: 0,
+    pullUpVel: 0,
     dropCooldown: 0,
     coyoteFrames: 0,
     facing: 1,
@@ -251,11 +257,11 @@
 
   const triggerJump = () => {
     if (zenith.hanging) {
-      zenith.hanging = false;
-      zenith.hungHook = null;
-      zenith.dropCooldown = 22;
-      zenith.vy = -5.2;
-      zenith.squash = 1.15;
+      // Do a pull-up instead of jumping upward when hanging
+      if (zenith.pullUp <= 1) {
+        zenith.pullUpVel = 2.6;
+        say('pull-up!', 900);
+      }
       return;
     }
     if (zenith.grounded || zenith.coyoteFrames > 0) {
@@ -366,48 +372,56 @@
 
   const drawHangingPose = (ink) => {
     ctx.save();
-    ctx.translate(zenith.x, zenith.y); // y = grabY (hands at 0,0)
+    ctx.translate(zenith.x, zenith.y); // y = navBarBottom (hands at 0)
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.1;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const sway = Math.sin(zenith.hangSway) * 3.5 + zenith.vx * 1.4;
-    const shimmy = Math.abs(zenith.vx) > 0.2 ? Math.sin(zenith.runCycle * 1.4) * 3 : 0;
+    const speed = Math.abs(zenith.vx);
+    const isMoving = speed > 0.12;
+    const pull = zenith.pullUp; // 0..10px upward pull-up offset
+    const sway = isMoving ? -zenith.vx * 2.2 : Math.sin(zenith.hangSway) * 2.2;
 
-    // Hands gripping bottom of nav item
+    // Alternating hand-over-hand reach when shimmying along the nav rail
+    const reachL = isMoving ? Math.max(0, Math.sin(zenith.runCycle)) * 5 : 0;
+    const reachR = isMoving ? Math.max(0, -Math.sin(zenith.runCycle)) * 5 : 0;
+
+    const shoulderY = 17 - pull;
+    const headY = 12 - pull;
+    const hipX = sway * 0.65;
+    const hipY = 33 - pull;
+
+    // Left & right arms gripping the rail
     ctx.beginPath();
-    ctx.moveTo(-5, 0);
-    ctx.lineTo(-4 + sway * 0.25, 11 + shimmy);
-    ctx.lineTo(sway * 0.35, 16);
-    ctx.moveTo(5, 0);
-    ctx.lineTo(4 + sway * 0.25, 11 - shimmy);
-    ctx.lineTo(sway * 0.35, 16);
+    ctx.moveTo(-5, reachL * 0.4);
+    ctx.lineTo(-4 + sway * 0.2, (shoulderY + reachL) * 0.55);
+    ctx.lineTo(sway * 0.3, shoulderY);
+    ctx.moveTo(5, reachR * 0.4);
+    ctx.lineTo(4 + sway * 0.2, (shoulderY + reachR) * 0.55);
+    ctx.lineTo(sway * 0.3, shoulderY);
     ctx.stroke();
 
-    // Head tucked between arms
+    // Head
     ctx.beginPath();
-    ctx.arc(sway * 0.3, 12, 4.6, 0, Math.PI * 2);
+    ctx.arc(sway * 0.25, headY, 4.6, 0, Math.PI * 2);
     ctx.stroke();
 
     // Torso
-    const hipX = sway * 0.65;
-    const hipY = 32;
     ctx.beginPath();
-    ctx.moveTo(sway * 0.35, 17);
+    ctx.moveTo(sway * 0.3, shoulderY + 1);
     ctx.lineTo(hipX, hipY);
     ctx.stroke();
 
-    // Dangling legs
-    const footX1 = hipX - 3 + sway * 0.55;
-    const footX2 = hipX + 3 + sway * 0.7;
+    // Smoothly trailing legs
+    const legTrail = sway * 1.1;
     ctx.beginPath();
     ctx.moveTo(hipX, hipY);
-    ctx.lineTo(hipX - 2 + sway * 0.3, 41);
-    ctx.lineTo(footX1, 50);
+    ctx.lineTo(hipX - 2 + legTrail * 0.45, 42 - pull * 0.8);
+    ctx.lineTo(hipX - 3 + legTrail * 0.85, 51 - pull * 0.6);
     ctx.moveTo(hipX, hipY);
-    ctx.lineTo(hipX + 2 + sway * 0.4, 41);
-    ctx.lineTo(footX2, 51);
+    ctx.lineTo(hipX + 2 + legTrail * 0.5, 42 - pull * 0.8);
+    ctx.lineTo(hipX + 3 + legTrail * 0.95, 52 - pull * 0.6);
     ctx.stroke();
 
     ctx.restore();
@@ -532,33 +546,34 @@
     const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
     if (zenith.dropCooldown > 0) zenith.dropCooldown--;
 
-    // Hanging on navbar item behavior
+    // Hanging on navbar bottom rail
     if (zenith.hanging) {
-      zenith.hangSway += 0.06;
+      zenith.hangSway += 0.045;
       if (keys.left && !keys.right) {
-        zenith.vx += (-2.6 - zenith.vx) * 0.22;
+        zenith.vx += (-1.55 - zenith.vx) * 0.16;
         zenith.facing = -1;
       } else if (keys.right && !keys.left) {
-        zenith.vx += (2.6 - zenith.vx) * 0.22;
+        zenith.vx += (1.55 - zenith.vx) * 0.16;
         zenith.facing = 1;
       } else {
-        zenith.vx *= 0.78;
+        zenith.vx *= 0.8;
+        if (Math.abs(zenith.vx) < 0.05) zenith.vx = 0;
       }
 
-      zenith.x += zenith.vx;
-      zenith.runCycle += Math.abs(zenith.vx) * 0.12;
+      zenith.x = Math.max(24, Math.min(w - 24, zenith.x + zenith.vx));
+      zenith.y = navBarBottom;
+      zenith.runCycle += Math.abs(zenith.vx) * 0.11;
 
-      // Update hung hook if shimmying across nav items
-      const hook = navHooks.find((hk) => zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8);
-      if (hook) {
-        zenith.hungHook = hook;
-        zenith.y = hook.grabY;
-      } else {
-        // Shimmying off the end of nav items drops down
-        zenith.hanging = false;
-        zenith.hungHook = null;
-        zenith.vy = 1;
+      // Pull-up spring physics
+      if (zenith.pullUpVel !== 0 || zenith.pullUp > 0) {
+        zenith.pullUp += zenith.pullUpVel;
+        zenith.pullUpVel -= 0.28;
+        if (zenith.pullUp >= 10) { zenith.pullUp = 10; zenith.pullUpVel = -0.5; }
+        if (zenith.pullUp <= 0) { zenith.pullUp = 0; zenith.pullUpVel = 0; }
       }
+
+      // Track whichever nav item Zenith is currently under (stays on rail across gaps)
+      zenith.hungHook = navHooks.find((hk) => zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8) || null;
 
       zenith.idleFrames++;
       if (!inInitial5s && !manual && zenith.idleFrames > zenith.nextHopAt) {
@@ -617,8 +632,8 @@
       if (zenith.flipping) zenith.spin += 0.26;
     }
 
-    // Grab onto bottom of nav item when jumping/reaching near nav bar
-    if (!zenith.grounded && zenith.dropCooldown === 0 && window.scrollY < 80) {
+    // Grab onto bottom of nav item only when jumping upward (vy < 0)
+    if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0 && window.scrollY < 80) {
       const headY = zenith.y - 44;
       for (const hk of navHooks) {
         if (zenith.x >= hk.left - 6 && zenith.x <= hk.right + 6 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
@@ -723,6 +738,7 @@
       zenith.vy = 2;
       zenith.vx = 0.8;
       zenith.grounded = false;
+      zenith.dropCooldown = 45;
     }
     zenith.startedAt = performance.now();
     zenith.active = true;
