@@ -395,10 +395,10 @@
 
     // Smooth horizontal acceleration for keyboard walking
     if (keys.left && !keys.right) {
-      runner.vx += (-4.4 - runner.vx) * 0.24;
+      runner.vx += (-3.6 - runner.vx) * 0.22;
       runner.facing = -1;
     } else if (keys.right && !keys.left) {
-      runner.vx += (4.4 - runner.vx) * 0.24;
+      runner.vx += (3.6 - runner.vx) * 0.22;
       runner.facing = 1;
     } else if (runner.grounded) {
       runner.vx *= 0.78;
@@ -480,7 +480,7 @@
     }
 
     runner.squash += (1 - runner.squash) * 0.22;
-    runner.runCycle += Math.abs(runner.vx) * 0.24;
+    runner.runCycle += Math.abs(runner.vx) * 0.085;
 
     for (let i = dust.length - 1; i >= 0; i--) {
       const d = dust[i];
@@ -515,10 +515,10 @@
     if (platforms.length) {
       const titlePlat = platforms[0];
       runner.x = titlePlat.left + 44;
-      runner.y = titlePlat.top;
-      runner.vy = 0;
-      runner.vx = 0;
-      runner.grounded = true;
+      runner.y = -30;
+      runner.vy = 2;
+      runner.vx = 0.8;
+      runner.grounded = false;
     }
     runner.startedAt = performance.now();
     runner.active = true;
