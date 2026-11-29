@@ -1,10 +1,9 @@
 /* ==========================================================================
-   ZENITH — Interactive Monochrome Parkour Character
-   - Jumps across hero typography and hangs from the bottom of navbar items
-   - "play with me · ← ↑ →" monochrome thought bubble
-   - 35-second autonomous pause after any user interaction
-   - Hard-landing / high-drop hurt reaction (manual mode only)
-   - Controls: Arrows / WASD / Space, Enter to activate hung nav item, click
+   ZENITH — Site-Wide Interactive Monochrome Character Engine
+   - Lives across ALL sections (Hero, About Staircase, Work Pedestals, Contact)
+   - Reacts physically to scrolling & section transitions
+   - Hangs from navbar items, performs pull-ups, push-ups, and Sun/Moon swaps
+   - Emits zk:zenith-land so Work Spotlight & milestones react when he lands
    ========================================================================== */
 (() => {
   'use strict';
@@ -16,9 +15,8 @@
   if (prefersReduced) return;
 
   const canvas = document.createElement('canvas');
-  canvas.id = 'heroParkour';
+  canvas.id = 'zenithCanvas';
   canvas.setAttribute('aria-hidden', 'true');
-  // Fixed overlay above nav (z-index: 101) so Zenith can hang cleanly from nav bottoms
   canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101;';
   document.body.appendChild(canvas);
 
@@ -31,24 +29,22 @@
   let platforms = [];
   let navHooks = [];
   let navBarBottom = 68;
+  let lastScrollY = window.scrollY;
+  let currentLandedEl = null;
 
   const collectGeometry = () => {
-    const scrollY = window.scrollY;
-    // Fade out canvas if scrolled past hero
-    canvas.style.opacity = scrollY > hero.offsetHeight * 0.85 ? '0' : '1';
-
-    const targets = hero.querySelectorAll('.zk-hero__title, .zk-hero__lead, .zk-link-line');
+    const targets = document.querySelectorAll('.zk-hero__title, .zk-hero__lead, .zk-link-line, .zk-step, .zk-pedestal, .zk-cnode');
     const list = [];
     targets.forEach((el) => {
       let r = el.getBoundingClientRect();
-      // Tightly wrap text content for multi-word/block text elements
       if (el.classList.contains('zk-hero__title') || el.classList.contains('zk-hero__lead')) {
         const range = document.createRange();
         range.selectNodeContents(el);
         const textRect = range.getBoundingClientRect();
         if (textRect.width > 10 && textRect.height > 10) r = textRect;
       }
-      if (r.width > 10 && r.height > 10) {
+      // Only include platforms cleanly inside the visible viewport below the navbar
+      if (r.width > 10 && r.height > 10 && r.top >= navBarBottom + 18 && r.top <= h - 20) {
         list.push({
           el,
           left: r.left,
@@ -67,7 +63,6 @@
     });
     platforms = list;
 
-    // Collect visible navbar items + continuous bottom rail
     const navEl = document.querySelector('.zk-nav');
     if (navEl) navBarBottom = navEl.getBoundingClientRect().bottom + 2;
 
@@ -86,6 +81,8 @@
     });
     navHooks = hooks;
   };
+
+  window.zkRefreshPlatforms = collectGeometry;
 
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -172,10 +169,22 @@
     zenith.bubbleUntil = performance.now() + durationMs;
   };
 
+  const notifyLanded = (el) => {
+    if (currentLandedEl && currentLandedEl !== el) {
+      currentLandedEl.classList.remove('is-zenith-here');
+    }
+    currentLandedEl = el || null;
+    if (el) {
+      el.classList.add('is-zenith-here');
+      window.dispatchEvent(new CustomEvent('zk:zenith-land', { detail: { el } }));
+    }
+  };
+
   const jumpTo = (tx, ty, isAuto = false) => {
     zenith.hanging = false;
     zenith.hungHook = null;
     zenith.swing = null;
+    zenith.pushUp = false;
     const dx = tx - zenith.x;
     const dy = ty - zenith.y;
     zenith.facing = dx >= 0 ? 1 : -1;
@@ -214,8 +223,6 @@
     zenith.vx = 0;
     zenith.vy = 0;
 
-    // If already on the navbar, shimmy smoothly along the 1px bottom border (no impossible jump/flip)
-    // If jumping from the hero below, leap cleanly upward to catch the nav item
     const dist = Math.hypot(dx, ty - zenith.y);
     const dur = fromNav
       ? Math.max(220, Math.min(720, 140 + Math.abs(dx) * 0.75))
@@ -235,10 +242,8 @@
     }
   };
 
-
   window.zkZenithThemeSwap = (nextTheme, btnEl, onSwap) => {
     if (!zenith.active) { onSwap(); return; }
-    // If already mid-swap, finish immediately to prevent stuck hidden icon
     if (zenith.themeSwap) {
       btnEl.style.opacity = '';
       zenith.themeSwap.onSwap();
@@ -265,16 +270,30 @@
     jumpToNavHook(hook, false);
   };
 
+  // Called by transitions.js after jumping to a section via navbar
+  window.zkZenithEnterSection = () => {
+    collectGeometry();
+    if (zenith.hanging) {
+      // Gently drop onto the first real platform of the newly visited section
+      zenith.hanging = false;
+      zenith.hungHook = null;
+      zenith.dropCooldown = 30;
+    }
+    const realPlats = platforms.filter((p) => p.el !== null);
+    if (realPlats.length) {
+      const target = realPlats[0];
+      jumpTo(target.left + Math.min(48, (target.right - target.left) * 0.4), target.top, true);
+    }
+  };
+
   const pickRandomAutoMove = () => {
     if (!platforms.length) return;
-    // 25% chance to hop up and hang from a nav item
-    if (navHooks.length && !zenith.hanging && Math.random() < 0.25) {
+    if (navHooks.length && !zenith.hanging && Math.random() < 0.2) {
       const hook = navHooks[Math.floor(Math.random() * navHooks.length)];
       jumpToNavHook(hook, true);
       return;
     }
     if (zenith.hanging) {
-      // Drop smoothly back to title or CTA
       zenith.hanging = false;
       zenith.hungHook = null;
       zenith.dropCooldown = 25;
@@ -288,32 +307,44 @@
       return;
     }
     const p = platforms[Math.floor(Math.random() * platforms.length)];
-    const pad = Math.min(24, (p.right - p.left) * 0.2);
+    const pad = Math.min(20, (p.right - p.left) * 0.2);
     const tx = p.left + pad + Math.random() * Math.max(10, (p.right - p.left) - pad * 2);
     jumpTo(tx, p.top, true);
   };
 
-  // Click anywhere in hero to leap there
-  hero.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return;
+  // Click anywhere in non-interactive page space to make Zenith leap there
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a, button, .zk-modal, .zk-drawer')) return;
+    if (!zenith.active) return;
     markInteracted();
     jumpTo(e.clientX, e.clientY, false);
   });
 
-  // Hovering a hero CTA link makes Zenith jump onto it
-  hero.querySelectorAll('.zk-link-line').forEach((link) => {
-    link.addEventListener('mouseenter', () => {
+  // Clicking a staircase milestone or work pedestal makes Zenith jump right onto it!
+  document.addEventListener('click', (e) => {
+    const platTarget = e.target.closest('.zk-step, .zk-pedestal');
+    if (!platTarget || !zenith.active) return;
+    markInteracted();
+    collectGeometry();
+    const r = platTarget.getBoundingClientRect();
+    jumpTo(r.left + Math.min(36, r.width * 0.4), r.top, false);
+  });
+
+  // Hovering hero CTAs or contact nodes invites Zenith over
+  document.querySelectorAll('.zk-link-line, .zk-cnode').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      if (!zenith.active) return;
       markInteracted();
       collectGeometry();
-      const r = link.getBoundingClientRect();
-      jumpTo(r.left + r.width * 0.35, r.top, false);
+      const r = el.getBoundingClientRect();
+      jumpTo(r.left + Math.min(40, r.width * 0.4), r.top, false);
     });
   });
 
-  // Hovering a nav item (while at top) makes Zenith leap up & hang from its bottom
+  // Hovering a nav item makes Zenith shimmy/leap to hang from its bottom
   document.querySelectorAll('.zk-nav__brand, .zk-nav__link, .zk-theme-btn').forEach((el) => {
     el.addEventListener('mouseenter', () => {
-      if (window.scrollY > 80) return;
+      if (!zenith.active) return;
       markInteracted();
       collectGeometry();
       const hook = navHooks.find((h) => h.el === el);
@@ -326,12 +357,30 @@
     zenith.mouseY = e.clientY;
   }, { passive: true });
 
-  // Keyboard Controls (Arrows + WASD + Space + Enter to activate hung nav item)
+  // Scroll-reactive physics: keep Zenith anchored to scrolling platforms,
+  // or drop/leap cleanly into the newly scrolled viewport!
+  window.addEventListener('scroll', () => {
+    const dy = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    collectGeometry();
+
+    if (!zenith.active || zenith.hanging || zenith.swing) return;
+
+    if (zenith.grounded) {
+      zenith.y -= dy;
+      if (zenith.y < navBarBottom + 12 || zenith.y > h - 10) {
+        zenith.grounded = false;
+        zenith.vy = dy > 0 ? 1.5 : -6.5;
+        zenith.y = Math.max(navBarBottom + 16, Math.min(h - 40, zenith.y));
+      }
+    }
+  }, { passive: true });
+
+  // Keyboard Controls
   const keys = { left: false, right: false, down: false };
 
   const triggerJump = () => {
     if (zenith.hanging) {
-      // Do a pull-up instead of jumping upward when hanging
       if (zenith.pullUp <= 1) {
         zenith.pullUpVel = 2.6;
         say('pull-up!', 900);
@@ -380,7 +429,7 @@
         zenith.dropCooldown = 24;
         zenith.vy = 1.5;
       } else if (zenith.grounded) {
-        if (window.scrollY < hero.offsetHeight * 0.7) e.preventDefault();
+        e.preventDefault();
         markInteracted();
         if (!keys.down) {
           keys.down = true;
@@ -390,7 +439,7 @@
         }
       }
     } else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') {
-      if (window.scrollY < hero.offsetHeight * 0.7) e.preventDefault();
+      if (!document.querySelector('.zk-modal.is-open')) e.preventDefault();
       markInteracted();
       triggerJump();
     } else if (k === 'Enter' && zenith.hanging && zenith.hungHook && zenith.hungHook.el) {
@@ -438,7 +487,6 @@
     const bw = ctx.measureText(text).width + padX * 2;
     const bh = 24;
     const bx = Math.max(10, Math.min(w - bw - 10, zenith.x - bw / 2));
-    // If hanging near top, place bubble below feet; otherwise above head
     const by = zenith.hanging ? zenith.y + 58 : Math.max(74, zenith.y - 78);
 
     ctx.fillStyle = bg;
@@ -470,7 +518,7 @@
 
   const drawHangingPose = (ink) => {
     ctx.save();
-    ctx.translate(zenith.x, zenith.y); // y = navBarBottom (hands at 0)
+    ctx.translate(zenith.x, zenith.y);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.1;
     ctx.lineCap = 'round';
@@ -478,10 +526,9 @@
 
     const speed = Math.abs(zenith.vx);
     const isMoving = speed > 0.12;
-    const pull = zenith.pullUp; // 0..10px upward pull-up offset
+    const pull = zenith.pullUp;
     const sway = isMoving ? -zenith.vx * 2.2 : Math.sin(zenith.hangSway) * 2.2;
 
-    // Alternating hand-over-hand reach when shimmying along the nav rail
     const reachL = isMoving ? Math.max(0, Math.sin(zenith.runCycle)) * 5 : 0;
     const reachR = isMoving ? Math.max(0, -Math.sin(zenith.runCycle)) * 5 : 0;
 
@@ -490,7 +537,6 @@
     const hipX = sway * 0.65;
     const hipY = 33 - pull;
 
-    // Left & right arms gripping the rail
     ctx.beginPath();
     ctx.moveTo(-5, reachL * 0.4);
     ctx.lineTo(-4 + sway * 0.2, (shoulderY + reachL) * 0.55);
@@ -500,18 +546,15 @@
     ctx.lineTo(sway * 0.3, shoulderY);
     ctx.stroke();
 
-    // Head
     ctx.beginPath();
     ctx.arc(sway * 0.25, headY, 4.6, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Torso
     ctx.beginPath();
     ctx.moveTo(sway * 0.3, shoulderY + 1);
     ctx.lineTo(hipX, hipY);
     ctx.stroke();
 
-    // Smoothly trailing legs
     const legTrail = sway * 1.1;
     ctx.beginPath();
     ctx.moveTo(hipX, hipY);
@@ -534,7 +577,6 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Dip factor 0 (plank up) -> 1 (chest near floor)
     const dip = (1 - Math.cos(zenith.pushUpPhase)) * 0.5;
     const footX = -17;
     const footY = 0;
@@ -546,19 +588,16 @@
     const hipX = -3;
     const hipY = -7 + dip * 3.5;
 
-    // Legs & Torso (plank line)
     ctx.beginPath();
     ctx.moveTo(footX, footY);
     ctx.lineTo(hipX, hipY);
     ctx.lineTo(shoulderX, shoulderY);
     ctx.stroke();
 
-    // Head
     ctx.beginPath();
     ctx.arc(shoulderX + 6, shoulderY - 2, 4.4, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Bent Arm (shoulder -> elbow -> planted hand)
     const elbowX = shoulderX - 3 - dip * 4;
     const elbowY = (shoulderY + handY) * 0.5 - 1;
     ctx.beginPath();
@@ -706,7 +745,6 @@
     ctx.lineJoin = 'round';
 
     if (mode === 'dark') {
-      // Sun icon (shown when currently in dark mode)
       ctx.beginPath();
       ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
       ctx.stroke();
@@ -718,7 +756,6 @@
         ctx.stroke();
       }
     } else {
-      // Crescent Moon icon (shown when currently in light mode)
       ctx.beginPath();
       ctx.arc(0, 0, 6.2, 0.45 * Math.PI, 1.85 * Math.PI);
       ctx.arc(3.0, -2.5, 4.8, 1.45 * Math.PI, 0.75 * Math.PI, true);
@@ -734,7 +771,6 @@
 
     const now = performance.now();
 
-    // Physical Sun <-> Moon swap once Zenith grabs the theme button
     if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0) {
       const ts = zenith.themeSwap;
       const elapsed = now - ts.startSwapAt;
@@ -749,11 +785,11 @@
         zenith.themeSwap = null;
       }
     }
+
     const manual = isManualMode();
     const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
     if (zenith.dropCooldown > 0) zenith.dropCooldown--;
 
-    // Hand-over-hand shimmy along navbar border OR clean upward leap from hero
     if (zenith.swing) {
       const s = zenith.swing;
       const t = Math.min(1, (now - s.startTime) / s.dur);
@@ -764,7 +800,6 @@
       zenith.runCycle += Math.abs(zenith.vx) * 0.18;
 
       if (s.fromNav) {
-        // Stay gripped to the 1px navbar bottom border while shimmying
         zenith.y = s.hook.grabY;
       } else {
         const linearY = s.startY + (s.hook.grabY - s.startY) * ease;
@@ -791,7 +826,6 @@
       return;
     }
 
-    // Hanging directly on a nav element (pull-ups, gentle sway, ←/→ swings to neighbor)
     if (zenith.hanging && zenith.hungHook) {
       zenith.hangSway += 0.04;
       zenith.x += (zenith.hungHook.centerX - zenith.x) * 0.2;
@@ -814,7 +848,6 @@
       return;
     }
 
-    // Push-up mode when holding Down/S on a hard surface
     if (zenith.pushUp && zenith.grounded && !keys.left && !keys.right) {
       zenith.vx = 0;
       const prevPhase = zenith.pushUpPhase;
@@ -826,7 +859,6 @@
       return;
     }
 
-    // Grounded / airborne horizontal movement
     if (keys.left && !keys.right) {
       zenith.autoWalkTarget = null;
       zenith.autoGravity = false;
@@ -874,8 +906,7 @@
       if (zenith.flipping) zenith.spin += 0.26;
     }
 
-    // Grab nav item when jumping upward into it manually
-    if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0 && window.scrollY < 80) {
+    if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0) {
       const headY = zenith.y - 44;
       for (const hk of navHooks) {
         if (zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
@@ -892,7 +923,6 @@
       }
     }
 
-    // Platform collision
     let landed = false;
     if (!zenith.hanging && zenith.vy >= 0) {
       for (const p of platforms) {
@@ -915,14 +945,20 @@
           zenith.grounded = true;
           zenith.flipping = false;
           landed = true;
+          notifyLanded(p.el);
           break;
         }
       }
     }
 
     if (!zenith.hanging && !landed && zenith.grounded) {
-      const stillOn = platforms.some((p) => zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && Math.abs(zenith.y - p.top) < 4);
-      if (!stillOn) zenith.grounded = false;
+      const activePlat = platforms.find((p) => zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && Math.abs(zenith.y - p.top) < 4);
+      if (!activePlat) {
+        zenith.grounded = false;
+        notifyLanded(null);
+      } else if (activePlat.el !== currentLandedEl) {
+        notifyLanded(activePlat.el);
+      }
     }
 
     if (zenith.x < 16) { zenith.x = 16; zenith.vx = Math.max(0, zenith.vx); }
@@ -963,13 +999,11 @@
         const t = Math.min(1, (performance.now() - ts.startSwapAt) / 480);
         const ink = getInk();
 
-        // Phase 1 (0..0.55): pull old icon down from button & toss it away
         const tossT = Math.min(1, t / 0.65);
         const oldX = ts.btnX - tossT * 26;
         const oldY = ts.btnY + tossT * tossT * 42;
         drawCelestialIcon(ts.oldTheme, oldX, oldY, 1 - tossT * 0.35, 1 - tossT, ink);
 
-        // Phase 2 (0.25..1): lift new icon from Zenith's hand into button slot
         if (t > 0.25) {
           const putT = Math.min(1, (t - 0.25) / 0.75);
           const ease = 1 - Math.pow(1 - putT, 3);
@@ -1002,7 +1036,6 @@
   };
 
   window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('scroll', collectGeometry, { passive: true });
   if (document.body.classList.contains('is-hero-ready')) {
     startZenith();
   } else {

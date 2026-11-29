@@ -1,97 +1,110 @@
 /* ==========================================================================
-   ABOUT — Monochrome Story + Stack Matrix (100dvh frame)
+   ABOUT — Walkable Monochrome Staircase Timeline (Zero Slop)
+   Each milestone step is a real physical platform for Zenith.
    ========================================================================== */
 
-.zk-about__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: start;
-}
-
-.zk-about__copy {
+.zk-about__wrap {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(24px, 4vh, 44px);
 }
 
-.zk-about__lead {
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.zk-about__text {
-  font-size: 15px;
-  line-height: 1.65;
+.zk-about__intro {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
   color: var(--ink-secondary);
-  max-width: 54ch;
+  max-width: 56ch;
 }
 
-.zk-about__facts {
+/* Rising 4-step architectural staircase on 16:9 */
+.zk-stairs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
-  margin-top: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+  min-height: 280px;
+  padding-top: 40px;
 }
 
-.zk-fact__num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.zk-fact__label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-  margin-top: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Clean Monochrome Stack Table */
-.zk-stack {
+.zk-step {
+  border-top: 2px solid var(--rule-strong);
+  padding: 16px 14px 14px 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--rule);
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
-.zk-stack__row {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
-  align-items: baseline;
+.zk-step--1 { margin-bottom: 0px; }
+.zk-step--2 { margin-bottom: 28px; }
+.zk-step--3 { margin-bottom: 56px; }
+.zk-step--4 { margin-bottom: 84px; }
+
+.zk-step:hover,
+.zk-step.is-zenith-here {
+  border-top-color: var(--ink);
 }
 
-.zk-stack__label {
+.zk-step__year {
   font-family: var(--font-mono);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
-.zk-stack__items {
-  font-size: 14px;
+.zk-step.is-zenith-here .zk-step__year {
   color: var(--ink);
+}
+
+.zk-step__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.zk-step__desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.zk-about__stackline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.zk-about__stackline span strong {
+  color: var(--ink);
+  font-weight: 500;
 }
 
 @media (max-width: 820px), (max-aspect-ratio: 4/5) {
-  .zk-about__grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .zk-stairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: auto;
+    padding-top: 16px;
+    gap: 24px 16px;
   }
 
-  .zk-stack__row {
-    grid-template-columns: 96px minmax(0, 1fr);
+  .zk-step--1,
+  .zk-step--2,
+  .zk-step--3,
+  .zk-step--4 {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .zk-stairs {
+    grid-template-columns: 1fr;
   }
 }
