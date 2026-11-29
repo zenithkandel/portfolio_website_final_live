@@ -125,35 +125,39 @@ body.is-hero-ready .zk-reveal--d3 { transition-delay: 320ms; }
 /* 9:16 Portrait & Mobile Adaptation */
 @media (max-width: 820px), (max-aspect-ratio: 4/5) {
   .zk-hero {
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .zk-hero__inner {
-    padding-top: 40px;
-    padding-bottom: 28px;
-    gap: 28px;
-    margin-top: auto;
+    padding-top: clamp(48px, 8vh, 96px);
+    padding-bottom: clamp(48px, 8vh, 96px);
+    gap: clamp(24px, 4vh, 44px);
+    margin-top: 0;
   }
 
   .zk-hero__title {
-    font-size: clamp(3rem, 14.5vw, 4.75rem);
+    font-size: clamp(3.25rem, 13.5vw, 7rem);
+    max-width: 9ch;
+  }
+
+  .zk-hero__lead {
+    font-size: clamp(1.0625rem, 2.5vw, 1.5rem);
+    max-width: 36ch;
   }
 
   .zk-hero__statement-row {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: clamp(24px, 4vh, 40px);
   }
 
   .zk-hero__links {
     align-items: flex-start;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 24px;
   }
 
-  .zk-hero__strip {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-top: 20px;
+  .zk-link-line {
+    font-size: clamp(0.95rem, 2.1vw, 1.25rem);
   }
 }
