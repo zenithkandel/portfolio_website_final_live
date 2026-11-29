@@ -238,13 +238,25 @@
 
   window.zkZenithThemeSwap = (nextTheme, btnEl, onSwap) => {
     if (!zenith.active) { onSwap(); return; }
+    // If already mid-swap, finish immediately to prevent stuck hidden icon
+    if (zenith.themeSwap) {
+      btnEl.style.opacity = '';
+      zenith.themeSwap.onSwap();
+      zenith.themeSwap = null;
+      return;
+    }
     markInteracted();
     collectGeometry();
     const hook = navHooks.find((h) => h.el === btnEl);
     if (!hook) { onSwap(); return; }
 
+    const btnRect = btnEl.getBoundingClientRect();
     zenith.themeSwap = {
       nextTheme,
+      oldTheme: nextTheme === 'light' ? 'dark' : 'light',
+      btnEl,
+      btnX: btnRect.left + btnRect.width / 2,
+      btnY: btnRect.top + btnRect.height / 2,
       hook,
       onSwap,
       swapped: false,
@@ -674,7 +686,46 @@
   };
 
   const updateDust = () => {
+    for (let i = dust.length - 1; i >= 0; i--) {
+      const d = dust[i];
+      d.x += d.vx;
+      d.y += d.vy;
+      d.life -= 0.05;
+      if (d.life <= 0) dust.splice(i, 1);
+    }
+  };
 
+  const drawCelestialIcon = (mode, x, y, scale, alpha, ink) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (mode === 'dark') {
+      // Sun icon (shown when currently in dark mode)
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+      ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 5.6, Math.sin(a) * 5.6);
+        ctx.lineTo(Math.cos(a) * 7.4, Math.sin(a) * 7.4);
+        ctx.stroke();
+      }
+    } else {
+      // Crescent Moon icon (shown when currently in light mode)
+      ctx.beginPath();
+      ctx.arc(0, 0, 6.2, 0.45 * Math.PI, 1.85 * Math.PI);
+      ctx.arc(3.0, -2.5, 4.8, 1.45 * Math.PI, 0.75 * Math.PI, true);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
   };
 
   const update = () => {
@@ -683,17 +734,18 @@
 
     const now = performance.now();
 
-    // Handle active theme swap sequence once Zenith reaches the theme button
+    // Physical Sun <-> Moon swap once Zenith grabs the theme button
     if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0) {
       const ts = zenith.themeSwap;
       const elapsed = now - ts.startSwapAt;
-      if (elapsed >= 190 && !ts.swapped) {
+      if (elapsed >= 480 && !ts.swapped) {
         ts.swapped = true;
+        ts.btnEl.style.opacity = '';
         ts.onSwap();
-        spawnDust(ts.hook.centerX, ts.hook.grabY - 14, 10, 3.2);
         say(ts.nextTheme === 'light' ? 'lights on!' : 'lights off!', 1300);
       }
-      if (elapsed >= 440) {
+      if (elapsed >= 580) {
+        ts.btnEl.style.opacity = '';
         zenith.themeSwap = null;
       }
     }
@@ -732,7 +784,8 @@
         zenith.hangSway = 0;
         if (zenith.themeSwap && zenith.themeSwap.hook === s.hook && zenith.themeSwap.startSwapAt === 0) {
           zenith.themeSwap.startSwapAt = now;
-          zenith.pullUpVel = 2.2;
+          zenith.themeSwap.btnEl.style.opacity = '0';
+          zenith.pullUpVel = 2.4;
         }
       }
       return;
@@ -890,14 +943,6 @@
 
     zenith.squash += (1 - zenith.squash) * 0.22;
     zenith.runCycle += Math.abs(zenith.vx) * 0.13;
-
-    for (let i = dust.length - 1; i >= 0; i--) {
-      const d = dust[i];
-      d.x += d.vx;
-      d.y += d.vy;
-      d.life -= 0.045;
-      if (d.life <= 0) dust.splice(i, 1);
-    }
   };
 
   const render = () => {
@@ -913,27 +958,25 @@
       });
       ctx.globalAlpha = 1;
 
-      if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0) {
+      if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0 && !zenith.themeSwap.swapped) {
         const ts = zenith.themeSwap;
-        const p = Math.min(1, (performance.now() - ts.startSwapAt) / 420);
-        const orbX = zenith.x + 12;
-        const orbY = zenith.y - 8 - Math.sin(p * Math.PI) * 14;
-        ctx.save();
-        ctx.strokeStyle = getInk();
-        ctx.fillStyle = getBg();
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        if (ts.swapped ? ts.nextTheme === 'light' : ts.nextTheme === 'dark') {
-          // Sun
-          ctx.arc(orbX, orbY, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        } else {
-          // Moon
-          ctx.arc(orbX, orbY, 5, 0.3, Math.PI * 1.6);
-          ctx.stroke();
+        const t = Math.min(1, (performance.now() - ts.startSwapAt) / 480);
+        const ink = getInk();
+
+        // Phase 1 (0..0.55): pull old icon down from button & toss it away
+        const tossT = Math.min(1, t / 0.65);
+        const oldX = ts.btnX - tossT * 26;
+        const oldY = ts.btnY + tossT * tossT * 42;
+        drawCelestialIcon(ts.oldTheme, oldX, oldY, 1 - tossT * 0.35, 1 - tossT, ink);
+
+        // Phase 2 (0.25..1): lift new icon from Zenith's hand into button slot
+        if (t > 0.25) {
+          const putT = Math.min(1, (t - 0.25) / 0.75);
+          const ease = 1 - Math.pow(1 - putT, 3);
+          const newX = zenith.x + 10 + (ts.btnX - (zenith.x + 10)) * ease;
+          const newY = (zenith.y + 12) + (ts.btnY - (zenith.y + 12)) * ease;
+          drawCelestialIcon(ts.nextTheme, newX, newY, 0.7 + ease * 0.3, ease, ink);
         }
-        ctx.restore();
       }
 
       drawStickFigure(getInk());
