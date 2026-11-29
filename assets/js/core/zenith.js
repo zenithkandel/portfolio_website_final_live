@@ -1,9 +1,11 @@
 /* ==========================================================================
-   ZENITH — Site-Wide Interactive Monochrome Character Engine
+   ZENITH — Site-Wide Interactive Monochrome 2D Game Engine
    - Lives across ALL sections (Hero, About Staircase, Work Pedestals, Contact)
    - Reacts physically to scrolling & section transitions
    - Hangs from navbar items, performs pull-ups, push-ups, and Sun/Moon swaps
-   - Emits zk:zenith-land so Work Spotlight & milestones react when he lands
+   - Collects .zk-orb items, unlocks .zk-checkpoint nodes, updates HUD (#gameHud)
+   - Supports keyboard, pointer/click, and #touchControls D-pad
+   - Emits zk:zenith-land & zk:orb-collect events
    ========================================================================== */
 (() => {
   'use strict';
@@ -31,8 +33,78 @@
   let navBarBottom = 68;
   let lastScrollY = window.scrollY;
   let currentLandedEl = null;
+  let lastLevelKey = '';
+
+  const sfx = (method, arg) => {
+    const api = window.zkSfx;
+    if (api && typeof api[method] === 'function') {
+      api[method](arg);
+    }
+  };
+
+  const LEVEL_LABELS = {
+    top: 'LVL 01 · HERO',
+    about: 'LVL 02 · ORIGIN',
+    work: 'LVL 03 · VAULT',
+    contact: 'LVL 04 · SIGNAL'
+  };
+
+  const getActiveSectionId = () => {
+    if (currentLandedEl && !zenith.hanging && !zenith.swing) {
+      const cr = currentLandedEl.getBoundingClientRect();
+      if (cr.bottom > navBarBottom && cr.top < h) {
+        const sec = currentLandedEl.closest('section[id]');
+        if (sec && LEVEL_LABELS[sec.id]) return sec.id;
+      }
+    }
+    const probeY = (!zenith.active || zenith.hanging || zenith.swing || !zenith.grounded)
+      ? h * 0.45
+      : Math.max(navBarBottom + 20, Math.min(h - 20, zenith.y - 10));
+    const sections = document.querySelectorAll('section#top, section#about, section#work, section#contact');
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      if (probeY >= r.top && probeY <= r.bottom) {
+        return sec.id;
+      }
+    }
+    const midY = h * 0.45;
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      if (midY >= r.top && midY <= r.bottom) {
+        return sec.id;
+      }
+    }
+    return 'top';
+  };
+
+  const syncHud = () => {
+    const orbs = document.querySelectorAll('.zk-orb');
+    const total = orbs.length;
+    let collected = 0;
+    orbs.forEach((orb) => {
+      if (orb.classList.contains('is-collected')) collected++;
+    });
+
+    const hudOrbs = document.getElementById('hudOrbs');
+    if (hudOrbs) {
+      hudOrbs.textContent = `ORBS ${collected}/${total}`;
+    }
+
+    const hudLevel = document.getElementById('hudLevel');
+    if (hudLevel) {
+      const secId = getActiveSectionId();
+      if (secId !== lastLevelKey || !hudLevel.textContent) {
+        lastLevelKey = secId;
+        hudLevel.textContent = LEVEL_LABELS[secId] || 'LVL 01 · HERO';
+      }
+    }
+  };
 
   const collectGeometry = () => {
+    if (!w || !h) {
+      w = window.innerWidth;
+      h = window.innerHeight;
+    }
     const targets = document.querySelectorAll('.zk-hero__title, .zk-hero__lead, .zk-link-line, .zk-step, .zk-pedestal, .zk-cnode');
     const list = [];
     targets.forEach((el) => {
@@ -67,7 +139,7 @@
     if (navEl) navBarBottom = navEl.getBoundingClientRect().bottom + 2;
 
     const hooks = [];
-    document.querySelectorAll('.zk-nav__brand, .zk-nav__link, .zk-theme-btn, .zk-menu-btn').forEach((el) => {
+    document.querySelectorAll('.zk-nav__brand, .zk-nav__link, #soundToggle, .zk-theme-btn, .zk-menu-btn').forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) {
         hooks.push({
@@ -80,6 +152,7 @@
       }
     });
     navHooks = hooks;
+    syncHud();
   };
 
   window.zkRefreshPlatforms = collectGeometry;
@@ -95,6 +168,8 @@
   };
 
   const dust = [];
+  const burstRings = [];
+
   const spawnDust = (x, y, count = 6, spread = 2.4) => {
     for (let i = 0; i < count; i++) {
       dust.push({
@@ -106,6 +181,22 @@
         r: Math.random() * 1.9 + 1
       });
     }
+  };
+
+  const spawnBurst = (x, y, count = 12, maxR = 26) => {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+      const spd = 1.6 + Math.random() * 2.1;
+      dust.push({
+        x,
+        y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        life: 1,
+        r: Math.random() * 1.6 + 1.1
+      });
+    }
+    burstRings.push({ x, y, r: 4, maxR, life: 1 });
   };
 
   const INTERACTION_COOLDOWN_MS = 35000;
@@ -172,6 +263,75 @@
     zenith.bubbleUntil = performance.now() + durationMs;
   };
 
+  const activateCheckpoint = (cpEl) => {
+    if (!cpEl || cpEl.classList.contains('is-activated')) return;
+    cpEl.classList.add('is-activated');
+    const r = cpEl.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      spawnBurst(r.left + r.width / 2, r.top + 10, 10, 22);
+    }
+    sfx('playCheckpoint');
+    window.dispatchEvent(new CustomEvent('zk:checkpoint-unlock', { detail: { el: cpEl } }));
+  };
+
+  const collectOrb = (orbEl) => {
+    if (!orbEl || orbEl.classList.contains('is-collected')) return;
+    orbEl.classList.add('is-collected');
+    orbEl.setAttribute('data-collected', 'true');
+
+    const r = orbEl.getBoundingClientRect();
+    const ox = r.left + r.width / 2;
+    const oy = r.top + r.height / 2;
+    if (r.width > 0 && r.height > 0) {
+      spawnBurst(ox, oy, 14, 28);
+    }
+
+    sfx('playOrb');
+    syncHud();
+
+    const orbs = document.querySelectorAll('.zk-orb');
+    const total = orbs.length;
+    let collected = 0;
+    orbs.forEach((o) => {
+      if (o.classList.contains('is-collected')) collected++;
+    });
+
+    if (collected === total && total > 0) {
+      say('all orbs collected!', 2200);
+    } else if (performance.now() > zenith.hurtUntil && !zenith.hanging) {
+      say(`orb ${collected}/${total}`, 1100);
+    }
+
+    window.dispatchEvent(new CustomEvent('zk:orb-collect', {
+      detail: { el: orbEl, collected, total }
+    }));
+  };
+
+  const checkWorldInteractions = () => {
+    if (!zenith.active) return;
+
+    const zx1 = zenith.x - 18;
+    const zx2 = zenith.x + 18;
+    const zy1 = zenith.y - 48;
+    const zy2 = zenith.y + 4;
+
+    document.querySelectorAll('.zk-orb:not(.is-collected)').forEach((orb) => {
+      const r = orb.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > h) return;
+      if (zx2 >= r.left - 10 && zx1 <= r.right + 10 && zy2 >= r.top - 10 && zy1 <= r.bottom + 10) {
+        collectOrb(orb);
+      }
+    });
+
+    document.querySelectorAll('.zk-checkpoint:not(.is-activated)').forEach((cp) => {
+      const r = cp.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > h) return;
+      if (zx2 >= r.left - 6 && zx1 <= r.right + 6 && zy2 >= r.top - 6 && zy1 <= r.bottom + 6) {
+        activateCheckpoint(cp);
+      }
+    });
+  };
+
   const notifyLanded = (el) => {
     if (currentLandedEl && currentLandedEl !== el) {
       currentLandedEl.classList.remove('is-zenith-here');
@@ -179,17 +339,26 @@
     currentLandedEl = el || null;
     if (el) {
       el.classList.add('is-zenith-here');
+      if (el.classList.contains('zk-checkpoint')) {
+        activateCheckpoint(el);
+      }
+      el.querySelectorAll('.zk-checkpoint').forEach(activateCheckpoint);
       window.dispatchEvent(new CustomEvent('zk:zenith-land', { detail: { el } }));
     }
+    syncHud();
   };
 
   const jumpTo = (tx, ty, isAuto = false, targetEl = null) => {
+    const leavingNav = zenith.hanging || zenith.y <= navBarBottom + 36;
     zenith.hanging = false;
     zenith.hungHook = null;
     zenith.swing = null;
     zenith.pushUp = false;
     zenith.targetEl = targetEl;
     zenith.dropThroughY = targetEl ? ty - 6 : -1;
+    if (leavingNav || targetEl) {
+      zenith.dropCooldown = Math.max(zenith.dropCooldown, 14);
+    }
     const dx = tx - zenith.x;
     const dy = ty - zenith.y;
     zenith.facing = dx >= 0 ? 1 : -1;
@@ -210,10 +379,12 @@
     zenith.flipping = !isAuto && (Math.abs(dx) > 170 || Math.random() < 0.3);
     zenith.spin = 0;
     spawnDust(zenith.x, zenith.y, isAuto ? 3 : 7);
+    if (!isAuto) sfx('playJump');
   };
 
   const jumpToNavHook = (hook, isAuto = false) => {
     if (!hook) return;
+    if (currentLandedEl) notifyLanded(null);
     const tx = hook.centerX;
     const ty = hook.grabY;
     const dx = tx - zenith.x;
@@ -244,6 +415,9 @@
     };
     if (!fromNav) {
       spawnDust(zenith.x, zenith.y, isAuto ? 3 : 6);
+      if (!isAuto) sfx('playJump');
+    } else if (!isAuto) {
+      sfx('playBlip', 0);
     }
   };
 
@@ -277,6 +451,7 @@
 
   // Called by transitions.js after jumping to a section via navbar
   window.zkZenithEnterSection = () => {
+    if (currentLandedEl) notifyLanded(null);
     collectGeometry();
     if (zenith.hanging) {
       // Gently drop onto the first real platform of the newly visited section
@@ -287,8 +462,9 @@
     const realPlats = platforms.filter((p) => p.el !== null);
     if (realPlats.length) {
       const target = realPlats[0];
-      jumpTo(target.left + Math.min(48, (target.right - target.left) * 0.4), target.top, true);
+      jumpTo(target.left + (target.right - target.left) * 0.5, target.top, true, target.el);
     }
+    syncHud();
   };
 
   const pickRandomAutoMove = () => {
@@ -319,7 +495,7 @@
 
   // Click anywhere in non-interactive page space to make Zenith leap there
   document.addEventListener('click', (e) => {
-    if (e.target.closest('a, button, .zk-modal, .zk-drawer')) return;
+    if (e.target.closest('a, button, .zk-modal, .zk-drawer, .zk-step, .zk-pedestal, .zk-checkpoint, #touchControls, #gameHud')) return;
     if (!zenith.active) return;
     markInteracted();
     jumpTo(e.clientX, e.clientY, false);
@@ -332,7 +508,7 @@
     markInteracted();
     collectGeometry();
     const r = platTarget.getBoundingClientRect();
-    jumpTo(r.left + Math.min(36, r.width * 0.4), r.top, false, platTarget);
+    jumpTo(r.left + r.width * 0.5, r.top, false, platTarget);
   });
 
   // Hovering hero CTAs or contact nodes invites Zenith over
@@ -342,12 +518,12 @@
       markInteracted();
       collectGeometry();
       const r = el.getBoundingClientRect();
-      jumpTo(r.left + Math.min(40, r.width * 0.4), r.top, false);
+      jumpTo(r.left + r.width * 0.5, r.top, false, el);
     });
   });
 
   // Hovering a nav item makes Zenith shimmy/leap to hang from its bottom
-  document.querySelectorAll('.zk-nav__brand, .zk-nav__link, .zk-theme-btn').forEach((el) => {
+  document.querySelectorAll('.zk-nav__brand, .zk-nav__link, #soundToggle, .zk-theme-btn').forEach((el) => {
     el.addEventListener('mouseenter', () => {
       if (!zenith.active) return;
       markInteracted();
@@ -367,28 +543,49 @@
   window.addEventListener('scroll', () => {
     const dy = window.scrollY - lastScrollY;
     lastScrollY = window.scrollY;
-    collectGeometry();
 
-    if (!zenith.active || zenith.hanging || zenith.swing) return;
-
-    if (zenith.grounded) {
+    if (zenith.active && !zenith.hanging && !zenith.swing && zenith.grounded) {
       zenith.y -= dy;
       if (zenith.y < navBarBottom + 12 || zenith.y > h - 10) {
         zenith.grounded = false;
         zenith.vy = dy > 0 ? 1.5 : -6.5;
         zenith.y = Math.max(navBarBottom + 16, Math.min(h - 40, zenith.y));
+        notifyLanded(null);
       }
     }
+
+    collectGeometry();
   }, { passive: true });
 
-  // Keyboard Controls
+  // Shared Input Helpers (Keyboard + Touch D-pad)
   const keys = { left: false, right: false, down: false };
+
+  const triggerLeftPress = () => {
+    markInteracted();
+    if (zenith.hanging && zenith.hungHook) {
+      const curIdx = navHooks.indexOf(zenith.hungHook);
+      if (curIdx > 0) jumpToNavHook(navHooks[curIdx - 1], false);
+    } else if (!zenith.swing) {
+      keys.left = true;
+    }
+  };
+
+  const triggerRightPress = () => {
+    markInteracted();
+    if (zenith.hanging && zenith.hungHook) {
+      const curIdx = navHooks.indexOf(zenith.hungHook);
+      if (curIdx >= 0 && curIdx < navHooks.length - 1) jumpToNavHook(navHooks[curIdx + 1], false);
+    } else if (!zenith.swing) {
+      keys.right = true;
+    }
+  };
 
   const triggerJump = () => {
     if (zenith.hanging) {
       if (zenith.pullUp <= 1) {
         zenith.pullUpVel = 2.6;
         say('pull-up!', 900);
+        sfx('playBlip', 2);
       }
       return;
     }
@@ -399,7 +596,49 @@
       zenith.squash = 1.26;
       zenith.flipping = false;
       spawnDust(zenith.x, zenith.y, 7);
+      sfx('playJump');
     }
+  };
+
+  const triggerDownPress = () => {
+    if (zenith.hanging) {
+      markInteracted();
+      zenith.hanging = false;
+      zenith.hungHook = null;
+      zenith.dropCooldown = 24;
+      zenith.vy = 1.5;
+      return true;
+    }
+    if (zenith.grounded) {
+      markInteracted();
+      const nowTap = performance.now();
+      if (!keys.down) {
+        if (nowTap - zenith.lastDownTap < 320) {
+          // Double-tap Down/S drops cleanly through current row to the row below
+          zenith.pushUp = false;
+          zenith.grounded = false;
+          zenith.dropThroughY = zenith.y + 18;
+          zenith.targetEl = null;
+          zenith.y += 4;
+          zenith.vy = 2;
+          zenith.lastDownTap = 0;
+        } else {
+          zenith.lastDownTap = nowTap;
+          keys.down = true;
+          zenith.pushUp = true;
+          zenith.pushUpPhase = 0;
+          zenith.vx = 0;
+        }
+      }
+      return true;
+    }
+    return false;
+  };
+
+  const triggerDownRelease = () => {
+    keys.down = false;
+    zenith.pushUp = false;
+    zenith.pushUpReps = 0;
   };
 
   window.addEventListener('keydown', (e) => {
@@ -409,53 +648,12 @@
     const k = e.key;
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') {
       e.preventDefault();
-      markInteracted();
-      if (zenith.hanging && zenith.hungHook) {
-        const curIdx = navHooks.indexOf(zenith.hungHook);
-        if (curIdx > 0) jumpToNavHook(navHooks[curIdx - 1], false);
-      } else if (!zenith.swing) {
-        keys.left = true;
-      }
+      triggerLeftPress();
     } else if (k === 'ArrowRight' || k === 'd' || k === 'D') {
       e.preventDefault();
-      markInteracted();
-      if (zenith.hanging && zenith.hungHook) {
-        const curIdx = navHooks.indexOf(zenith.hungHook);
-        if (curIdx >= 0 && curIdx < navHooks.length - 1) jumpToNavHook(navHooks[curIdx + 1], false);
-      } else if (!zenith.swing) {
-        keys.right = true;
-      }
+      triggerRightPress();
     } else if (k === 'ArrowDown' || k === 's' || k === 'S') {
-      if (zenith.hanging) {
-        e.preventDefault();
-        markInteracted();
-        zenith.hanging = false;
-        zenith.hungHook = null;
-        zenith.dropCooldown = 24;
-        zenith.vy = 1.5;
-      } else if (zenith.grounded) {
-        e.preventDefault();
-        markInteracted();
-        const nowTap = performance.now();
-        if (!keys.down) {
-          if (nowTap - zenith.lastDownTap < 320) {
-            // Double-tap Down/S drops cleanly through current row to the row below
-            zenith.pushUp = false;
-            zenith.grounded = false;
-            zenith.dropThroughY = zenith.y + 18;
-            zenith.targetEl = null;
-            zenith.y += 4;
-            zenith.vy = 2;
-            zenith.lastDownTap = 0;
-          } else {
-            zenith.lastDownTap = nowTap;
-            keys.down = true;
-            zenith.pushUp = true;
-            zenith.pushUpPhase = 0;
-            zenith.vx = 0;
-          }
-        }
-      }
+      if (triggerDownPress()) e.preventDefault();
     } else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') {
       if (!document.querySelector('.zk-modal.is-open')) e.preventDefault();
       markInteracted();
@@ -470,12 +668,51 @@
     const k = e.key;
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
-    else if (k === 'ArrowDown' || k === 's' || k === 'S') {
-      keys.down = false;
-      zenith.pushUp = false;
-      zenith.pushUpReps = 0;
-    }
+    else if (k === 'ArrowDown' || k === 's' || k === 'S') triggerDownRelease();
   });
+
+  window.addEventListener('blur', () => {
+    keys.left = false;
+    keys.right = false;
+    triggerDownRelease();
+  });
+
+  // Touch D-Pad Controls (#touchControls: #tcLeft, #tcRight, #tcJump, #tcDown)
+  const bindTouchControls = () => {
+    const bindHoldBtn = (id, onPress, onRelease) => {
+      const btn = document.getElementById(id);
+      if (!btn || btn.dataset.zkBound === '1') return;
+      btn.dataset.zkBound = '1';
+
+      const down = (e) => {
+        e.preventDefault();
+        btn.classList.add('is-active');
+        if (btn.setPointerCapture && e.pointerId !== undefined) {
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        onPress();
+      };
+      const up = () => {
+        btn.classList.remove('is-active');
+        if (onRelease) onRelease();
+      };
+
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointercancel', up);
+      btn.addEventListener('lostpointercapture', up);
+    };
+
+    bindHoldBtn('tcLeft', triggerLeftPress, () => { keys.left = false; });
+    bindHoldBtn('tcRight', triggerRightPress, () => { keys.right = false; });
+    bindHoldBtn('tcDown', triggerDownPress, triggerDownRelease);
+    bindHoldBtn('tcJump', () => {
+      markInteracted();
+      triggerJump();
+    }, null);
+  };
+
+  bindTouchControls();
 
   const isLight = () => document.documentElement.getAttribute('data-theme') === 'light';
   const getInk = () => (isLight() ? '#09090b' : '#fafafa');
@@ -486,12 +723,16 @@
   const drawThoughtBubble = (ink, bg, rule) => {
     const now = performance.now();
     const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
-    const activeHurt = isManualMode() && now < zenith.bubbleUntil;
+    const activeBubble = now < zenith.bubbleUntil && (isManualMode() || now < zenith.hurtUntil || zenith.bubbleText);
 
     let text = null;
-    if (activeHurt) text = zenith.bubbleText;
+    if (activeBubble) text = zenith.bubbleText;
     else if (zenith.hanging && zenith.hungHook) {
-      const label = (zenith.hungHook.el.id === 'themeToggle' ? 'theme' : (zenith.hungHook.el.textContent || 'Zenith')).trim();
+      const label = (zenith.hungHook.el.id === 'themeToggle'
+        ? 'theme'
+        : zenith.hungHook.el.id === 'soundToggle'
+          ? 'sound'
+          : (zenith.hungHook.el.textContent || 'Zenith')).trim();
       text = `enter: ${label.toLowerCase()} · ↓ drop`;
     } else if (!zenith.hasInteractedOnce && inInitial5s) {
       text = 'play with me · ← ↑ →';
@@ -750,6 +991,12 @@
       d.life -= 0.05;
       if (d.life <= 0) dust.splice(i, 1);
     }
+    for (let i = burstRings.length - 1; i >= 0; i--) {
+      const r = burstRings[i];
+      r.r += (r.maxR - r.r) * 0.18;
+      r.life -= 0.055;
+      if (r.life <= 0) burstRings.splice(i, 1);
+    }
   };
 
   const drawCelestialIcon = (mode, x, y, scale, alpha, ink) => {
@@ -797,6 +1044,7 @@
         ts.btnEl.style.opacity = '';
         ts.onSwap();
         say(ts.nextTheme === 'light' ? 'lights on!' : 'lights off!', 1300);
+        sfx('playCheckpoint');
       }
       if (elapsed >= 580) {
         ts.btnEl.style.opacity = '';
@@ -839,8 +1087,10 @@
           zenith.themeSwap.startSwapAt = now;
           zenith.themeSwap.btnEl.style.opacity = '0';
           zenith.pullUpVel = 2.4;
+          sfx('playBlip', 2);
         }
       }
+      checkWorldInteractions();
       return;
     }
 
@@ -863,6 +1113,7 @@
         zenith.nextHopAt = 120 + Math.random() * 90;
         pickRandomAutoMove();
       }
+      checkWorldInteractions();
       return;
     }
 
@@ -873,7 +1124,9 @@
       if (Math.floor(prevPhase / (Math.PI * 2)) < Math.floor(zenith.pushUpPhase / (Math.PI * 2))) {
         zenith.pushUpReps++;
         say(`push-up x${zenith.pushUpReps}`, 900);
+        sfx('playBlip', zenith.pushUpReps);
       }
+      checkWorldInteractions();
       return;
     }
 
@@ -924,10 +1177,11 @@
       if (zenith.flipping) zenith.spin += 0.26;
     }
 
-    if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0) {
+    if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0 && !zenith.targetEl) {
       const headY = zenith.y - 44;
       for (const hk of navHooks) {
         if (zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
+          if (currentLandedEl) notifyLanded(null);
           zenith.hanging = true;
           zenith.hungHook = hk;
           zenith.x = hk.centerX;
@@ -936,6 +1190,7 @@
           zenith.vx = 0;
           zenith.flipping = false;
           zenith.idleFrames = 0;
+          sfx('playBlip', 1);
           break;
         }
       }
@@ -958,13 +1213,19 @@
               zenith.hurtUntil = now + 2200;
               spawnDust(zenith.x, zenith.y, 14, 4.5);
               say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2200);
+              sfx('playHurt');
             } else {
               zenith.squash = 0.76;
               spawnDust(zenith.x, zenith.y, 6);
+              if (!zenith.autoGravity) sfx('playLand', impactVy);
             }
           }
           zenith.vy = 0;
-          if (!keys.left && !keys.right) zenith.vx *= 0.8;
+          if (wasTargeted) {
+            zenith.vx = 0;
+          } else if (!keys.left && !keys.right) {
+            zenith.vx *= 0.25;
+          }
           zenith.grounded = true;
           zenith.flipping = false;
           landed = true;
@@ -996,20 +1257,28 @@
         zenith.hurtUntil = now + 2200;
         spawnDust(zenith.x, zenith.y, 14, 4.5);
         say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2200);
+        sfx('playHurt');
+      } else if (!zenith.grounded && impactVy > 2.5 && !zenith.autoGravity) {
+        sfx('playLand', impactVy);
       }
       zenith.vy = 0;
       zenith.grounded = true;
       zenith.flipping = false;
+      if (currentLandedEl) notifyLanded(null);
+      else syncHud();
     }
 
     zenith.squash += (1 - zenith.squash) * 0.22;
     zenith.runCycle += Math.abs(zenith.vx) * 0.13;
+
+    checkWorldInteractions();
   };
 
   const render = () => {
     ctx.clearRect(0, 0, w, h);
     if (zenith.active) {
       const muted = getMuted();
+      const ink = getInk();
       dust.forEach((d) => {
         ctx.fillStyle = muted;
         ctx.globalAlpha = Math.max(0, d.life);
@@ -1017,12 +1286,19 @@
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
       });
+      burstRings.forEach((r) => {
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = Math.max(0, r.life * 0.75);
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
       ctx.globalAlpha = 1;
 
       if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0 && !zenith.themeSwap.swapped) {
         const ts = zenith.themeSwap;
         const t = Math.min(1, (performance.now() - ts.startSwapAt) / 480);
-        const ink = getInk();
 
         const tossT = Math.min(1, t / 0.65);
         const oldX = ts.btnX - tossT * 26;
@@ -1038,8 +1314,8 @@
         }
       }
 
-      drawStickFigure(getInk());
-      drawThoughtBubble(getInk(), getBg(), getRule());
+      drawStickFigure(ink);
+      drawThoughtBubble(ink, getBg(), getRule());
     }
     update();
     requestAnimationFrame(render);
@@ -1058,6 +1334,7 @@
     }
     zenith.startedAt = performance.now();
     zenith.active = true;
+    syncHud();
   };
 
   window.addEventListener('resize', resize, { passive: true });

@@ -129,6 +129,18 @@
           <a href="#work" class="zk-nav__link">Work</a>
           <a href="#contact" class="zk-nav__link">Contact</a>
         </nav>
+        <button id="soundToggle" class="zk-sound-btn" type="button" aria-label="Toggle sound effects" aria-pressed="false" title="Toggle sound">
+          <svg class="zk-sound-icon zk-sound-icon--on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="zk-sound-icon zk-sound-icon--off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
         <button id="themeToggle" class="zk-theme-btn" type="button" aria-label="Toggle theme" aria-pressed="false">
           <svg class="zk-theme-icon zk-theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -175,18 +187,18 @@
       </div>
     </section>
 
-    <!-- 01 / About (Walkable Monochrome Staircase) -->
-    <section id="about" class="zk-page" aria-labelledby="aboutTitle">
+    <!-- Level 01 / Origin Level (4 Walkable Checkpoints + Collectible Skill Orbs) -->
+    <section id="about" class="zk-page zk-level zk-level--01" aria-labelledby="aboutTitle">
       <div class="zk-page__inner">
         <div class="zk-page__head zk-anim">
-          <h2 id="aboutTitle" class="zk-page__title">About</h2>
-          <span class="zk-page__index">01 / Walk the timeline</span>
+          <h2 id="aboutTitle" class="zk-page__title">Origin Level</h2>
+          <span class="zk-page__index">01 / Origin Level</span>
         </div>
 
         <div class="zk-about__wrap">
           <div class="zk-about__top zk-anim zk-anim--d1">
             <p class="zk-about__intro">
-              Building web software, security research, and hardware in Kathmandu, Nepal. Click any milestone or walk Zenith up the steps.
+              Building web software, security research, and hardware in Kathmandu, Nepal. Walk Zenith up the checkpoints to collect skill orbs.
             </p>
             <div class="zk-about__meta-pills">
               <span class="zk-pill">111+ Public Repos</span>
@@ -195,44 +207,60 @@
             </div>
           </div>
 
-          <div class="zk-stairs zk-anim zk-anim--d2">
-            <div class="zk-step zk-step--1">
-              <span class="zk-step__year">2020</span>
+          <div class="zk-stairs zk-anim zk-anim--d2" role="region" aria-label="Origin checkpoints">
+            <div class="zk-step zk-step--1 zk-checkpoint" data-checkpoint="01">
+              <span class="zk-orb" data-orb="html" aria-hidden="true"></span>
+              <div class="zk-step__head">
+                <span class="zk-step__year">2020</span>
+                <span class="zk-checkpoint__flag" aria-hidden="true">CP 01</span>
+              </div>
               <h3 class="zk-step__title">First HTML</h3>
               <p class="zk-step__desc">Started writing HTML during the COVID-19 lockdowns from YouTube tutorials.</p>
             </div>
-            <div class="zk-step zk-step--2">
-              <span class="zk-step__year">2023 · GRADE 9</span>
+            <div class="zk-step zk-step--2 zk-checkpoint" data-checkpoint="02">
+              <span class="zk-orb" data-orb="civic" aria-hidden="true"></span>
+              <div class="zk-step__head">
+                <span class="zk-step__year">2023 · GRADE 9</span>
+                <span class="zk-checkpoint__flag" aria-hidden="true">CP 02</span>
+              </div>
               <h3 class="zk-step__title">Civic &amp; Transit</h3>
               <p class="zk-step__desc">Built SastoMahango price tracking and Sawari Kathmandu bus routing.</p>
             </div>
-            <div class="zk-step zk-step--3">
-              <span class="zk-step__year">2025 · GRADE 11</span>
+            <div class="zk-step zk-step--3 zk-checkpoint" data-checkpoint="03">
+              <span class="zk-orb" data-orb="security" aria-hidden="true"></span>
+              <div class="zk-step__head">
+                <span class="zk-step__year">2025 · GRADE 11</span>
+                <span class="zk-checkpoint__flag" aria-hidden="true">CP 03</span>
+              </div>
               <h3 class="zk-step__title">Security Research</h3>
               <p class="zk-step__desc">Reported authorization &amp; client-logic bugs to Kantipur.tv and Monkeytype. Both patched.</p>
             </div>
-            <div class="zk-step zk-step--4">
-              <span class="zk-step__year">2026 · GRADE 12</span>
+            <div class="zk-step zk-step--4 zk-checkpoint" data-checkpoint="04">
+              <span class="zk-orb" data-orb="hardware" aria-hidden="true"></span>
+              <div class="zk-step__head">
+                <span class="zk-step__year">2026 · GRADE 12</span>
+                <span class="zk-checkpoint__flag" aria-hidden="true">CP 04</span>
+              </div>
               <h3 class="zk-step__title">KMSS Bagbazar</h3>
               <p class="zk-step__desc">Shipping Django POS systems, LoRa emergency hardware, and 111+ open-source repos.</p>
             </div>
           </div>
 
-          <div class="zk-stack-grid zk-anim zk-anim--d3" aria-label="Technical stack">
+          <div class="zk-stack-grid zk-loadout zk-anim zk-anim--d3" aria-label="Skill loadout">
             <div class="zk-stack-cell">
-              <span class="zk-stack-cell__label">Web &amp; UI</span>
+              <span class="zk-stack-cell__label">Slot 01 · Web &amp; UI</span>
               <span class="zk-stack-cell__val">PHP, Python, Django 5.2, JS/TS, React, Next.js</span>
             </div>
             <div class="zk-stack-cell">
-              <span class="zk-stack-cell__label">Data</span>
+              <span class="zk-stack-cell__label">Slot 02 · Data</span>
               <span class="zk-stack-cell__val">MySQL, MariaDB, MongoDB</span>
             </div>
             <div class="zk-stack-cell">
-              <span class="zk-stack-cell__label">Security</span>
+              <span class="zk-stack-cell__label">Slot 03 · Security</span>
               <span class="zk-stack-cell__val">Burp Suite, Auth Testing, Recon</span>
             </div>
             <div class="zk-stack-cell">
-              <span class="zk-stack-cell__label">Hardware</span>
+              <span class="zk-stack-cell__label">Slot 04 · Hardware</span>
               <span class="zk-stack-cell__val">Arduino, ESP32, LoRa RF, RFID</span>
             </div>
           </div>
@@ -240,17 +268,20 @@
       </div>
     </section>
 
-    <!-- 02 / Work (Interactive Spotlight + 12 Walkable Pedestals) -->
-    <section id="work" class="zk-page" aria-labelledby="workTitle">
+    <!-- Level 02 / Project Vault (Arcade Spotlight Monitor + 12 Walkable Monolith Pedestals) -->
+    <section id="work" class="zk-page zk-level zk-level--02" aria-labelledby="workTitle">
       <div class="zk-page__inner">
         <div class="zk-page__head zk-anim">
-          <h2 id="workTitle" class="zk-page__title">Selected Work</h2>
-          <span class="zk-page__index">02 / Jump on a project</span>
+          <h2 id="workTitle" class="zk-page__title">Project Vault</h2>
+          <span class="zk-page__index">02 / Project Vault</span>
         </div>
 
         <div class="zk-spotlight zk-anim zk-anim--d1" aria-live="polite">
-          <div>
-            <div id="spotKicker" class="zk-spotlight__kicker">01 / POS · RETAIL</div>
+          <div class="zk-spotlight__main">
+            <div class="zk-spotlight__bar">
+              <div id="spotKicker" class="zk-spotlight__kicker">01 / POS · RETAIL</div>
+              <span id="spotStatus" class="zk-spotlight__status">UNLOCKED 1/12</span>
+            </div>
             <h3 id="spotTitle" class="zk-spotlight__title">Himalix POS</h3>
             <p id="spotDesc" class="zk-spotlight__desc">Loading project...</p>
             <div class="zk-spotlight__bottom">
@@ -261,21 +292,25 @@
           <div id="spotSchematic" class="zk-spotlight__schematic" aria-hidden="true"></div>
         </div>
 
-        <div id="workPedestals" class="zk-pedestals zk-anim zk-anim--d2" aria-label="Featured projects"></div>
+        <div class="zk-pedestals-wrap zk-anim zk-anim--d2">
+          <span class="zk-orb zk-orb--vault-a" data-orb="vault-a" aria-hidden="true"></span>
+          <span class="zk-orb zk-orb--vault-b" data-orb="vault-b" aria-hidden="true"></span>
+          <div id="workPedestals" class="zk-pedestals" aria-label="Featured projects"></div>
+        </div>
 
         <div class="zk-work__foot zk-anim zk-anim--d3">
-          <span class="zk-work__hint">Land Zenith on any pedestal—or click one—to inspect it above.</span>
-          <button id="seeMoreBtn" class="zk-btn-more" type="button">See More (22) →</button>
+          <span class="zk-work__hint">Land Zenith on any pedestal—or click one—to inspect its blueprint above.</span>
+          <button id="seeMoreBtn" class="zk-btn-more" type="button">Vault Archive (22) →</button>
         </div>
       </div>
     </section>
 
-    <!-- 03 / Contact (Walkable Monochrome Nodes) -->
-    <section id="contact" class="zk-page" aria-labelledby="contactTitle">
+    <!-- Level 03 / Signal Gate (5 Walkable Signal Nodes + Quick Copy + Footer) -->
+    <section id="contact" class="zk-page zk-level zk-level--03" aria-labelledby="contactTitle">
       <div class="zk-page__inner">
         <div class="zk-page__head zk-anim">
-          <h2 id="contactTitle" class="zk-page__title">Contact</h2>
-          <span class="zk-page__index">03 / Reach out</span>
+          <h2 id="contactTitle" class="zk-page__title">Signal Gate</h2>
+          <span class="zk-page__index">03 / Signal Gate</span>
         </div>
 
         <div class="zk-contact__stage">
@@ -289,25 +324,27 @@
             </div>
           </div>
 
-          <div class="zk-contact__nodes zk-anim zk-anim--d2">
+          <div class="zk-contact__nodes zk-anim zk-anim--d2" role="region" aria-label="Signal nodes">
             <a href="mailto:zenithkandel0@gmail.com" class="zk-cnode">
-              <span class="zk-cnode__label">Email</span>
+              <span class="zk-cnode__label">01 · Email</span>
               <span class="zk-cnode__val">zenithkandel0@gmail.com ↗</span>
             </a>
             <a href="tel:+9779806176120" class="zk-cnode">
-              <span class="zk-cnode__label">WhatsApp</span>
+              <span class="zk-orb" data-orb="signal-a" aria-hidden="true"></span>
+              <span class="zk-cnode__label">02 · WhatsApp</span>
               <span class="zk-cnode__val">+977 980 617 6120 ↗</span>
             </a>
             <a href="https://github.com/zenithkandel" target="_blank" rel="noopener" class="zk-cnode">
-              <span class="zk-cnode__label">GitHub</span>
+              <span class="zk-cnode__label">03 · GitHub</span>
               <span class="zk-cnode__val">@zenithkandel ↗</span>
             </a>
             <a href="https://www.linkedin.com/in/zenithkandel" target="_blank" rel="noopener" class="zk-cnode">
-              <span class="zk-cnode__label">LinkedIn</span>
+              <span class="zk-orb" data-orb="signal-b" aria-hidden="true"></span>
+              <span class="zk-cnode__label">04 · LinkedIn</span>
               <span class="zk-cnode__val">/in/zenithkandel ↗</span>
             </a>
             <a href="https://instagram.com/kandel.zenith" target="_blank" rel="noopener" class="zk-cnode">
-              <span class="zk-cnode__label">Instagram</span>
+              <span class="zk-cnode__label">05 · Instagram</span>
               <span class="zk-cnode__val">@kandel.zenith ↗</span>
             </a>
           </div>
@@ -320,6 +357,23 @@
       </div>
     </section>
   </main>
+
+  <!-- Minimal Monochrome Game HUD & Mobile Touch Controls -->
+  <div id="gameHud" class="zk-hud" aria-label="Game status">
+    <span class="zk-hud__dot" aria-hidden="true"></span>
+    <span id="hudLevel" class="zk-hud__item">LVL 00 · HERO</span>
+    <span class="zk-hud__sep" aria-hidden="true">/</span>
+    <span id="hudOrbs" class="zk-hud__item">ORBS 0/8</span>
+  </div>
+
+  <div id="touchControls" class="zk-touch" aria-label="Touch controls">
+    <div class="zk-touch__dpad">
+      <button id="tcLeft" class="zk-touch__btn" type="button" aria-label="Move left">←</button>
+      <button id="tcDown" class="zk-touch__btn" type="button" aria-label="Drop or push-up">↓</button>
+      <button id="tcRight" class="zk-touch__btn" type="button" aria-label="Move right">→</button>
+    </div>
+    <button id="tcJump" class="zk-touch__btn zk-touch__btn--jump" type="button" aria-label="Jump">↑</button>
+  </div>
 
   <!-- Accessible Monochrome Modal (Project Details & 22 See More Archive) -->
   <div id="workModal" class="zk-modal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle" aria-hidden="true">
@@ -338,6 +392,7 @@
   <script src="assets/js/core/nav.js" defer></script>
   <script src="assets/js/core/transitions.js" defer></script>
   <script src="assets/js/hero/field.js" defer></script>
+  <script src="assets/js/core/sfx.js" defer></script>
   <script src="assets/js/core/zenith.js" defer></script>
   <script src="assets/js/sections/work.js" defer></script>
   <script>
