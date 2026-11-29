@@ -54,36 +54,6 @@
   stroke-width: 4.5;
 }
 
-.zk-loader__skip {
-  position: fixed;
-  bottom: max(20px, env(safe-area-inset-bottom, 20px));
-  right: max(20px, env(safe-area-inset-right, 20px));
-  background: transparent;
-  border: 1px solid var(--rule);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  opacity: 0;
-  animation: zk-fade-in 0.4s var(--ease-apple) 0.5s forwards;
-  transition: color var(--dur-fast), border-color var(--dur-fast);
-}
-
-.zk-loader__skip:hover {
-  color: var(--ink);
-  border-color: var(--rule-strong);
-}
-
-@keyframes zk-fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
 @media (max-width: 600px) {
   .zk-loader__stage {
     width: min(92vw, 420px);

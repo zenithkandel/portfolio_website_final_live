@@ -10,7 +10,6 @@
 
   const svg = loader.querySelector('.zk-loader__svg');
   const paths = Array.from(loader.querySelectorAll('.zk-loader__path'));
-  const skipBtn = document.getElementById('zkLoaderSkip');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let finished = false;
@@ -34,10 +33,6 @@
       loader.setAttribute('aria-hidden', 'true');
     }, 700);
   };
-
-  if (skipBtn) {
-    skipBtn.addEventListener('click', dismiss);
-  }
 
   document.addEventListener('keydown', (e) => {
     if (!finished && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
