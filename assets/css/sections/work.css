@@ -111,7 +111,7 @@
 
 .zk-pedestal__num {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
@@ -121,7 +121,7 @@
 
 .zk-pedestal__tag {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--ink-muted);
   text-transform: uppercase;
   white-space: nowrap;
@@ -142,7 +142,7 @@
 
 .zk-pedestal__tech {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
