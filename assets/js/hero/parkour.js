@@ -195,6 +195,7 @@
     const tx = hook.centerX;
     const ty = hook.grabY;
     const dx = tx - zenith.x;
+    const fromNav = zenith.hanging || zenith.y <= navBarBottom + 16;
     zenith.facing = dx >= 0 ? 1 : -1;
     zenith.hanging = false;
     zenith.hungHook = null;
@@ -205,19 +206,23 @@
     zenith.vx = 0;
     zenith.vy = 0;
 
-    // Deterministic eased arc that ALWAYS lands cleanly on the target nav item
+    // If already on the navbar, shimmy smoothly along the 1px bottom border (no impossible jump/flip)
+    // If jumping from the hero below, leap cleanly upward to catch the nav item
     const dist = Math.hypot(dx, ty - zenith.y);
-    const dur = Math.max(240, Math.min(520, 200 + dist * 0.38));
+    const dur = fromNav
+      ? Math.max(220, Math.min(720, 140 + Math.abs(dx) * 0.75))
+      : Math.max(260, Math.min(500, 200 + dist * 0.35));
+
     zenith.swing = {
+      fromNav,
       startX: zenith.x,
       startY: zenith.y,
       hook,
       startTime: performance.now(),
       dur,
-      arcHeight: Math.min(95, 28 + Math.abs(dx) * 0.14),
-      flips: Math.abs(dx) > 70 ? 1 : 0
+      arcHeight: fromNav ? 0 : Math.min(85, 32 + Math.abs(dx) * 0.1)
     };
-    if (zenith.y > navBarBottom + 30) {
+    if (!fromNav) {
       spawnDust(zenith.x, zenith.y, isAuto ? 3 : 6);
     }
   };
@@ -528,7 +533,7 @@
   };
 
   const drawStickFigure = (ink) => {
-    if (zenith.hanging) {
+    if (zenith.hanging || (zenith.swing && zenith.swing.fromNav)) {
       drawHangingPose(ink);
       return;
     }
@@ -650,18 +655,25 @@
     const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
     if (zenith.dropCooldown > 0) zenith.dropCooldown--;
 
-    // Deterministic eased swing / somersault between nav items
+    // Hand-over-hand shimmy along navbar border OR clean upward leap from hero
     if (zenith.swing) {
       const s = zenith.swing;
       const t = Math.min(1, (now - s.startTime) / s.dur);
       const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const prevX = zenith.x;
       zenith.x = s.startX + (s.hook.centerX - s.startX) * ease;
-      // Dip slightly downward when swinging horizontally between nav items, or arc up from hero
-      const linearY = s.startY + (s.hook.grabY - s.startY) * ease;
-      const arcDir = s.startY <= navBarBottom + 24 ? 1 : -1;
-      zenith.y = linearY + arcDir * Math.sin(t * Math.PI) * s.arcHeight;
-      zenith.flipping = s.flips > 0;
-      zenith.spin = t * Math.PI * 2 * s.flips;
+      zenith.vx = zenith.x - prevX;
+      zenith.runCycle += Math.abs(zenith.vx) * 0.18;
+
+      if (s.fromNav) {
+        // Stay gripped to the 1px navbar bottom border while shimmying
+        zenith.y = s.hook.grabY;
+      } else {
+        const linearY = s.startY + (s.hook.grabY - s.startY) * ease;
+        zenith.y = linearY - Math.sin(t * Math.PI) * s.arcHeight;
+      }
+      zenith.flipping = false;
+      zenith.spin = 0;
 
       if (t >= 1) {
         zenith.x = s.hook.centerX;
@@ -669,8 +681,7 @@
         zenith.hanging = true;
         zenith.hungHook = s.hook;
         zenith.swing = null;
-        zenith.flipping = false;
-        zenith.spin = 0;
+        zenith.vx = 0;
         zenith.idleFrames = 0;
         zenith.hangSway = 0;
       }
