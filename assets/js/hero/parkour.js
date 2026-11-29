@@ -119,6 +119,7 @@
     grounded: false,
     hanging: false,
     hungHook: null,
+    targetHook: null,
     hangSway: 0,
     pullUp: 0,
     pullUpVel: 0,
@@ -163,6 +164,7 @@
   const jumpTo = (tx, ty, isAuto = false) => {
     zenith.hanging = false;
     zenith.hungHook = null;
+    zenith.targetHook = null;
     const dx = tx - zenith.x;
     const dy = ty - zenith.y;
     zenith.facing = dx >= 0 ? 1 : -1;
@@ -187,8 +189,38 @@
 
   const jumpToNavHook = (hook, isAuto = false) => {
     const tx = Math.max(hook.left + 8, Math.min(hook.right - 8, hook.centerX));
-    // Target slightly below grabY so upward arc catches the bottom of the nav element
-    jumpTo(tx, hook.grabY + 42, isAuto);
+    const fromNav = zenith.hanging || zenith.y <= navBarBottom + 24;
+    zenith.hanging = false;
+    zenith.hungHook = null;
+    zenith.targetHook = hook;
+    zenith.autoWalkTarget = null;
+    zenith.autoGravity = isAuto;
+    zenith.grounded = false;
+    zenith.dropCooldown = 0;
+
+    const dx = tx - zenith.x;
+    zenith.facing = dx >= 0 ? 1 : -1;
+
+    if (fromNav) {
+      // Crisp monkey-bar swing/somersault arc from one nav item to the next
+      const arcTime = Math.max(18, Math.min(34, Math.abs(dx) / 9 + 14));
+      const g = 0.34;
+      zenith.vx = dx / arcTime;
+      zenith.vy = (hook.grabY - zenith.y - 0.5 * g * arcTime * arcTime) / arcTime;
+      zenith.flipping = Math.abs(dx) > 45;
+      zenith.spin = 0;
+    } else {
+      // Leap upward from hero to grab the nav item
+      const g = isAuto ? 0.32 : GRAVITY;
+      const peakY = hook.grabY - 8;
+      const vy = -Math.sqrt(Math.max(30, 2 * g * (zenith.y - peakY)));
+      const tUp = -vy / g;
+      zenith.vx = dx / Math.max(18, tUp);
+      zenith.vy = vy;
+      zenith.flipping = !isAuto && Math.abs(dx) > 100;
+      zenith.spin = 0;
+      spawnDust(zenith.x, zenith.y, isAuto ? 3 : 6);
+    }
   };
 
   const pickRandomAutoMove = () => {
@@ -546,22 +578,22 @@
     const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
     if (zenith.dropCooldown > 0) zenith.dropCooldown--;
 
-    // Hanging on navbar bottom rail
-    if (zenith.hanging) {
+    // Hanging directly on a nav element (somersaults to adjacent nav item at edges)
+    if (zenith.hanging && zenith.hungHook) {
       zenith.hangSway += 0.045;
       if (keys.left && !keys.right) {
-        zenith.vx += (-1.55 - zenith.vx) * 0.16;
+        zenith.vx += (-1.35 - zenith.vx) * 0.16;
         zenith.facing = -1;
       } else if (keys.right && !keys.left) {
-        zenith.vx += (1.55 - zenith.vx) * 0.16;
+        zenith.vx += (1.35 - zenith.vx) * 0.16;
         zenith.facing = 1;
       } else {
         zenith.vx *= 0.8;
         if (Math.abs(zenith.vx) < 0.05) zenith.vx = 0;
       }
 
-      zenith.x = Math.max(24, Math.min(w - 24, zenith.x + zenith.vx));
-      zenith.y = navBarBottom;
+      zenith.x += zenith.vx;
+      zenith.y = zenith.hungHook.grabY;
       zenith.runCycle += Math.abs(zenith.vx) * 0.11;
 
       // Pull-up spring physics
@@ -572,8 +604,23 @@
         if (zenith.pullUp <= 0) { zenith.pullUp = 0; zenith.pullUpVel = 0; }
       }
 
-      // Track whichever nav item Zenith is currently under (stays on rail across gaps)
-      zenith.hungHook = navHooks.find((hk) => zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8) || null;
+      // If shimmying past left/right edge of current nav item, somersault to adjacent nav item!
+      const curIdx = navHooks.indexOf(zenith.hungHook);
+      if (zenith.x < zenith.hungHook.left - 4) {
+        if (curIdx > 0) {
+          jumpToNavHook(navHooks[curIdx - 1], false);
+          return;
+        }
+        zenith.x = zenith.hungHook.left;
+        zenith.vx = 0;
+      } else if (zenith.x > zenith.hungHook.right + 4) {
+        if (curIdx >= 0 && curIdx < navHooks.length - 1) {
+          jumpToNavHook(navHooks[curIdx + 1], false);
+          return;
+        }
+        zenith.x = zenith.hungHook.right;
+        zenith.vx = 0;
+      }
 
       zenith.idleFrames++;
       if (!inInitial5s && !manual && zenith.idleFrames > zenith.nextHopAt) {
@@ -632,19 +679,33 @@
       if (zenith.flipping) zenith.spin += 0.26;
     }
 
-    // Grab onto bottom of nav item only when jumping upward (vy < 0)
-    if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0 && window.scrollY < 80) {
-      const headY = zenith.y - 44;
-      for (const hk of navHooks) {
-        if (zenith.x >= hk.left - 6 && zenith.x <= hk.right + 6 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
+    // Catch targetHook cleanly (including mid-somersault) or grab nav item on upward jump
+    if (!zenith.grounded && zenith.dropCooldown === 0 && window.scrollY < 80) {
+      if (zenith.targetHook) {
+        const hk = zenith.targetHook;
+        if (zenith.x >= hk.left - 14 && zenith.x <= hk.right + 14 && zenith.vy >= 0 && zenith.y >= hk.grabY - 8) {
           zenith.hanging = true;
           zenith.hungHook = hk;
+          zenith.targetHook = null;
           zenith.y = hk.grabY;
           zenith.vy = 0;
-          zenith.vx *= 0.3;
+          zenith.vx = 0;
           zenith.flipping = false;
           zenith.idleFrames = 0;
-          break;
+        }
+      } else if (zenith.vy < 0) {
+        const headY = zenith.y - 44;
+        for (const hk of navHooks) {
+          if (zenith.x >= hk.left - 6 && zenith.x <= hk.right + 6 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
+            zenith.hanging = true;
+            zenith.hungHook = hk;
+            zenith.y = hk.grabY;
+            zenith.vy = 0;
+            zenith.vx *= 0.3;
+            zenith.flipping = false;
+            zenith.idleFrames = 0;
+            break;
+          }
         }
       }
     }
