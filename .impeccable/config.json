@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T03:52:57.079Z",
+        "reason": "intentional font-picker demo option in design-quiz.html"
+      }
+    ]
+  }
+}
