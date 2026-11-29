@@ -1,5 +1,6 @@
 /* ==========================================================================
    THEME — localStorage 'theme' controller ('dark' | 'light')
+   Coordinates Sun/Moon swap animation with Zenith character when available.
    ========================================================================== */
 (() => {
   'use strict';
@@ -28,8 +29,8 @@
     }
 
     if (btn) {
-      btn.textContent = clean === 'light' ? 'Dark' : 'Light';
       btn.setAttribute('aria-pressed', clean === 'light' ? 'true' : 'false');
+      btn.setAttribute('aria-label', clean === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
     }
 
     if (persist) {
@@ -41,7 +42,6 @@
     window.dispatchEvent(new CustomEvent('zk:theme-change', { detail: { theme: clean } }));
   };
 
-  // Expose global helper so localStorage.setItem('theme', ...) or setTheme() works cleanly
   window.setTheme = (mode) => applyTheme(mode, true);
 
   applyTheme(getTheme(), false);
@@ -49,7 +49,11 @@
   if (btn) {
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      applyTheme(next, true);
+      if (typeof window.zkZenithThemeSwap === 'function' && window.scrollY < 160) {
+        window.zkZenithThemeSwap(next, btn, () => applyTheme(next, true));
+      } else {
+        applyTheme(next, true);
+      }
     });
   }
 

@@ -127,6 +127,7 @@
     hanging: false,
     hungHook: null,
     swing: null,
+    themeSwap: null,
     hangSway: 0,
     pullUp: 0,
     pullUpVel: 0,
@@ -232,6 +233,24 @@
     if (!fromNav) {
       spawnDust(zenith.x, zenith.y, isAuto ? 3 : 6);
     }
+  };
+
+
+  window.zkZenithThemeSwap = (nextTheme, btnEl, onSwap) => {
+    if (!zenith.active) { onSwap(); return; }
+    markInteracted();
+    collectGeometry();
+    const hook = navHooks.find((h) => h.el === btnEl);
+    if (!hook) { onSwap(); return; }
+
+    zenith.themeSwap = {
+      nextTheme,
+      hook,
+      onSwap,
+      swapped: false,
+      startSwapAt: 0
+    };
+    jumpToNavHook(hook, false);
   };
 
   const pickRandomAutoMove = () => {
@@ -393,7 +412,7 @@
     let text = null;
     if (activeHurt) text = zenith.bubbleText;
     else if (zenith.hanging && zenith.hungHook) {
-      const label = (zenith.hungHook.el.textContent || 'Zenith').trim();
+      const label = (zenith.hungHook.el.id === 'themeToggle' ? 'theme' : (zenith.hungHook.el.textContent || 'Zenith')).trim();
       text = `enter: ${label.toLowerCase()} · ↓ drop`;
     } else if (!zenith.hasInteractedOnce && inInitial5s) {
       text = 'play with me · ← ↑ →';
@@ -654,10 +673,30 @@
     ctx.restore();
   };
 
+  const updateDust = () => {
+
+  };
+
   const update = () => {
     if (!zenith.active) return;
+    updateDust();
 
     const now = performance.now();
+
+    // Handle active theme swap sequence once Zenith reaches the theme button
+    if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0) {
+      const ts = zenith.themeSwap;
+      const elapsed = now - ts.startSwapAt;
+      if (elapsed >= 190 && !ts.swapped) {
+        ts.swapped = true;
+        ts.onSwap();
+        spawnDust(ts.hook.centerX, ts.hook.grabY - 14, 10, 3.2);
+        say(ts.nextTheme === 'light' ? 'lights on!' : 'lights off!', 1300);
+      }
+      if (elapsed >= 440) {
+        zenith.themeSwap = null;
+      }
+    }
     const manual = isManualMode();
     const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
     if (zenith.dropCooldown > 0) zenith.dropCooldown--;
@@ -691,6 +730,10 @@
         zenith.vx = 0;
         zenith.idleFrames = 0;
         zenith.hangSway = 0;
+        if (zenith.themeSwap && zenith.themeSwap.hook === s.hook && zenith.themeSwap.startSwapAt === 0) {
+          zenith.themeSwap.startSwapAt = now;
+          zenith.pullUpVel = 2.2;
+        }
       }
       return;
     }
@@ -869,6 +912,30 @@
         ctx.fill();
       });
       ctx.globalAlpha = 1;
+
+      if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0) {
+        const ts = zenith.themeSwap;
+        const p = Math.min(1, (performance.now() - ts.startSwapAt) / 420);
+        const orbX = zenith.x + 12;
+        const orbY = zenith.y - 8 - Math.sin(p * Math.PI) * 14;
+        ctx.save();
+        ctx.strokeStyle = getInk();
+        ctx.fillStyle = getBg();
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        if (ts.swapped ? ts.nextTheme === 'light' : ts.nextTheme === 'dark') {
+          // Sun
+          ctx.arc(orbX, orbY, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          // Moon
+          ctx.arc(orbX, orbY, 5, 0.3, Math.PI * 1.6);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       drawStickFigure(getInk());
       drawThoughtBubble(getInk(), getBg(), getRule());
     }

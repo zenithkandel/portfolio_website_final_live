@@ -75,20 +75,30 @@
 .zk-theme-btn {
   background: transparent;
   border: none;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-secondary);
   cursor: pointer;
-  padding: 4px 0;
-  border-bottom: 1px solid transparent;
-  transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color 0.16s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .zk-theme-btn:hover {
   color: var(--ink);
-  border-bottom-color: var(--ink);
+}
+
+.zk-theme-icon--moon {
+  display: none;
+}
+
+[data-theme="light"] .zk-theme-icon--sun {
+  display: none;
+}
+
+[data-theme="light"] .zk-theme-icon--moon {
+  display: block;
 }
 
 .zk-menu-btn {
