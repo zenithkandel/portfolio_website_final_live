@@ -84,7 +84,7 @@
   const INITIAL_WAIT_MS = 5000;
   const GRAVITY = 0.46;
   const JUMP_VY = -10.8;
-  const HURT_VY_THRESHOLD = 11.2;
+  const HURT_VY_THRESHOLD = 14.8;
   const HURT_LINES = ['ow, that hurt!', 'ouch! my knees', 'too high! ow', 'oof, hard landing'];
 
   const runner = {
@@ -136,13 +136,13 @@
     runner.facing = dx >= 0 ? 1 : -1;
     runner.autoWalkTarget = null;
     runner.autoGravity = isAuto;
-    const g = isAuto ? 0.22 : GRAVITY;
-    const peakOffset = Math.min(isAuto ? -32 : -45, dy - (isAuto ? 42 : 60));
-    const vy = -Math.sqrt(Math.max(24, -2 * g * peakOffset));
+    const g = isAuto ? 0.32 : GRAVITY;
+    const peakOffset = Math.min(isAuto ? -36 : -45, dy - (isAuto ? 48 : 60));
+    const vy = -Math.sqrt(Math.max(28, -2 * g * peakOffset));
     const tUp = -vy / g;
     const fallDist = Math.max(10, (runner.y + peakOffset) < ty ? (ty - (runner.y + peakOffset)) : 20);
     const tDown = Math.sqrt((2 * fallDist) / g);
-    const totalT = Math.max(24, tUp + tDown);
+    const totalT = Math.max(20, tUp + tDown);
 
     runner.vx = dx / totalT;
     runner.vy = vy;
@@ -423,7 +423,7 @@
         runner.vx = 0;
       } else {
         runner.facing = dist > 0 ? 1 : -1;
-        runner.vx += (runner.facing * 1.15 - runner.vx) * 0.12;
+        runner.vx += (runner.facing * 1.9 - runner.vx) * 0.16;
       }
     } else if (runner.grounded) {
       runner.vx *= 0.78;
@@ -439,7 +439,7 @@
       }
       if (!inInitial5s && !manual && runner.autoWalkTarget === null && runner.idleFrames > runner.nextHopAt) {
         runner.idleFrames = 0;
-        runner.nextHopAt = 220 + Math.random() * 160;
+        runner.nextHopAt = 120 + Math.random() * 90;
         pickRandomPlatformHop();
       }
     } else if (runner.coyoteFrames > 0) {
@@ -450,7 +450,7 @@
     runner.x += runner.vx;
     runner.y += runner.vy;
     if (!runner.grounded) {
-      runner.vy += runner.autoGravity ? 0.22 : GRAVITY;
+      runner.vy += runner.autoGravity ? 0.32 : GRAVITY;
       if (runner.flipping) runner.spin += 0.26;
     }
 
@@ -505,7 +505,7 @@
     }
 
     runner.squash += (1 - runner.squash) * 0.22;
-    runner.runCycle += Math.abs(runner.vx) * 0.085;
+    runner.runCycle += Math.abs(runner.vx) * 0.13;
 
     for (let i = dust.length - 1; i >= 0; i--) {
       const d = dust[i];
