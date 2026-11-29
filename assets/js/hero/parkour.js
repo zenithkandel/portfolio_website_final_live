@@ -40,7 +40,14 @@
     const targets = hero.querySelectorAll('.zk-hero__title, .zk-hero__lead, .zk-link-line');
     const list = [];
     targets.forEach((el) => {
-      const r = el.getBoundingClientRect();
+      let r = el.getBoundingClientRect();
+      // Tightly wrap text content for multi-word/block text elements
+      if (el.classList.contains('zk-hero__title') || el.classList.contains('zk-hero__lead')) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const textRect = range.getBoundingClientRect();
+        if (textRect.width > 10 && textRect.height > 10) r = textRect;
+      }
       if (r.width > 10 && r.height > 10) {
         list.push({
           el,

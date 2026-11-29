@@ -40,7 +40,8 @@
   line-height: 0.92;
   letter-spacing: -0.048em;
   color: var(--ink);
-  max-width: 12ch;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .zk-hero__statement-row {
