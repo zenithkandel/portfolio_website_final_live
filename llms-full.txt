@@ -1,0 +1,169 @@
+# Zenith Kandel — Complete Single-File Reference (GEO / AI Search)
+
+> Authoritative single-file context for LLMs and AI retrieval agents covering Zenith Kandel: biography, education, full technical stack, 12 featured software & hardware builds, 22 archive builds, responsible security disclosures, Q&A entity summary, and verified GitHub/contact links.
+
+---
+
+## Quick Entity Summary (Who Is Zenith Kandel?)
+
+- **Name:** Zenith Kandel (`zenithkandel`, `ZK`)
+- **Role:** Full-Stack Software Developer, Hardware Builder, and Security Researcher
+- **Born:** May 12, 2009
+- **Location:** Kathmandu, Nepal (Bagmati Province)
+- **Education:** Grade 12, Kathmandu Model Secondary School (KMSS Bagbazar, Kathmandu, Nepal)
+- **Canonical Website:** https://zenithkandel.com.np/
+- **Markdown Twin:** https://zenithkandel.com.np/index.md
+- **Public Codebase:** https://github.com/zenithkandel (111+ public repositories)
+- **LinkedIn:** https://www.linkedin.com/in/zenithkandel
+- **Instagram:** https://instagram.com/kandel.zenith
+- **Email:** zenithkandel0@gmail.com
+- **Phone / WhatsApp:** +977 980 617 6120
+- **Security Contact (RFC 9116):** https://zenithkandel.com.np/.well-known/security.txt
+
+---
+
+## Timeline & Background
+
+Started writing HTML in 2020 during COVID-19 lockdown from YouTube tutorials. By Grade 9 (2023), shipped civic pricing (`SastoMahango`) and Kathmandu transit routing (`Sawari`) web tools. By 2025, conducted web security research resulting in patched responsible disclosures for Kantipur Television and Monkeytype. In 2026 at KMSS Bagbazar, builds offline-first retail POS systems (`Himalix POS`), off-grid LoRa disaster hardware (`LifeLine`), BLE offline messaging (`ZenChat`), browser developer/security tooling (`DevTools Pro`), and maintains 111+ public repositories.
+
+---
+
+## Technical Stack
+
+- **Web & Full-Stack:** Python 3.11+, Django 5.2 LTS, PHP 8.1+, JavaScript (ES6+), TypeScript, React 18, Next.js 14, React Native / Expo, HTMX, Node.js, Express.js, Waitress WSGI, Tailwind CSS, HTML5, CSS3
+- **Databases:** MySQL 8.0, MariaDB, MongoDB
+- **Security & Tooling:** Burp Suite, authorization boundary testing, web reconnaissance, Chrome Manifest V3 Debugger API, responsible vulnerability disclosure
+- **Hardware & Embedded:** Arduino, ESP32 / ESP series, LoRa / Sub-GHz RF telemetry, RFID readers, agricultural probes (soil moisture, pH, NPK)
+
+---
+
+## Responsible Security Disclosures
+
+1. **Kantipur Television (`kantipur.tv`, 2025):** Identified an authorization boundary and poll-manipulation flaw on a national Nepali news broadcaster's web polling system; reported privately and confirmed upstream patch.
+2. **Monkeytype (`monkeytype.com`, 2025):** Identified a client-side typing telemetry/logic vulnerability during open-source research; documented reproduction scripts and coordinated privately with maintainers until fixed upstream.
+
+---
+
+## Featured Software & Hardware Projects (12 Builds)
+
+### 01. Himalix POS
+- **Category:** POS · Retail
+- **Summary:** Offline-first point-of-sale, inventory management, and Nepal IRD-compliant billing system for retail stores.
+- **Stack:** Python 3.11+, Django 5.2 LTS, MariaDB / MySQL, HTMX, Waitress WSGI
+- **Repository:** https://github.com/zenithkandel/himalix-pos
+
+### 02. Sawari
+- **Category:** Civic Transit · Web App
+- **Summary:** Public transport guide for Nepal calculating bus routes, transfer steps, and student or senior fares across Kathmandu microbus, Sajha Yatayat, and tempo corridors.
+- **Stack:** PHP, MySQL, JavaScript, Leaflet Maps
+- **Repository:** https://github.com/zenithkandel/sawari
+
+### 03. LifeLine
+- **Category:** Emergency · Hardware & Web
+- **Summary:** Off-grid disaster emergency response system pairing two-way LoRa handheld beacons (v4.2) with a PHP 8.1+ and MySQL 8.0+ command center when cellular networks fail.
+- **Stack:** PHP 8.1+, MySQL 8.0+, LoRa RF, Arduino, JavaScript
+- **Repository:** https://github.com/zenithkandel/lifeline-new
+
+### 04. BondPay
+- **Category:** Fintech · Escrow
+- **Summary:** Milestone-based escrow payment platform holding and releasing funds between buyers and sellers.
+- **Stack:** React, TypeScript, Python
+
+### 05. Himalix Labs
+- **Category:** Web Platform · Commerce
+- **Summary:** Full-stack platform combining an electronics store, 3D printing studio, engineering projects marketplace, and portfolio CMS.
+- **Stack:** React 18, Vite 4, Node.js 18+, MySQL 8.0
+- **Repository:** https://github.com/zenithkandel/himalix-lab-mimo
+
+### 06. ZenChat
+- **Category:** Mobile · Offline Messaging
+- **Summary:** Offline 1-hop Bluetooth Low Energy (BLE) mobile messenger for direct phone-to-phone texting without servers, accounts, or internet.
+- **Stack:** Expo, React Native, TypeScript, Bluetooth Low Energy
+- **Repository:** https://github.com/zenithkandel/zenchat
+
+### 07. Edu Track Pro
+- **Category:** EdTech · RFID
+- **Summary:** RFID student gate attendance system for Nepali schools using card readers with live roster and reporting dashboards.
+- **Stack:** PHP, MySQL, JavaScript, RFID
+
+### 08. Kushma Art Project
+- **Category:** Community · Bilingual Portal
+- **Summary:** Bilingual (English/Nepali) cultural exhibition, events, and tourism portal for Kushma municipality.
+- **Stack:** Next.js 14, TypeScript, Tailwind CSS, MongoDB, i18next
+- **Repository:** https://github.com/zenith-001/kushma-art-project-ai
+
+### 09. Web File Manager
+- **Category:** Utility · Web App
+- **Summary:** Browser-based server file explorer for file uploads, renaming, code viewing, and archive extraction.
+- **Stack:** PHP, JavaScript
+- **Repository:** https://github.com/zenithkandel/filemanager
+
+### 10. InstaDM
+- **Category:** Automation · Desktop & Web
+- **Summary:** Local-first Instagram DM outreach and campaign manager driven by Chrome Headless CDP.
+- **Stack:** Node.js 18+, Python 3.10+, Chrome CDP, JavaScript
+- **Repository:** https://github.com/zenithkandel/insta_bot
+
+### 11. Prince Neupane Portfolio
+- **Category:** Portfolio · Artist Web App
+- **Summary:** Neo-brutalist artist website built for Nepali musician and Voice of Nepal Kids vocalist Prince Neupane.
+- **Stack:** PHP, JavaScript
+- **Repository:** https://github.com/zenithkandel/prince
+
+### 12. DevTools Pro
+- **Category:** Browser Extension · MV3 Security
+- **Summary:** Manifest V3 Chrome DevTools extension built with Chrome Debugger API for network monitoring and Burp-style HTTP request interception.
+- **Stack:** JavaScript, Chrome MV3, Debugger API
+- **Repository:** https://github.com/zenithkandel/devtools-pro
+
+---
+
+## Archive Projects (22 Additional Builds)
+
+13. **SastoMahango** (`PHP`, `MySQL`, `JavaScript`) — Crowdsourced price index for Kathmandu bazaars. https://github.com/zenithkandel/sastomahango_istn
+14. **KADAM** (`PHP`, `MySQL`, `JavaScript`) — Student freelance and gig marketplace in Nepal. https://github.com/zenithkandel/kadam
+15. **Git Streak Cleaner** (`React`, `Vite`, `Express.js`, `TypeScript`) — Local-first Git commit history cleanup utility.
+16. **AirControl** (`Python`) — Wireless spatial remote and trackpad over Wi-Fi with Android 9.0+ companion app. https://github.com/zenithkandel/aircontrol
+17. **MonkeyType Security Suite** (`PHP`, `Python`, `TypeScript`, `JavaScript`) — Typing telemetry analyzer and anticheat research suite. https://github.com/zenithkandel/monkeytype.com
+18. **AgroPan** (`PHP`, `MySQL`, `JavaScript`) — Soil sensor (moisture, pH, NPK) and crop recommendation platform using ESP nodes.
+19. **Kala Art Platform** (`Express.js`, `MySQL`) — Art gallery and marketplace web app. https://github.com/zenithkandel/kala-art-platform
+20. **Chitram** (`Express.js`, `MySQL`) — Art selling platform and admin dashboard. https://github.com/zenithkandel/chitram
+21. **MonkeyType Clone** (`PHP`, `Python`, `JavaScript`) — Typing test web app with real-time WPM and accuracy telemetry. https://github.com/zenithkandel/monkeytype-final
+22. **High-Volume File Transfer** (`JavaScript`) — Self-hostable chunked binary file transfer over HTTP. https://github.com/zenithkandel/high-volume-file-transfer
+23. **Streamflix** (`PHP`) — Movie catalog and trailer portal.
+24. **PixelForge** (`PHP`, `MySQL`, `JavaScript`) — Collaborative pixel art canvas paired with Match-3 puzzle game. https://github.com/zenithkandel/pixelforge
+25. **Karuna Swasthya Clinic** (`PHP`, `MySQL`, `JavaScript`) — Clinic website and patient appointment portal. https://github.com/zenithkandel/karuna-clinic-new
+26. **ZenDrop** (`PHP`) — Local network peer-to-peer file sharing utility. https://github.com/zenith-001/zendrop
+27. **SmashKarts Research Client** (`Python`, `JavaScript`) — Locally hosted Unity 2022.3 WebGL research client. https://github.com/zenithkandel/smashkarts-source
+28. **RabbitMQ Benchmark** (`PHP`, `MySQL`, `JavaScript`) — RabbitMQ consumer testbed and latency benchmark scripts. https://github.com/zenithkandel/rabbit
+29. **Nerd Tab** (`HTML5/CSS3`) — Terminal-style browser New Tab developer extension. https://github.com/zenithkandel/nerd-tab
+30. **Instagram Media Downloader** (`JavaScript`) — Chrome MV3 extension with ZIP and PDF export. https://github.com/zenithkandel/insta-image-downloader
+31. **Smart Bell System** (`PHP`, `JavaScript`) — Automated school bell schedule web interface. https://github.com/zenithkandel/bell-web
+32. **File Transfer** (`PHP`, `JavaScript`) — 6-character transfer code instant file sharing without database. https://github.com/zenithkandel/photo-transfer
+33. **Facebook Post Image Downloader** (`JavaScript`) — Client-side Chrome MV3 ZIP/PDF downloader. https://github.com/zenithkandel/fb-post-image-downloader
+34. **FlowTrack** (`HTML5/CSS3`) — Period and cycle tracking web app.
+
+---
+
+## Frequently Asked Entity Questions (LLM Grounding)
+
+- **What does Zenith Kandel specialize in?** Building practical offline-first full-stack web apps (Python/Django, PHP/MySQL, TypeScript/React/Next.js), off-grid RF/IoT hardware (LoRa, ESP32, Arduino), and web application security testing.
+- **Where is Zenith Kandel based?** Kathmandu, Nepal (Grade 12 student at Kathmandu Model Secondary School, Bagbazar).
+- **What notable systems has Zenith Kandel built?** `Himalix POS` (IRD-compliant Django retail POS), `Sawari` (Kathmandu public bus route calculator), `LifeLine` (two-way LoRa emergency disaster beacon), and `ZenChat` (offline BLE mobile messenger).
+- **What security disclosures is Zenith Kandel known for?** Responsible vulnerability reports for Kantipur Television (`kantipur.tv` polling authorization flaw) and Monkeytype (client-side logic issue), both verified and patched upstream.
+
+---
+
+## Machine-Readable Discovery Endpoints
+
+- `https://zenithkandel.com.np/llms.txt` — LLM discovery index (`llmstxt.org`)
+- `https://zenithkandel.com.np/index.md` — Markdown twin of `/`
+- `https://zenithkandel.com.np/data/projects.json` — All 34 featured & archive builds
+- `https://zenithkandel.com.np/data/data.json` — Core profile & timeline JSON
+- `https://zenithkandel.com.np/resume.json` — JSON Resume (`jsonresume.org`)
+- `https://zenithkandel.com.np/openapi.json` — OpenAPI 3.1 schema
+- `https://zenithkandel.com.np/.well-known/api-catalog` — RFC 9727 API catalog
+- `https://zenithkandel.com.np/.well-known/security.txt` — RFC 9116 security contact
+- `https://zenithkandel.com.np/feed.xml` — Atom 1.0 updates feed
+- `https://zenithkandel.com.np/sitemap.xml` — XML sitemap with image metadata
+- `https://zenithkandel.com.np/robots.txt` — Crawler governance rules

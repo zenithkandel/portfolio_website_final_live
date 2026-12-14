@@ -1,0 +1,100 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json",
+  "basics": {
+    "name": "Zenith Kandel",
+    "label": "Full-Stack Developer and Security Researcher",
+    "image": "https://zenithkandel.com.np/assets/images/zenith-kandel-portrait.webp",
+    "email": "zenithkandel0@gmail.com",
+    "phone": "+977-9806176120",
+    "url": "https://zenithkandel.com.np/",
+    "summary": "Self-taught full-stack software developer, hardware builder, and security researcher in Kathmandu, Nepal coding since 2020. Grade 12 student at Kathmandu Model Secondary School (KMSS Bagbazar) maintaining 111+ public repositories, shipping Python/Django POS systems, civic transit software, off-grid LoRa hardware, and responsible vulnerability disclosures.",
+    "location": {
+      "city": "Kathmandu",
+      "countryCode": "NP",
+      "region": "Bagmati"
+    },
+    "profiles": [
+      { "network": "GitHub", "username": "zenithkandel", "url": "https://github.com/zenithkandel" },
+      { "network": "LinkedIn", "username": "zenithkandel", "url": "https://www.linkedin.com/in/zenithkandel" },
+      { "network": "Instagram", "username": "kandel.zenith", "url": "https://instagram.com/kandel.zenith" }
+    ]
+  },
+  "education": [
+    {
+      "institution": "Kathmandu Model Secondary School (KMSS Bagbazar)",
+      "area": "Higher Secondary Education, Grade 11 and 12",
+      "studyType": "Higher Secondary",
+      "startDate": "2024",
+      "endDate": "2026"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Full-Stack Web",
+      "keywords": ["Python", "Django", "PHP", "JavaScript", "TypeScript", "React", "Next.js", "HTMX", "Node.js", "Express"]
+    },
+    {
+      "name": "Databases",
+      "keywords": ["MySQL", "MariaDB", "MongoDB"]
+    },
+    {
+      "name": "Security Research",
+      "keywords": ["Burp Suite", "Authorization Testing", "Reconnaissance", "Responsible Disclosure", "Chrome DevTools MV3"]
+    },
+    {
+      "name": "Hardware & Embedded",
+      "keywords": ["Arduino", "ESP32", "LoRa RF", "Sub-GHz Telemetry", "RFID"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Himalix POS",
+      "description": "Offline-first point-of-sale, inventory, and Nepal IRD-compliant billing system for retail stores.",
+      "highlights": ["Python 3.11+ & Django 5.2 LTS", "MariaDB/MySQL persistence with Waitress WSGI and HTMX"],
+      "keywords": ["Python", "Django", "MariaDB", "HTMX", "POS"],
+      "url": "https://github.com/zenithkandel/himalix-pos"
+    },
+    {
+      "name": "Sawari",
+      "description": "Public transport guide for Nepal calculating bus routes, transfer steps, and student/senior fares across Kathmandu.",
+      "highlights": ["Models microbus, Sajha Yatayat, and tempo corridors with Leaflet Maps"],
+      "keywords": ["PHP", "MySQL", "JavaScript", "Leaflet Maps", "Civic Tech"],
+      "url": "https://github.com/zenithkandel/sawari"
+    },
+    {
+      "name": "LifeLine",
+      "description": "Off-grid emergency response system pairing two-way LoRa handheld beacons (v4.2) with a PHP/MySQL command center.",
+      "highlights": ["Operates without cellular towers or internet during landslides and blackouts"],
+      "keywords": ["LoRa RF", "Arduino", "PHP", "MySQL", "Disaster Resilience"],
+      "url": "https://github.com/zenithkandel/lifeline-new"
+    },
+    {
+      "name": "ZenChat",
+      "description": "Offline 1-hop Bluetooth Low Energy (BLE) mobile messenger for direct phone-to-phone texting without internet.",
+      "highlights": ["Built with Expo, React Native, and TypeScript"],
+      "keywords": ["Expo", "React Native", "TypeScript", "BLE"],
+      "url": "https://github.com/zenithkandel/zenchat"
+    },
+    {
+      "name": "Kushma Art Project",
+      "description": "Bilingual English and Nepali cultural exhibition, events, and tourism portal for Kushma municipality.",
+      "highlights": ["Built with Next.js 14, TypeScript, Tailwind CSS, MongoDB, and i18next"],
+      "keywords": ["Next.js", "TypeScript", "MongoDB", "i18next"],
+      "url": "https://github.com/zenith-001/kushma-art-project-ai"
+    },
+    {
+      "name": "DevTools Pro",
+      "description": "Manifest V3 Chrome DevTools extension for network monitoring and Burp-style HTTP request interception.",
+      "highlights": ["Uses Chrome Debugger API for live request inspection"],
+      "keywords": ["JavaScript", "Chrome MV3", "Security"],
+      "url": "https://github.com/zenithkandel/devtools-pro"
+    },
+    {
+      "name": "Kantipur Television & Monkeytype Disclosures",
+      "description": "Responsible security vulnerability reports covering authorization boundary flaws and client telemetry logic.",
+      "highlights": ["Both issues privately disclosed and verified upstream"],
+      "keywords": ["Responsible Disclosure", "Web Security", "Authorization"],
+      "url": "https://zenithkandel.com.np/#about"
+    }
+  ]
+}

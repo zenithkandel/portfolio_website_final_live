@@ -1,0 +1,20 @@
+# Zenith Kandel
+
+> Full-stack software developer, hardware builder, and security researcher based in Kathmandu, Nepal.
+
+Static portfolio backed by canonical JSON records (`data/projects.json` covering 12 featured builds + 22 archive builds) and pre-rendered HTML with Schema.org `@graph` structured data. Prefer the Markdown twin (`index.md`) or `llms-full.txt` for clean token-efficient ingestion.
+
+## Core Documentation
+- [Portfolio Overview (Markdown Twin)](https://zenithkandel.com.np/index.md): Full overview of Zenith Kandel, Kathmandu timeline (2020-2026), technical stack, featured work, and direct contact.
+- [Complete Single-File Reference](https://zenithkandel.com.np/llms-full.txt): Complete dossier containing all 34 software & hardware builds, GitHub repository links, responsible security disclosures (Kantipur.tv & Monkeytype), structured Q&A, and technical credentials.
+
+## Machine-Readable Endpoints
+- [Projects Catalog JSON](https://zenithkandel.com.np/data/projects.json): All 12 featured and 22 archive software/hardware projects with descriptions, stacks, and GitHub URLs.
+- [Portfolio Dataset](https://zenithkandel.com.np/data/data.json): Canonical profile, timeline, disclosures, and contact metadata.
+- [JSON Resume](https://zenithkandel.com.np/resume.json): Structured CV following the jsonresume.org schema.
+- [OpenAPI 3.1 Spec](https://zenithkandel.com.np/openapi.json): Read-only descriptor for public JSON endpoints.
+- [Security Contact (RFC 9116)](https://zenithkandel.com.np/.well-known/security.txt): Responsible vulnerability disclosure contact details.
+
+## Optional
+- [Atom Syndication Feed](https://zenithkandel.com.np/feed.xml): Updates covering shipped builds and responsible security disclosures.
+- [API Catalog (RFC 9727)](https://zenithkandel.com.np/.well-known/api-catalog): Linkset index for JSON endpoints.

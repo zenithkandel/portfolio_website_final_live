@@ -1,0 +1,98 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Zenith Kandel Portfolio Public Data API",
+    "version": "2.1.0",
+    "description": "Static read-only JSON endpoints exposing Zenith Kandel's 34-project catalog, portfolio profile dataset, and JSON Resume.",
+    "contact": {
+      "name": "Zenith Kandel",
+      "url": "https://zenithkandel.com.np/#contact",
+      "email": "zenithkandel0@gmail.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://zenithkandel.com.np",
+      "description": "Production origin"
+    }
+  ],
+  "paths": {
+    "/data/projects.json": {
+      "get": {
+        "operationId": "getProjectsCatalog",
+        "summary": "Get all 34 featured and archive projects",
+        "description": "Returns featured (12) and archive (22) software and hardware builds with titles, descriptions, tech stacks, and GitHub repository URLs.",
+        "responses": {
+          "200": {
+            "description": "Projects catalog JSON document",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProjectsCatalog" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/data.json": {
+      "get": {
+        "operationId": "getPortfolioData",
+        "summary": "Get core portfolio profile dataset",
+        "description": "Returns profile metadata, hero summary, timeline, technical skills, and contact fields.",
+        "responses": {
+          "200": {
+            "description": "Canonical portfolio profile JSON document",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "readOnly": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resume.json": {
+      "get": {
+        "operationId": "getJsonResume",
+        "summary": "Get JSON Resume",
+        "description": "Returns Zenith Kandel's curriculum vitae conforming to the jsonresume.org schema.",
+        "responses": {
+          "200": {
+            "description": "JSON Resume document",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "readOnly": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProjectsCatalog": {
+        "type": "object",
+        "readOnly": true,
+        "properties": {
+          "featured": { "type": "array", "items": { "$ref": "#/components/schemas/CatalogProject" } },
+          "see_more": { "type": "array", "items": { "$ref": "#/components/schemas/CatalogProject" } }
+        },
+        "required": ["featured", "see_more"]
+      },
+      "CatalogProject": {
+        "type": "object",
+        "readOnly": true,
+        "properties": {
+          "title": { "type": "string" },
+          "tag": { "type": "string" },
+          "description": { "type": "string" },
+          "tech_stack": { "type": "array", "items": { "type": "string" } },
+          "repo_url": { "type": "string" }
+        },
+        "required": ["title", "description", "tech_stack"]
+      }
+    }
+  }
+}

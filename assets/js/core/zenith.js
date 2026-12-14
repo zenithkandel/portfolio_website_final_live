@@ -1,11 +1,12 @@
 /* ==========================================================================
-   ZENITH — Site-Wide Interactive Monochrome 2D Game Engine
-   - Lives across ALL sections (Hero, About Staircase, Work Pedestals, Contact)
-   - Reacts physically to scrolling & section transitions
-   - Hangs from navbar items, performs pull-ups, push-ups, and Sun/Moon swaps
-   - Collects .zk-orb items, unlocks .zk-checkpoint nodes, updates HUD (#gameHud)
-   - Supports keyboard, pointer/click, and #touchControls D-pad
-   - Emits zk:zenith-land & zk:orb-collect events
+   ZENITH — Site-Wide Interactive Monochrome 2D Physics & Game Engine
+   - Scaled protagonist (1.78x in Hero, 1.30x in sections) with expressive gaze,
+     blinking, Verlet scarf ribbon, dash afterimages, and double-jump flips.
+   - Click/drag & fling Zenith with pointer or touch across Hero rails,
+     elastic catenary trampoline, navbar hooks, About stairs, and Work pedestals.
+   - Collects canvas monochrome geometric sparks (no DOM clutter) and triggers
+     reactive dot-matrix shockwaves via window.zkFieldImpulse.
+   - Drives live Kathmandu clock readout (#heroClock) and #heroSparks datum.
    ========================================================================== */
 (() => {
   'use strict';
@@ -14,7 +15,22 @@
   if (!hero) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
+  if (prefersReduced) {
+    // Still keep clock readable even when motion is disabled
+    const clockEl = document.getElementById('heroClock');
+    if (clockEl && window.Intl) {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kathmandu',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        clockEl.textContent = `KTM ${fmt.format(new Date())} NPT`;
+      } catch (_) {}
+    }
+    return;
+  }
 
   const canvas = document.createElement('canvas');
   canvas.id = 'zenithCanvas';
@@ -30,10 +46,12 @@
   let dpr = 1;
   let platforms = [];
   let navHooks = [];
+  let trampZone = null;
+  let trampSag = 0;
+  let trampVel = 0;
   let navBarBottom = 68;
   let lastScrollY = window.scrollY;
   let currentLandedEl = null;
-  let lastLevelKey = '';
 
   const sfx = (method, arg) => {
     const api = window.zkSfx;
@@ -42,62 +60,73 @@
     }
   };
 
-  const LEVEL_LABELS = {
-    top: 'LVL 01 · HERO',
-    about: 'LVL 02 · ORIGIN',
-    work: 'LVL 03 · VAULT',
-    contact: 'LVL 04 · SIGNAL'
+  const pulseField = (x, y, strength) => {
+    if (typeof window.zkFieldImpulse === 'function') {
+      window.zkFieldImpulse(x, y, strength);
+    }
   };
 
-  const getActiveSectionId = () => {
-    if (currentLandedEl && !zenith.hanging && !zenith.swing) {
-      const cr = currentLandedEl.getBoundingClientRect();
-      if (cr.bottom > navBarBottom && cr.top < h) {
-        const sec = currentLandedEl.closest('section[id]');
-        if (sec && LEVEL_LABELS[sec.id]) return sec.id;
-      }
+  // Live Kathmandu datum clock
+  const updateClock = () => {
+    const el = document.getElementById('heroClock');
+    if (!el) return;
+    try {
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kathmandu',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      el.textContent = `KTM ${fmt.format(new Date())}`;
+    } catch (_) {
+      el.textContent = 'KTM NPT';
     }
-    const probeY = (!zenith.active || zenith.hanging || zenith.swing || !zenith.grounded)
-      ? h * 0.45
-      : Math.max(navBarBottom + 20, Math.min(h - 20, zenith.y - 10));
-    const sections = document.querySelectorAll('section#top, section#about, section#work, section#contact');
-    for (const sec of sections) {
-      const r = sec.getBoundingClientRect();
-      if (probeY >= r.top && probeY <= r.bottom) {
-        return sec.id;
-      }
-    }
-    const midY = h * 0.45;
-    for (const sec of sections) {
-      const r = sec.getBoundingClientRect();
-      if (midY >= r.top && midY <= r.bottom) {
-        return sec.id;
-      }
-    }
-    return 'top';
+  };
+  updateClock();
+  setInterval(() => {
+    if (!document.hidden) updateClock();
+  }, 1000);
+
+  // Subtle geometric collectible sparks anchored to Hero / page elements (drawn cleanly on canvas)
+  let sparks = [];
+  let collectedSparksCount = 0;
+
+  const syncDatumSparks = () => {
+    const el = document.getElementById('heroSparks');
+    if (!el) return;
+    const total = sparks.length;
+    el.textContent = `sparks ${collectedSparksCount}/${total}`;
   };
 
-  const syncHud = () => {
-    const orbs = document.querySelectorAll('.zk-orb');
-    const total = orbs.length;
-    let collected = 0;
-    orbs.forEach((orb) => {
-      if (orb.classList.contains('is-collected')) collected++;
+  const rebuildSparks = () => {
+    const next = [];
+    const upper = document.querySelector('.zk-hero__rail--upper');
+    const mid = document.querySelector('.zk-hero__rail--mid');
+    const tr = document.getElementById('heroTrampoline');
+    const title = document.querySelector('.zk-hero__title');
+
+    if (title) {
+      next.push({ id: 'hero-title', el: title, offsetX: 0.78, offsetY: -36, collected: false, phase: 0.2 });
+    }
+    if (upper) {
+      next.push({ id: 'hero-upper', el: upper, offsetX: 0.45, offsetY: -44, collected: false, phase: 1.1 });
+    }
+    if (mid) {
+      next.push({ id: 'hero-mid', el: mid, offsetX: 0.28, offsetY: -48, collected: false, phase: 2.3 });
+    }
+    if (tr) {
+      next.push({ id: 'hero-tramp-low', el: tr, offsetX: 0.5, offsetY: -56, collected: false, phase: 3.1 });
+      next.push({ id: 'hero-tramp-high', el: tr, offsetX: 0.5, offsetY: -124, collected: false, phase: 4.4 });
+    }
+
+    const oldMap = new Map(sparks.map((s) => [s.id, s.collected]));
+    next.forEach((s) => {
+      if (oldMap.get(s.id)) s.collected = true;
     });
-
-    const hudOrbs = document.getElementById('hudOrbs');
-    if (hudOrbs) {
-      hudOrbs.textContent = `ORBS ${collected}/${total}`;
-    }
-
-    const hudLevel = document.getElementById('hudLevel');
-    if (hudLevel) {
-      const secId = getActiveSectionId();
-      if (secId !== lastLevelKey || !hudLevel.textContent) {
-        lastLevelKey = secId;
-        hudLevel.textContent = LEVEL_LABELS[secId] || 'LVL 01 · HERO';
-      }
-    }
+    sparks = next;
+    collectedSparksCount = sparks.filter((s) => s.collected).length;
+    syncDatumSparks();
   };
 
   const collectGeometry = () => {
@@ -105,7 +134,13 @@
       w = window.innerWidth;
       h = window.innerHeight;
     }
-    const targets = document.querySelectorAll('.zk-hero__title, .zk-hero__lead, .zk-link-line, .zk-step, .zk-pedestal, .zk-cnode');
+
+    const navEl = document.querySelector('.zk-nav');
+    if (navEl) navBarBottom = navEl.getBoundingClientRect().bottom + 2;
+
+    const targets = document.querySelectorAll(
+      '.zk-hero__title, .zk-hero__lead, .zk-link-line, .zk-hero__rail, .zk-step, .zk-pedestal, .zk-cnode'
+    );
     const list = [];
     targets.forEach((el) => {
       let r = el.getBoundingClientRect();
@@ -115,17 +150,19 @@
         const textRect = range.getBoundingClientRect();
         if (textRect.width > 10 && textRect.height > 10) r = textRect;
       }
-      // Only include platforms cleanly inside the visible viewport below the navbar
-      if (r.width > 10 && r.height > 10 && r.top >= navBarBottom + 18 && r.top <= h - 20) {
+      if (r.width > 10 && r.height > 10 && r.top >= navBarBottom + 18 && r.top <= h - 18) {
+        const surfaceY = el.classList.contains('zk-hero__rail') ? r.bottom - 1 : r.top;
         list.push({
           el,
           left: r.left,
           right: r.right,
-          top: r.top,
+          top: surfaceY,
           bottom: r.bottom
         });
       }
     });
+
+    // Bottom viewport floor
     list.push({
       el: null,
       left: 16,
@@ -135,8 +172,22 @@
     });
     platforms = list;
 
-    const navEl = document.querySelector('.zk-nav');
-    if (navEl) navBarBottom = navEl.getBoundingClientRect().bottom + 2;
+    const tr = document.getElementById('heroTrampoline');
+    if (tr) {
+      const trRect = tr.getBoundingClientRect();
+      if (trRect.width > 40 && trRect.bottom > navBarBottom + 20 && trRect.top < h - 10) {
+        trampZone = {
+          el: tr,
+          left: trRect.left + 8,
+          right: trRect.right - 8,
+          y: trRect.top + trRect.height * 0.56
+        };
+      } else {
+        trampZone = null;
+      }
+    } else {
+      trampZone = null;
+    }
 
     const hooks = [];
     document.querySelectorAll('.zk-nav__brand, .zk-nav__link, #soundToggle, .zk-theme-btn, .zk-menu-btn').forEach((el) => {
@@ -152,7 +203,6 @@
       }
     });
     navHooks = hooks;
-    syncHud();
   };
 
   window.zkRefreshPlatforms = collectGeometry;
@@ -165,52 +215,58 @@
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     collectGeometry();
+    rebuildSparks();
   };
 
   const dust = [];
   const burstRings = [];
+  const afterimages = [];
 
-  const spawnDust = (x, y, count = 6, spread = 2.4) => {
+  const spawnDust = (x, y, count = 6, spread = 2.6) => {
     for (let i = 0; i < count; i++) {
       dust.push({
-        x: x + (Math.random() - 0.5) * 14,
+        x: x + (Math.random() - 0.5) * 18,
         y: y - 2,
         vx: (Math.random() - 0.5) * spread,
-        vy: -Math.random() * 2.1 - 0.4,
+        vy: -Math.random() * 2.2 - 0.5,
         life: 1,
-        r: Math.random() * 1.9 + 1
+        r: Math.random() * 2 + 1
       });
     }
   };
 
-  const spawnBurst = (x, y, count = 12, maxR = 26) => {
+  const spawnBurst = (x, y, count = 12, maxR = 32) => {
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-      const spd = 1.6 + Math.random() * 2.1;
+      const spd = 1.8 + Math.random() * 2.4;
       dust.push({
         x,
         y,
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
         life: 1,
-        r: Math.random() * 1.6 + 1.1
+        r: Math.random() * 1.8 + 1.1
       });
     }
-    burstRings.push({ x, y, r: 4, maxR, life: 1 });
+    burstRings.push({ x, y, r: 6, maxR, life: 1 });
   };
 
-  const INTERACTION_COOLDOWN_MS = 35000;
-  const INITIAL_WAIT_MS = 5000;
-  const GRAVITY = 0.46;
-  const JUMP_VY = -10.8;
-  const HURT_VY_THRESHOLD = 14.8;
-  const HURT_LINES = ['ow, that hurt!', 'ouch! my knees', 'too high! ow', 'oof, hard landing'];
+  const INTERACTION_COOLDOWN_MS = 32000;
+  const INITIAL_WAIT_MS = 4200;
+  const GRAVITY = 0.45;
+  const JUMP_VY = -11.2;
+  const TRAMP_VY = -15.6;
+  const HURT_VY_THRESHOLD = 16.5;
+  const HURT_LINES = ['ow, my knees', 'ouch! hard landing', 'too fast! ow', 'oof, felt that'];
+
+  const scarf = Array.from({ length: 5 }, () => ({ x: 120, y: 80, ox: 120, oy: 80 }));
 
   const zenith = {
     x: 120,
     y: 80,
     vx: 0,
     vy: 0,
+    scale: 1.75,
     grounded: false,
     hanging: false,
     hungHook: null,
@@ -222,10 +278,23 @@
     pushUp: false,
     pushUpPhase: 0,
     pushUpReps: 0,
+    sitting: false,
+    waving: false,
+    doubleJumpReady: true,
+    dashCooldown: 0,
+    dashTimer: 0,
+    dragging: false,
+    dragOffsetY: 28,
+    dragVx: 0,
+    dragVy: 0,
+    dragStartX: 0,
+    dragStartY: 0,
     dropCooldown: 0,
     dropThroughY: -1,
     targetEl: null,
     lastDownTap: 0,
+    lastLeftTap: 0,
+    lastRightTap: 0,
     coyoteFrames: 0,
     facing: 1,
     runCycle: 0,
@@ -233,7 +302,9 @@
     spin: 0,
     flipping: false,
     idleFrames: 0,
-    nextHopAt: 130,
+    nextHopAt: 135,
+    blinkFrames: 0,
+    nextBlinkAt: 180,
     mouseX: -999,
     mouseY: -999,
     active: false,
@@ -242,94 +313,36 @@
     startedAt: 0,
     lastInteractionAt: -INTERACTION_COOLDOWN_MS,
     hasInteractedOnce: false,
-    bubbleText: 'play with me · ← ↑ →',
+    bubbleText: 'drag me or use arrow keys',
     bubbleUntil: 0,
-    hurtUntil: 0
+    hurtUntil: 0,
+    happyUntil: 0
+  };
+
+  const getDesiredScale = () => {
+    const inHero = window.scrollY < h * 0.48;
+    const isNarrow = w <= 820;
+    if (inHero) return isNarrow ? 1.46 : 1.78;
+    return isNarrow ? 1.15 : 1.32;
   };
 
   const markInteracted = () => {
     zenith.lastInteractionAt = performance.now();
     zenith.hasInteractedOnce = true;
     zenith.idleFrames = 0;
-    if (performance.now() > zenith.hurtUntil) {
+    zenith.sitting = false;
+    const hintEl = document.querySelector('.zk-hero__hint');
+    if (hintEl) hintEl.classList.add('is-faded');
+    if (performance.now() > zenith.hurtUntil && performance.now() > zenith.happyUntil) {
       zenith.bubbleUntil = 0;
     }
   };
 
   const isManualMode = () => (performance.now() - zenith.lastInteractionAt) < INTERACTION_COOLDOWN_MS;
 
-  const say = (text, durationMs = 2400) => {
+  const say = (text, durationMs = 2200) => {
     zenith.bubbleText = text;
     zenith.bubbleUntil = performance.now() + durationMs;
-  };
-
-  const activateCheckpoint = (cpEl) => {
-    if (!cpEl || cpEl.classList.contains('is-activated')) return;
-    cpEl.classList.add('is-activated');
-    const r = cpEl.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      spawnBurst(r.left + r.width / 2, r.top + 10, 10, 22);
-    }
-    sfx('playCheckpoint');
-    window.dispatchEvent(new CustomEvent('zk:checkpoint-unlock', { detail: { el: cpEl } }));
-  };
-
-  const collectOrb = (orbEl) => {
-    if (!orbEl || orbEl.classList.contains('is-collected')) return;
-    orbEl.classList.add('is-collected');
-    orbEl.setAttribute('data-collected', 'true');
-
-    const r = orbEl.getBoundingClientRect();
-    const ox = r.left + r.width / 2;
-    const oy = r.top + r.height / 2;
-    if (r.width > 0 && r.height > 0) {
-      spawnBurst(ox, oy, 14, 28);
-    }
-
-    sfx('playOrb');
-    syncHud();
-
-    const orbs = document.querySelectorAll('.zk-orb');
-    const total = orbs.length;
-    let collected = 0;
-    orbs.forEach((o) => {
-      if (o.classList.contains('is-collected')) collected++;
-    });
-
-    if (collected === total && total > 0) {
-      say('all orbs collected!', 2200);
-    } else if (performance.now() > zenith.hurtUntil && !zenith.hanging) {
-      say(`orb ${collected}/${total}`, 1100);
-    }
-
-    window.dispatchEvent(new CustomEvent('zk:orb-collect', {
-      detail: { el: orbEl, collected, total }
-    }));
-  };
-
-  const checkWorldInteractions = () => {
-    if (!zenith.active) return;
-
-    const zx1 = zenith.x - 18;
-    const zx2 = zenith.x + 18;
-    const zy1 = zenith.y - 48;
-    const zy2 = zenith.y + 4;
-
-    document.querySelectorAll('.zk-orb:not(.is-collected)').forEach((orb) => {
-      const r = orb.getBoundingClientRect();
-      if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > h) return;
-      if (zx2 >= r.left - 10 && zx1 <= r.right + 10 && zy2 >= r.top - 10 && zy1 <= r.bottom + 10) {
-        collectOrb(orb);
-      }
-    });
-
-    document.querySelectorAll('.zk-checkpoint:not(.is-activated)').forEach((cp) => {
-      const r = cp.getBoundingClientRect();
-      if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > h) return;
-      if (zx2 >= r.left - 6 && zx1 <= r.right + 6 && zy2 >= r.top - 6 && zy1 <= r.bottom + 6) {
-        activateCheckpoint(cp);
-      }
-    });
   };
 
   const notifyLanded = (el) => {
@@ -339,13 +352,34 @@
     currentLandedEl = el || null;
     if (el) {
       el.classList.add('is-zenith-here');
-      if (el.classList.contains('zk-checkpoint')) {
-        activateCheckpoint(el);
-      }
-      el.querySelectorAll('.zk-checkpoint').forEach(activateCheckpoint);
       window.dispatchEvent(new CustomEvent('zk:zenith-land', { detail: { el } }));
     }
-    syncHud();
+  };
+
+  const pushAfterimage = () => {
+    afterimages.push({
+      x: zenith.x,
+      y: zenith.y,
+      facing: zenith.facing,
+      scale: zenith.scale,
+      flip: zenith.flipping ? zenith.spin : 0,
+      life: 0.42
+    });
+    if (afterimages.length > 6) afterimages.shift();
+  };
+
+  const triggerDash = (dir) => {
+    if (zenith.dashCooldown > 0 || zenith.dragging || zenith.hanging || zenith.swing) return;
+    markInteracted();
+    zenith.facing = dir;
+    zenith.vx = dir * 13.5;
+    if (!zenith.grounded) zenith.vy *= 0.25;
+    zenith.dashTimer = 11;
+    zenith.dashCooldown = 36;
+    zenith.squash = 1.28;
+    spawnDust(zenith.x, zenith.y - 16, 10, 3.8);
+    pulseField(zenith.x, zenith.y - 20, 0.9);
+    sfx('playBlip', 2);
   };
 
   const jumpTo = (tx, ty, isAuto = false, targetEl = null) => {
@@ -354,6 +388,8 @@
     zenith.hungHook = null;
     zenith.swing = null;
     zenith.pushUp = false;
+    zenith.sitting = false;
+    zenith.dragging = false;
     zenith.targetEl = targetEl;
     zenith.dropThroughY = targetEl ? ty - 6 : -1;
     if (leavingNav || targetEl) {
@@ -365,7 +401,7 @@
     zenith.autoWalkTarget = null;
     zenith.autoGravity = isAuto;
     const g = isAuto ? 0.32 : GRAVITY;
-    const peakOffset = Math.min(isAuto ? -36 : -45, dy - (isAuto ? 48 : 60));
+    const peakOffset = Math.min(isAuto ? -38 : -52, dy - (isAuto ? 50 : 66));
     const vy = -Math.sqrt(Math.max(28, -2 * g * peakOffset));
     const tUp = -vy / g;
     const fallDist = Math.max(10, (zenith.y + peakOffset) < ty ? (ty - (zenith.y + peakOffset)) : 20);
@@ -375,10 +411,11 @@
     zenith.vx = dx / totalT;
     zenith.vy = vy;
     zenith.grounded = false;
-    zenith.squash = isAuto ? 1.12 : 1.24;
-    zenith.flipping = !isAuto && (Math.abs(dx) > 170 || Math.random() < 0.3);
+    zenith.doubleJumpReady = true;
+    zenith.squash = isAuto ? 1.12 : 1.26;
+    zenith.flipping = !isAuto && (Math.abs(dx) > 165 || Math.random() < 0.32);
     zenith.spin = 0;
-    spawnDust(zenith.x, zenith.y, isAuto ? 3 : 7);
+    spawnDust(zenith.x, zenith.y, isAuto ? 3 : 8);
     if (!isAuto) sfx('playJump');
   };
 
@@ -393,7 +430,9 @@
     zenith.hanging = false;
     zenith.hungHook = null;
     zenith.grounded = false;
+    zenith.sitting = false;
     zenith.pushUp = false;
+    zenith.dragging = false;
     zenith.autoWalkTarget = null;
     zenith.dropCooldown = 0;
     zenith.vx = 0;
@@ -411,10 +450,10 @@
       hook,
       startTime: performance.now(),
       dur,
-      arcHeight: fromNav ? 0 : Math.min(85, 32 + Math.abs(dx) * 0.1)
+      arcHeight: fromNav ? 0 : Math.min(92, 34 + Math.abs(dx) * 0.1)
     };
     if (!fromNav) {
-      spawnDust(zenith.x, zenith.y, isAuto ? 3 : 6);
+      spawnDust(zenith.x, zenith.y, isAuto ? 3 : 7);
       if (!isAuto) sfx('playJump');
     } else if (!isAuto) {
       sfx('playBlip', 0);
@@ -431,7 +470,7 @@
     }
     markInteracted();
     collectGeometry();
-    const hook = navHooks.find((h) => h.el === btnEl);
+    const hook = navHooks.find((hk) => hk.el === btnEl);
     if (!hook) { onSwap(); return; }
 
     const btnRect = btnEl.getBoundingClientRect();
@@ -449,12 +488,10 @@
     jumpToNavHook(hook, false);
   };
 
-  // Called by transitions.js after jumping to a section via navbar
   window.zkZenithEnterSection = () => {
     if (currentLandedEl) notifyLanded(null);
     collectGeometry();
     if (zenith.hanging) {
-      // Gently drop onto the first real platform of the newly visited section
       zenith.hanging = false;
       zenith.hungHook = null;
       zenith.dropCooldown = 30;
@@ -464,12 +501,17 @@
       const target = realPlats[0];
       jumpTo(target.left + (target.right - target.left) * 0.5, target.top, true, target.el);
     }
-    syncHud();
   };
 
   const pickRandomAutoMove = () => {
-    if (!platforms.length) return;
-    if (navHooks.length && !zenith.hanging && Math.random() < 0.2) {
+    if (!platforms.length || zenith.dragging) return;
+    const inHero = window.scrollY < h * 0.45;
+    if (inHero && trampZone && !zenith.hanging && Math.random() < 0.28) {
+      const tx = trampZone.left + (trampZone.right - trampZone.left) * (0.3 + Math.random() * 0.4);
+      jumpTo(tx, trampZone.y - 6, true);
+      return;
+    }
+    if (navHooks.length && !zenith.hanging && Math.random() < 0.16) {
       const hook = navHooks[Math.floor(Math.random() * navHooks.length)];
       jumpToNavHook(hook, true);
       return;
@@ -482,39 +524,131 @@
       return;
     }
     const currentPlat = platforms.find((p) => zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && Math.abs(zenith.y - p.top) < 4);
-    if (currentPlat && (currentPlat.right - currentPlat.left) > 90 && Math.random() < 0.48) {
-      const pad = 24;
+    if (currentPlat && (currentPlat.right - currentPlat.left) > 95 && Math.random() < 0.42) {
+      const pad = 26;
       zenith.autoWalkTarget = currentPlat.left + pad + Math.random() * ((currentPlat.right - currentPlat.left) - pad * 2);
       return;
     }
     const p = platforms[Math.floor(Math.random() * platforms.length)];
-    const pad = Math.min(20, (p.right - p.left) * 0.2);
+    const pad = Math.min(24, (p.right - p.left) * 0.2);
     const tx = p.left + pad + Math.random() * Math.max(10, (p.right - p.left) - pad * 2);
     jumpTo(tx, p.top, true);
   };
 
-  // Click anywhere in non-interactive page space to make Zenith leap there
+  // Hit-test pointer against Zenith's scaled bounding box for Grab & Fling
+  const isNearZenith = (px, py) => {
+    const s = zenith.scale;
+    const cx = zenith.x;
+    const cy = zenith.hanging ? zenith.y + 24 * s : zenith.y - 24 * s;
+    return Math.abs(px - cx) <= 28 * s && Math.abs(py - cy) <= 34 * s;
+  };
+
+  let pointerSamples = [];
+  window.addEventListener('pointerdown', (e) => {
+    if (!zenith.active || e.button === 2) return;
+    if (isNearZenith(e.clientX, e.clientY)) {
+      e.preventDefault();
+      markInteracted();
+      if (currentLandedEl) notifyLanded(null);
+      zenith.dragging = true;
+      zenith.hanging = false;
+      zenith.hungHook = null;
+      zenith.swing = null;
+      zenith.grounded = false;
+      zenith.pushUp = false;
+      zenith.sitting = false;
+      zenith.flipping = false;
+      zenith.spin = 0;
+      zenith.vx = 0;
+      zenith.vy = 0;
+      zenith.dragStartX = e.clientX;
+      zenith.dragStartY = e.clientY;
+      zenith.dragOffsetY = zenith.y - e.clientY;
+      pointerSamples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+      document.body.style.cursor = 'grabbing';
+      sfx('playBlip', 0);
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    zenith.mouseX = e.clientX;
+    zenith.mouseY = e.clientY;
+    if (zenith.dragging) {
+      zenith.x = e.clientX;
+      zenith.y = e.clientY + 26 * zenith.scale * 0.55;
+      pointerSamples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (pointerSamples.length > 6) pointerSamples.shift();
+      return;
+    }
+    if (zenith.active) {
+      const over = isNearZenith(e.clientX, e.clientY);
+      zenith.waving = over && zenith.grounded && !zenith.pushUp;
+      document.body.style.cursor = over ? 'grab' : '';
+    }
+  }, { passive: true });
+
+  const releaseDrag = (e) => {
+    if (!zenith.dragging) return;
+    zenith.dragging = false;
+    document.body.style.cursor = '';
+
+    const moved = Math.hypot(e.clientX - zenith.dragStartX, e.clientY - zenith.dragStartY);
+    if (moved < 10) {
+      // Friendly click/poke on Zenith
+      zenith.vy = -8.5;
+      zenith.vx = (Math.random() > 0.5 ? 1 : -1) * 2.2;
+      zenith.happyUntil = performance.now() + 1400;
+      say(['ready!', 'toss me!', 'hi there'][Math.floor(Math.random() * 3)], 1300);
+      spawnBurst(zenith.x, zenith.y - 20 * zenith.scale, 8, 22);
+      sfx('playJump');
+      return;
+    }
+
+    let vx = 0;
+    let vy = 0;
+    if (pointerSamples.length >= 2) {
+      const a = pointerSamples[0];
+      const b = pointerSamples[pointerSamples.length - 1];
+      const dt = Math.max(16, b.t - a.t);
+      vx = ((b.x - a.x) / dt) * 16;
+      vy = ((b.y - a.y) / dt) * 16;
+    }
+    zenith.vx = Math.max(-18, Math.min(18, vx));
+    zenith.vy = Math.max(-18, Math.min(16, vy));
+    zenith.facing = zenith.vx >= 0 ? 1 : -1;
+    zenith.doubleJumpReady = true;
+    zenith.flipping = Math.hypot(zenith.vx, zenith.vy) > 9.5;
+    zenith.spin = 0;
+    if (Math.hypot(zenith.vx, zenith.vy) > 10) {
+      say('wheee!', 1100);
+      sfx('playJump');
+    }
+  };
+  window.addEventListener('pointerup', releaseDrag);
+  window.addEventListener('pointercancel', releaseDrag);
+
+  // Click anywhere in open space to make Zenith leap there (unless dragging Zenith himself)
   document.addEventListener('click', (e) => {
-    if (e.target.closest('a, button, .zk-modal, .zk-drawer, .zk-step, .zk-pedestal, .zk-checkpoint, #touchControls, #gameHud')) return;
-    if (!zenith.active) return;
+    if (e.target.closest('a, button, .zk-modal, .zk-drawer, .zk-step, .zk-pedestal, .zk-hero__rail, #touchControls')) return;
+    if (!zenith.active || isNearZenith(e.clientX, e.clientY)) return;
     markInteracted();
     jumpTo(e.clientX, e.clientY, false);
   });
 
-  // Clicking a staircase milestone or work pedestal makes Zenith jump right onto it!
+  // Clicking staircase steps, hero rails, or work pedestals makes Zenith leap directly onto them
   document.addEventListener('click', (e) => {
-    const platTarget = e.target.closest('.zk-step, .zk-pedestal');
+    const platTarget = e.target.closest('.zk-step, .zk-pedestal, .zk-hero__rail');
     if (!platTarget || !zenith.active) return;
     markInteracted();
     collectGeometry();
     const r = platTarget.getBoundingClientRect();
-    jumpTo(r.left + r.width * 0.5, r.top, false, platTarget);
+    const ty = platTarget.classList.contains('zk-hero__rail') ? r.bottom - 1 : r.top;
+    jumpTo(r.left + r.width * 0.5, ty, false, platTarget);
   });
 
-  // Hovering hero CTAs or contact nodes invites Zenith over
   document.querySelectorAll('.zk-link-line, .zk-cnode').forEach((el) => {
     el.addEventListener('mouseenter', () => {
-      if (!zenith.active) return;
+      if (!zenith.active || zenith.dragging) return;
       markInteracted();
       collectGeometry();
       const r = el.getBoundingClientRect();
@@ -522,29 +656,21 @@
     });
   });
 
-  // Hovering a nav item makes Zenith shimmy/leap to hang from its bottom
   document.querySelectorAll('.zk-nav__brand, .zk-nav__link, #soundToggle, .zk-theme-btn').forEach((el) => {
     el.addEventListener('mouseenter', () => {
-      if (!zenith.active) return;
+      if (!zenith.active || zenith.dragging) return;
       markInteracted();
       collectGeometry();
-      const hook = navHooks.find((h) => h.el === el);
+      const hook = navHooks.find((hk) => hk.el === el);
       if (hook) jumpToNavHook(hook, false);
     });
   });
 
-  window.addEventListener('pointermove', (e) => {
-    zenith.mouseX = e.clientX;
-    zenith.mouseY = e.clientY;
-  }, { passive: true });
-
-  // Scroll-reactive physics: keep Zenith anchored to scrolling platforms,
-  // or drop/leap cleanly into the newly scrolled viewport!
   window.addEventListener('scroll', () => {
     const dy = window.scrollY - lastScrollY;
     lastScrollY = window.scrollY;
 
-    if (zenith.active && !zenith.hanging && !zenith.swing && zenith.grounded) {
+    if (zenith.active && !zenith.hanging && !zenith.swing && !zenith.dragging && zenith.grounded) {
       zenith.y -= dy;
       if (zenith.y < navBarBottom + 12 || zenith.y > h - 10) {
         zenith.grounded = false;
@@ -557,7 +683,7 @@
     collectGeometry();
   }, { passive: true });
 
-  // Shared Input Helpers (Keyboard + Touch D-pad)
+  // Input helpers (Keyboard + Touch D-pad)
   const keys = { left: false, right: false, down: false };
 
   const triggerLeftPress = () => {
@@ -565,7 +691,14 @@
     if (zenith.hanging && zenith.hungHook) {
       const curIdx = navHooks.indexOf(zenith.hungHook);
       if (curIdx > 0) jumpToNavHook(navHooks[curIdx - 1], false);
-    } else if (!zenith.swing) {
+    } else if (!zenith.swing && !zenith.dragging) {
+      const now = performance.now();
+      if (!keys.left && now - zenith.lastLeftTap < 240) {
+        triggerDash(-1);
+        zenith.lastLeftTap = 0;
+      } else if (!keys.left) {
+        zenith.lastLeftTap = now;
+      }
       keys.left = true;
     }
   };
@@ -575,16 +708,23 @@
     if (zenith.hanging && zenith.hungHook) {
       const curIdx = navHooks.indexOf(zenith.hungHook);
       if (curIdx >= 0 && curIdx < navHooks.length - 1) jumpToNavHook(navHooks[curIdx + 1], false);
-    } else if (!zenith.swing) {
+    } else if (!zenith.swing && !zenith.dragging) {
+      const now = performance.now();
+      if (!keys.right && now - zenith.lastRightTap < 240) {
+        triggerDash(1);
+        zenith.lastRightTap = 0;
+      } else if (!keys.right) {
+        zenith.lastRightTap = now;
+      }
       keys.right = true;
     }
   };
 
   const triggerJump = () => {
+    if (zenith.dragging) return;
     if (zenith.hanging) {
       if (zenith.pullUp <= 1) {
         zenith.pullUpVel = 2.6;
-        say('pull-up!', 900);
         sfx('playBlip', 2);
       }
       return;
@@ -593,10 +733,23 @@
       zenith.vy = JUMP_VY;
       zenith.grounded = false;
       zenith.coyoteFrames = 0;
-      zenith.squash = 1.26;
+      zenith.doubleJumpReady = true;
+      zenith.squash = 1.28;
       zenith.flipping = false;
-      spawnDust(zenith.x, zenith.y, 7);
+      spawnDust(zenith.x, zenith.y, 8);
+      pulseField(zenith.x, zenith.y, 0.55);
       sfx('playJump');
+    } else if (zenith.doubleJumpReady) {
+      // Mid-air Double Jump + Somersault
+      zenith.doubleJumpReady = false;
+      zenith.vy = JUMP_VY * 0.94;
+      zenith.squash = 1.3;
+      zenith.flipping = true;
+      zenith.spin = 0;
+      burstRings.push({ x: zenith.x, y: zenith.y - 6, r: 4, maxR: 28 * zenith.scale * 0.65, life: 1 });
+      spawnDust(zenith.x, zenith.y, 6);
+      pulseField(zenith.x, zenith.y, 0.75);
+      sfx('playOrb');
     }
   };
 
@@ -614,8 +767,8 @@
       const nowTap = performance.now();
       if (!keys.down) {
         if (nowTap - zenith.lastDownTap < 320) {
-          // Double-tap Down/S drops cleanly through current row to the row below
           zenith.pushUp = false;
+          zenith.sitting = false;
           zenith.grounded = false;
           zenith.dropThroughY = zenith.y + 18;
           zenith.targetEl = null;
@@ -626,6 +779,7 @@
           zenith.lastDownTap = nowTap;
           keys.down = true;
           zenith.pushUp = true;
+          zenith.sitting = false;
           zenith.pushUpPhase = 0;
           zenith.vx = 0;
         }
@@ -658,6 +812,8 @@
       if (!document.querySelector('.zk-modal.is-open')) e.preventDefault();
       markInteracted();
       triggerJump();
+    } else if (k === 'Shift') {
+      triggerDash(zenith.facing || 1);
     } else if (k === 'Enter' && zenith.hanging && zenith.hungHook && zenith.hungHook.el) {
       e.preventDefault();
       zenith.hungHook.el.click();
@@ -674,10 +830,11 @@
   window.addEventListener('blur', () => {
     keys.left = false;
     keys.right = false;
+    zenith.dragging = false;
+    document.body.style.cursor = '';
     triggerDownRelease();
   });
 
-  // Touch D-Pad Controls (#touchControls: #tcLeft, #tcRight, #tcJump, #tcDown)
   const bindTouchControls = () => {
     const bindHoldBtn = (id, onPress, onRelease) => {
       const btn = document.getElementById(id);
@@ -720,22 +877,89 @@
   const getMuted = () => (isLight() ? 'rgba(9,9,11,0.35)' : 'rgba(250,250,250,0.35)');
   const getRule = () => (isLight() ? 'rgba(9,9,11,0.28)' : 'rgba(250,250,250,0.28)');
 
+  const drawTrampoline = (ink, rule) => {
+    if (!trampZone) return;
+    const { left, right, y } = trampZone;
+    const midX = (left + right) * 0.5;
+    const ctrlY = y + trampSag;
+
+    ctx.save();
+    // End anchor ticks
+    ctx.strokeStyle = rule;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(left, y - 5);
+    ctx.lineTo(left, y + 5);
+    ctx.moveTo(right, y - 5);
+    ctx.lineTo(right, y + 5);
+    ctx.stroke();
+
+    // Elastic catenary cable
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.quadraticCurveTo(midX, ctrlY, right, y);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const getSparkPos = (s, now) => {
+    const r = s.el.getBoundingClientRect();
+    if (r.width <= 0 || r.bottom < 0 || r.top > h) return null;
+    const bob = Math.sin(now * 0.003 + s.phase) * 5;
+    return {
+      x: r.left + r.width * s.offsetX,
+      y: r.top + s.offsetY + bob
+    };
+  };
+
+  const drawSparks = (ink, now) => {
+    sparks.forEach((s) => {
+      if (s.collected) return;
+      const pos = getSparkPos(s, now);
+      if (!pos) return;
+      const rot = now * 0.0014 + s.phase;
+
+      ctx.save();
+      ctx.translate(pos.x, pos.y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.35;
+      ctx.beginPath();
+      const R = 7.5;
+      const r = 2.4;
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? R : r;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    });
+  };
+
   const drawThoughtBubble = (ink, bg, rule) => {
     const now = performance.now();
-    const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
-    const activeBubble = now < zenith.bubbleUntil && (isManualMode() || now < zenith.hurtUntil || zenith.bubbleText);
+    const inInitial = (now - zenith.startedAt) < INITIAL_WAIT_MS;
+    const activeBubble = now < zenith.bubbleUntil && (isManualMode() || now < zenith.hurtUntil || now < zenith.happyUntil || zenith.bubbleText);
 
     let text = null;
-    if (activeBubble) text = zenith.bubbleText;
-    else if (zenith.hanging && zenith.hungHook) {
+    if (zenith.dragging) {
+      text = 'fling me anywhere';
+    } else if (activeBubble) {
+      text = zenith.bubbleText;
+    } else if (zenith.hanging && zenith.hungHook) {
       const label = (zenith.hungHook.el.id === 'themeToggle'
         ? 'theme'
         : zenith.hungHook.el.id === 'soundToggle'
           ? 'sound'
           : (zenith.hungHook.el.textContent || 'Zenith')).trim();
-      text = `enter: ${label.toLowerCase()} · ↓ drop`;
-    } else if (!zenith.hasInteractedOnce && inInitial5s) {
-      text = 'play with me · ← ↑ →';
+      text = `enter: ${label.toLowerCase()} · down to drop`;
+    } else if (!zenith.hasInteractedOnce && inInitial) {
+      text = w <= 820 ? 'tap anywhere or use D-pad' : 'drag me or use arrow keys';
     }
 
     if (!text) return;
@@ -745,8 +969,14 @@
     const padX = 10;
     const bw = ctx.measureText(text).width + padX * 2;
     const bh = 24;
+    const showBelow = zenith.hanging || zenith.y < 145;
+    const headTopOffset = showBelow ? 22 : -52 * zenith.scale - 26;
     const bx = Math.max(10, Math.min(w - bw - 10, zenith.x - bw / 2));
-    const by = zenith.hanging ? zenith.y + 58 : Math.max(74, zenith.y - 78);
+    const by = zenith.hanging
+      ? zenith.y + 54 * zenith.scale
+      : showBelow
+        ? zenith.y + 18
+        : Math.max(76, zenith.y + headTopOffset);
 
     ctx.fillStyle = bg;
     ctx.strokeStyle = rule;
@@ -757,7 +987,7 @@
     ctx.fill();
     ctx.stroke();
 
-    if (!zenith.hanging) {
+    if (!showBelow) {
       ctx.beginPath();
       ctx.arc(zenith.x, by + bh + 5, 2.2, 0, Math.PI * 2);
       ctx.fill();
@@ -775,11 +1005,119 @@
     ctx.restore();
   };
 
+  // Eyes rendered cleanly in the figure's local unscaled coordinate frame
+  const drawFace = (headX, headY, facingDir, isHang) => {
+    const now = performance.now();
+    const isHurt = now < zenith.hurtUntil;
+    const isHappy = now < zenith.happyUntil;
+    const isExcited = zenith.dragging || zenith.flipping || Math.abs(zenith.vy) > 9 || zenith.dashTimer > 0;
+    const blinking = zenith.blinkFrames > 0;
+
+    let gx = 0;
+    let gy = 0;
+    if (zenith.mouseX > 0) {
+      const dx = (zenith.mouseX - zenith.x) * facingDir;
+      const dy = zenith.mouseY - (zenith.y + (isHang ? 14 : -40) * zenith.scale);
+      const d = Math.hypot(dx, dy) || 1;
+      gx = Math.max(-1.2, Math.min(1.2, (dx / d) * 1.15));
+      gy = Math.max(-1.0, Math.min(1.0, (dy / d) * 0.9));
+    }
+
+    ctx.save();
+    ctx.lineWidth = 1.35;
+    if (isHurt) {
+      // > < squinted wince
+      ctx.beginPath();
+      ctx.moveTo(headX - 2.6, headY - 1.2);
+      ctx.lineTo(headX - 1.1, headY);
+      ctx.lineTo(headX - 2.6, headY + 1.2);
+      ctx.moveTo(headX + 2.6, headY - 1.2);
+      ctx.lineTo(headX + 1.1, headY);
+      ctx.lineTo(headX + 2.6, headY + 1.2);
+      ctx.stroke();
+    } else if (isHappy) {
+      // ^ ^ joyful eyes
+      ctx.beginPath();
+      ctx.moveTo(headX - 2.7, headY + 0.6);
+      ctx.lineTo(headX - 1.5, headY - 0.9);
+      ctx.lineTo(headX - 0.3, headY + 0.6);
+      ctx.moveTo(headX + 0.6, headY + 0.6);
+      ctx.lineTo(headX + 1.8, headY - 0.9);
+      ctx.lineTo(headX + 3.0, headY + 0.6);
+      ctx.stroke();
+    } else if (blinking) {
+      ctx.beginPath();
+      ctx.moveTo(headX - 2.6, headY);
+      ctx.lineTo(headX - 0.8, headY);
+      ctx.moveTo(headX + 0.8, headY);
+      ctx.lineTo(headX + 2.6, headY);
+      ctx.stroke();
+    } else {
+      const r = isExcited ? 1.2 : 0.95;
+      ctx.beginPath();
+      ctx.arc(headX - 1.6 + gx, headY + gy, r, 0, Math.PI * 2);
+      ctx.arc(headX + 1.7 + gx, headY + gy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  const updateScarf = (anchorX, anchorY) => {
+    const s = zenith.scale;
+    const segLen = 5.2 * s;
+    scarf[0].x = anchorX;
+    scarf[0].y = anchorY;
+
+    for (let i = 1; i < scarf.length; i++) {
+      const pt = scarf[i];
+      const vx = (pt.x - pt.ox) * 0.86;
+      const vy = (pt.y - pt.oy) * 0.86;
+      pt.ox = pt.x;
+      pt.oy = pt.y;
+      const breeze = Math.sin(performance.now() * 0.004 + i * 0.9) * 0.16 - zenith.facing * 0.25;
+      pt.x += vx + breeze;
+      pt.y += vy + 0.22;
+    }
+
+    for (let iter = 0; iter < 3; iter++) {
+      scarf[0].x = anchorX;
+      scarf[0].y = anchorY;
+      for (let i = 1; i < scarf.length; i++) {
+        const a = scarf[i - 1];
+        const b = scarf[i];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const diff = (d - segLen) / d;
+        b.x -= dx * diff;
+        b.y -= dy * diff;
+      }
+    }
+  };
+
+  const drawScarf = (ink) => {
+    ctx.save();
+    ctx.strokeStyle = ink;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(1.8, 2.0 * zenith.scale * 0.72);
+    ctx.beginPath();
+    ctx.moveTo(scarf[0].x, scarf[0].y);
+    for (let i = 1; i < scarf.length; i++) {
+      ctx.lineTo(scarf[i].x, scarf[i].y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  };
+
   const drawHangingPose = (ink) => {
+    const s = zenith.scale;
     ctx.save();
     ctx.translate(zenith.x, zenith.y);
+    ctx.scale(s, s);
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.1;
+    ctx.fillStyle = ink;
+    ctx.lineWidth = 2.0;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
@@ -792,7 +1130,8 @@
     const reachR = isMoving ? Math.max(0, -Math.sin(zenith.runCycle)) * 5 : 0;
 
     const shoulderY = 17 - pull;
-    const headY = 12 - pull;
+    const headY = 11.5 - pull;
+    const headX = sway * 0.25;
     const hipX = sway * 0.65;
     const hipY = 33 - pull;
 
@@ -806,8 +1145,9 @@
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(sway * 0.25, headY, 4.6, 0, Math.PI * 2);
+    ctx.arc(headX, headY, 5.2, 0, Math.PI * 2);
     ctx.stroke();
+    drawFace(headX, headY, 1, true);
 
     ctx.beginPath();
     ctx.moveTo(sway * 0.3, shoulderY + 1);
@@ -823,16 +1163,20 @@
     ctx.lineTo(hipX + 2 + legTrail * 0.5, 42 - pull * 0.8);
     ctx.lineTo(hipX + 3 + legTrail * 0.95, 52 - pull * 0.6);
     ctx.stroke();
-
     ctx.restore();
+
+    updateScarf(zenith.x + headX * s, zenith.y + (shoulderY + 1) * s);
+    drawScarf(ink);
   };
 
   const drawPushUpPose = (ink) => {
+    const s = zenith.scale;
     ctx.save();
     ctx.translate(zenith.x, zenith.y);
-    ctx.scale(zenith.facing, 1);
+    ctx.scale(zenith.facing * s, s);
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.1;
+    ctx.fillStyle = ink;
+    ctx.lineWidth = 2.0;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
@@ -854,8 +1198,9 @@
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(shoulderX + 6, shoulderY - 2, 4.4, 0, Math.PI * 2);
+    ctx.arc(shoulderX + 6.2, shoulderY - 2.2, 5.0, 0, Math.PI * 2);
     ctx.stroke();
+    drawFace(shoulderX + 6.2, shoulderY - 2.2, zenith.facing, false);
 
     const elbowX = shoulderX - 3 - dip * 4;
     const elbowY = (shoulderY + handY) * 0.5 - 1;
@@ -864,36 +1209,30 @@
     ctx.lineTo(elbowX, elbowY);
     ctx.lineTo(handX, handY);
     ctx.stroke();
-
     ctx.restore();
+
+    updateScarf(zenith.x + zenith.facing * shoulderX * s, zenith.y + shoulderY * s);
+    drawScarf(ink);
   };
 
-  const drawStickFigure = (ink) => {
-    if (zenith.hanging || (zenith.swing && zenith.swing.fromNav)) {
-      drawHangingPose(ink);
-      return;
-    }
-    if (zenith.pushUp && zenith.grounded) {
-      drawPushUpPose(ink);
-      return;
-    }
-
+  const drawStickFigureAt = (ink, x, y, facing, scale, flipAngle, alpha = 1) => {
     ctx.save();
-    ctx.translate(zenith.x, zenith.y);
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
 
-    const sx = 1 / Math.sqrt(zenith.squash);
-    const sy = zenith.squash;
-    ctx.scale(zenith.facing * sx, sy);
+    const sx = scale / Math.sqrt(zenith.squash);
+    const sy = scale * zenith.squash;
+    ctx.scale(facing * sx, sy);
 
-    if (zenith.flipping && !zenith.grounded) {
+    if (flipAngle !== 0) {
       ctx.translate(0, -22);
-      ctx.rotate(zenith.spin);
+      ctx.rotate(flipAngle);
       ctx.translate(0, 22);
     }
 
     ctx.strokeStyle = ink;
     ctx.fillStyle = ink;
-    ctx.lineWidth = 2.1;
+    ctx.lineWidth = 2.0;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
@@ -901,18 +1240,59 @@
     const isMoving = zenith.grounded && speed > 0.25;
     const t = zenith.runCycle;
     const isHurt = performance.now() < zenith.hurtUntil;
+    const breath = !isMoving && zenith.grounded ? Math.sin(performance.now() * 0.0035) * 0.8 : 0;
 
-    const bob = isMoving ? Math.abs(Math.sin(t)) * 2.4 : (isHurt ? 3.5 : 0);
-    const lean = zenith.grounded ? Math.min(0.24, speed * 0.045) : 0.14;
+    if (zenith.sitting && zenith.grounded) {
+      // Relaxed seated pose dangling feet
+      const hipY = -10;
+      const shoulderY = -26 + breath;
+      const headY = -33.5 + breath;
+      ctx.beginPath();
+      ctx.arc(1, headY, 5.2, 0, Math.PI * 2);
+      ctx.stroke();
+      if (alpha > 0.9) drawFace(1, headY, facing, false);
+
+      ctx.beginPath();
+      ctx.moveTo(-2, hipY);
+      ctx.lineTo(0, shoulderY);
+      ctx.stroke();
+
+      const kick = Math.sin(performance.now() * 0.005);
+      ctx.beginPath();
+      ctx.moveTo(-2, hipY);
+      ctx.lineTo(8, hipY + 1);
+      ctx.lineTo(9 + kick * 2.5, 0);
+      ctx.moveTo(-2, hipY);
+      ctx.lineTo(6, hipY + 2);
+      ctx.lineTo(6 - kick * 2.5, 0);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, shoulderY + 2);
+      ctx.lineTo(-5, -15);
+      ctx.lineTo(-4, 0);
+      ctx.moveTo(0, shoulderY + 2);
+      ctx.lineTo(5, -16);
+      ctx.lineTo(7, -6);
+      ctx.stroke();
+      ctx.restore();
+      return { collarX: x, collarY: y + shoulderY * scale };
+    }
+
+    const bob = isMoving ? Math.abs(Math.sin(t)) * 2.4 : (isHurt ? 3.5 : breath);
+    const lean = zenith.dragging
+      ? Math.max(-0.28, Math.min(0.28, -zenith.vx * 0.03))
+      : (zenith.grounded ? Math.min(0.24, speed * 0.045) : 0.14);
     const hipY = -20 + bob;
     const shoulderY = -36 + bob;
     const shoulderX = Math.sin(lean) * 14;
-    const headX = shoulderX + 1.5;
-    const headY = shoulderY - 7;
+    const headX = shoulderX + 1.4;
+    const headY = shoulderY - 7.5;
 
     ctx.beginPath();
-    ctx.arc(headX, headY, 4.8, 0, Math.PI * 2);
+    ctx.arc(headX, headY, 5.3, 0, Math.PI * 2);
     ctx.stroke();
+    if (alpha > 0.9) drawFace(headX, headY, facing, false);
 
     ctx.beginPath();
     ctx.moveTo(0, hipY);
@@ -920,6 +1300,19 @@
     ctx.stroke();
 
     const drawLeg = (phase) => {
+      if (zenith.dragging) {
+        const dangle = Math.sin(performance.now() * 0.012 + phase) * 0.45 - zenith.vx * 0.04;
+        const kx = Math.sin(dangle) * 10.5;
+        const ky = hipY + Math.cos(dangle) * 10.5;
+        const fx = kx + Math.sin(dangle * 1.3) * 10.5;
+        const fy = ky + Math.cos(dangle * 1.3) * 10.5;
+        ctx.beginPath();
+        ctx.moveTo(0, hipY);
+        ctx.lineTo(kx, ky);
+        ctx.lineTo(fx, fy);
+        ctx.stroke();
+        return;
+      }
       if (!zenith.grounded) {
         const thigh = phase > 0 ? 0.65 : -0.4;
         const knee = phase > 0 ? 1.1 : 0.55;
@@ -935,7 +1328,7 @@
         return;
       }
       if (!isMoving) {
-        const stance = phase > 0 ? 0.14 : -0.14;
+        const stance = phase > 0 ? 0.15 : -0.15;
         const kx = Math.sin(stance) * 10;
         const ky = hipY + 10;
         ctx.beginPath();
@@ -962,7 +1355,22 @@
     };
 
     const drawArm = (phase) => {
-      const swing = isMoving ? Math.sin(t + phase) * 0.65 : (!zenith.grounded ? -0.95 : 0.14 * (phase > 0 ? 1 : -1));
+      if (zenith.waving && phase === 0 && !isMoving && zenith.grounded) {
+        const wave = Math.sin(performance.now() * 0.015) * 0.45 - 2.35;
+        const ex = shoulderX + Math.sin(wave) * 8.5;
+        const ey = shoulderY + 1 + Math.cos(wave) * 8.5;
+        const hx = ex + Math.sin(wave - 0.35) * 8.5;
+        const hy = ey + Math.cos(wave - 0.35) * 8.5;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX, shoulderY + 1);
+        ctx.lineTo(ex, ey);
+        ctx.lineTo(hx, hy);
+        ctx.stroke();
+        return;
+      }
+      const swing = isMoving
+        ? Math.sin(t + phase) * 0.65
+        : (!zenith.grounded ? -0.95 : 0.16 * (phase > 0 ? 1 : -1));
       const elbowBend = isMoving ? -0.45 : -0.25;
       const ex = shoulderX + Math.sin(swing) * 8.5;
       const ey = shoulderY + 1 + Math.cos(swing) * 8.5;
@@ -981,14 +1389,40 @@
     drawArm(Math.PI);
 
     ctx.restore();
+    return {
+      collarX: x + facing * shoulderX * sx,
+      collarY: y + (shoulderY + 1) * sy
+    };
   };
 
-  const updateDust = () => {
+  const drawStickFigure = (ink) => {
+    if (zenith.hanging || (zenith.swing && zenith.swing.fromNav)) {
+      drawHangingPose(ink);
+      return;
+    }
+    if (zenith.pushUp && zenith.grounded) {
+      drawPushUpPose(ink);
+      return;
+    }
+    const anchor = drawStickFigureAt(
+      ink,
+      zenith.x,
+      zenith.y,
+      zenith.facing,
+      zenith.scale,
+      zenith.flipping && !zenith.grounded ? zenith.spin : 0,
+      1
+    );
+    updateScarf(anchor.collarX, anchor.collarY);
+    drawScarf(ink);
+  };
+
+  const updateDustAndTrails = () => {
     for (let i = dust.length - 1; i >= 0; i--) {
       const d = dust[i];
       d.x += d.vx;
       d.y += d.vy;
-      d.life -= 0.05;
+      d.life -= 0.048;
       if (d.life <= 0) dust.splice(i, 1);
     }
     for (let i = burstRings.length - 1; i >= 0; i--) {
@@ -996,6 +1430,10 @@
       r.r += (r.maxR - r.r) * 0.18;
       r.life -= 0.055;
       if (r.life <= 0) burstRings.splice(i, 1);
+    }
+    for (let i = afterimages.length - 1; i >= 0; i--) {
+      afterimages[i].life -= 0.042;
+      if (afterimages[i].life <= 0) afterimages.splice(i, 1);
     }
   };
 
@@ -1030,11 +1468,71 @@
     ctx.restore();
   };
 
+  const checkSparkCollection = (now) => {
+    if (!zenith.active || !sparks.length) return;
+    const hitR = 26 * zenith.scale * 0.65;
+    const cx = zenith.x;
+    const cy = zenith.hanging ? zenith.y + 22 * zenith.scale : zenith.y - 24 * zenith.scale;
+
+    let touched = false;
+    sparks.forEach((s) => {
+      if (s.collected) return;
+      const pos = getSparkPos(s, now);
+      if (!pos) return;
+      if (Math.hypot(pos.x - cx, pos.y - cy) <= hitR) {
+        s.collected = true;
+        collectedSparksCount++;
+        touched = true;
+        spawnBurst(pos.x, pos.y, 12, 34);
+        pulseField(pos.x, pos.y, 1.05);
+        sfx('playOrb');
+        zenith.happyUntil = now + 1100;
+        if (collectedSparksCount === sparks.length) {
+          say('all sparks cleared!', 2000);
+          sfx('playCheckpoint');
+          setTimeout(() => {
+            sparks.forEach((sp) => { sp.collected = false; });
+            collectedSparksCount = 0;
+            syncDatumSparks();
+          }, 2600);
+        } else {
+          say(`spark ${collectedSparksCount}/${sparks.length}`, 1000);
+        }
+      }
+    });
+    if (touched) syncDatumSparks();
+  };
+
   const update = () => {
     if (!zenith.active) return;
-    updateDust();
+    updateDustAndTrails();
 
     const now = performance.now();
+
+    // Smoothly interpolate dynamic scale (Hero 1.78x vs lower sections 1.32x)
+    const desiredScale = getDesiredScale();
+    zenith.scale += (desiredScale - zenith.scale) * 0.12;
+
+    // Natural eye blink clock
+    if (zenith.blinkFrames > 0) {
+      zenith.blinkFrames--;
+    } else if (zenith.nextBlinkAt <= 0) {
+      zenith.blinkFrames = 7;
+      zenith.nextBlinkAt = 160 + Math.random() * 160;
+    } else {
+      zenith.nextBlinkAt--;
+    }
+
+    // Damped spring trampoline recovery
+    trampVel += -trampSag * 0.28;
+    trampVel *= 0.78;
+    trampSag += trampVel;
+
+    if (zenith.dashCooldown > 0) zenith.dashCooldown--;
+    if (zenith.dashTimer > 0) {
+      zenith.dashTimer--;
+      if (zenith.dashTimer % 2 === 0) pushAfterimage();
+    }
 
     if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0) {
       const ts = zenith.themeSwap;
@@ -1043,6 +1541,7 @@
         ts.swapped = true;
         ts.btnEl.style.opacity = '';
         ts.onSwap();
+        zenith.happyUntil = now + 1400;
         say(ts.nextTheme === 'light' ? 'lights on!' : 'lights off!', 1300);
         sfx('playCheckpoint');
       }
@@ -1052,8 +1551,14 @@
       }
     }
 
+    if (zenith.dragging) {
+      checkSparkCollection(now);
+      if (typeof window.zkFieldZenith === 'function') window.zkFieldZenith(zenith.x, zenith.y);
+      return;
+    }
+
     const manual = isManualMode();
-    const inInitial5s = (now - zenith.startedAt) < INITIAL_WAIT_MS;
+    const inInitial = (now - zenith.startedAt) < INITIAL_WAIT_MS;
     if (zenith.dropCooldown > 0) zenith.dropCooldown--;
 
     if (zenith.swing) {
@@ -1083,6 +1588,7 @@
         zenith.vx = 0;
         zenith.idleFrames = 0;
         zenith.hangSway = 0;
+        zenith.doubleJumpReady = true;
         if (zenith.themeSwap && zenith.themeSwap.hook === s.hook && zenith.themeSwap.startSwapAt === 0) {
           zenith.themeSwap.startSwapAt = now;
           zenith.themeSwap.btnEl.style.opacity = '0';
@@ -1090,7 +1596,8 @@
           sfx('playBlip', 2);
         }
       }
-      checkWorldInteractions();
+      checkSparkCollection(now);
+      if (typeof window.zkFieldZenith === 'function') window.zkFieldZenith(zenith.x, zenith.y);
       return;
     }
 
@@ -1108,12 +1615,12 @@
       }
 
       zenith.idleFrames++;
-      if (!inInitial5s && !manual && zenith.idleFrames > zenith.nextHopAt) {
+      if (!inInitial && !manual && zenith.idleFrames > zenith.nextHopAt) {
         zenith.idleFrames = 0;
         zenith.nextHopAt = 120 + Math.random() * 90;
         pickRandomAutoMove();
       }
-      checkWorldInteractions();
+      checkSparkCollection(now);
       return;
     }
 
@@ -1123,46 +1630,56 @@
       zenith.pushUpPhase += 0.12;
       if (Math.floor(prevPhase / (Math.PI * 2)) < Math.floor(zenith.pushUpPhase / (Math.PI * 2))) {
         zenith.pushUpReps++;
+        zenith.happyUntil = now + 700;
         say(`push-up x${zenith.pushUpReps}`, 900);
         sfx('playBlip', zenith.pushUpReps);
       }
-      checkWorldInteractions();
       return;
     }
 
-    if (keys.left && !keys.right) {
-      zenith.autoWalkTarget = null;
-      zenith.autoGravity = false;
-      zenith.vx += (-3.6 - zenith.vx) * 0.22;
-      zenith.facing = -1;
-    } else if (keys.right && !keys.left) {
-      zenith.autoWalkTarget = null;
-      zenith.autoGravity = false;
-      zenith.vx += (3.6 - zenith.vx) * 0.22;
-      zenith.facing = 1;
-    } else if (!manual && zenith.grounded && zenith.autoWalkTarget !== null) {
-      const dist = zenith.autoWalkTarget - zenith.x;
-      if (Math.abs(dist) < 4) {
+    if (zenith.dashTimer === 0) {
+      if (keys.left && !keys.right) {
         zenith.autoWalkTarget = null;
-        zenith.vx = 0;
-      } else {
-        zenith.facing = dist > 0 ? 1 : -1;
-        zenith.vx += (zenith.facing * 1.9 - zenith.vx) * 0.16;
+        zenith.autoGravity = false;
+        zenith.sitting = false;
+        zenith.vx += (-4.1 - zenith.vx) * 0.24;
+        zenith.facing = -1;
+      } else if (keys.right && !keys.left) {
+        zenith.autoWalkTarget = null;
+        zenith.autoGravity = false;
+        zenith.sitting = false;
+        zenith.vx += (4.1 - zenith.vx) * 0.24;
+        zenith.facing = 1;
+      } else if (!manual && zenith.grounded && zenith.autoWalkTarget !== null) {
+        const dist = zenith.autoWalkTarget - zenith.x;
+        if (Math.abs(dist) < 4) {
+          zenith.autoWalkTarget = null;
+          zenith.vx = 0;
+        } else {
+          zenith.sitting = false;
+          zenith.facing = dist > 0 ? 1 : -1;
+          zenith.vx += (zenith.facing * 2.1 - zenith.vx) * 0.16;
+        }
+      } else if (zenith.grounded) {
+        zenith.vx *= 0.78;
+        if (Math.abs(zenith.vx) < 0.08) zenith.vx = 0;
       }
-    } else if (zenith.grounded) {
-      zenith.vx *= 0.78;
-      if (Math.abs(zenith.vx) < 0.08) zenith.vx = 0;
     }
 
     if (zenith.grounded) {
       zenith.coyoteFrames = 6;
+      zenith.doubleJumpReady = true;
       zenith.idleFrames++;
       if (!keys.left && !keys.right && zenith.autoWalkTarget === null && zenith.mouseX > 0 && Math.abs(zenith.vx) < 0.2) {
         zenith.facing = zenith.mouseX >= zenith.x ? 1 : -1;
       }
-      if (!inInitial5s && !manual && zenith.autoWalkTarget === null && zenith.idleFrames > zenith.nextHopAt) {
+      if (!zenith.sitting && !zenith.waving && Math.abs(zenith.vx) < 0.15 && zenith.idleFrames > 140) {
+        zenith.sitting = true;
+      }
+      if (!inInitial && !manual && zenith.autoWalkTarget === null && zenith.idleFrames > zenith.nextHopAt) {
         zenith.idleFrames = 0;
-        zenith.nextHopAt = 120 + Math.random() * 90;
+        zenith.nextHopAt = 135 + Math.random() * 95;
+        zenith.sitting = false;
         pickRandomAutoMove();
       }
     } else if (zenith.coyoteFrames > 0) {
@@ -1173,14 +1690,34 @@
     zenith.x += zenith.vx;
     zenith.y += zenith.vy;
     if (!zenith.grounded) {
-      zenith.vy += zenith.autoGravity ? 0.32 : GRAVITY;
+      if (zenith.dashTimer === 0) zenith.vy += zenith.autoGravity ? 0.32 : GRAVITY;
       if (zenith.flipping) zenith.spin += 0.26;
+      if (Math.hypot(zenith.vx, zenith.vy) > 12.5 && Math.random() < 0.45) pushAfterimage();
     }
 
+    // Check interactive Hero Trampoline catenary hit
+    if (trampZone && zenith.vy > 0 && zenith.x >= trampZone.left && zenith.x <= trampZone.right && prevY <= trampZone.y + 8 && zenith.y >= trampZone.y) {
+      zenith.y = trampZone.y;
+      zenith.vy = TRAMP_VY;
+      zenith.grounded = false;
+      zenith.doubleJumpReady = true;
+      zenith.flipping = true;
+      zenith.spin = 0;
+      zenith.squash = 1.38;
+      trampSag = 24;
+      trampVel = 4;
+      zenith.happyUntil = now + 1100;
+      spawnBurst(zenith.x, trampZone.y, 10, 30);
+      pulseField(zenith.x, trampZone.y, 1.5);
+      sfx('playJump');
+      sfx('playOrb');
+    }
+
+    // Grab navbar hooks from below on upward jump/fling
     if (!zenith.grounded && zenith.vy < 0 && zenith.dropCooldown === 0 && !zenith.targetEl) {
-      const headY = zenith.y - 44;
+      const headY = zenith.y - 44 * zenith.scale;
       for (const hk of navHooks) {
-        if (zenith.x >= hk.left - 8 && zenith.x <= hk.right + 8 && headY <= hk.grabY + 4 && zenith.y >= hk.grabY) {
+        if (zenith.x >= hk.left - 10 && zenith.x <= hk.right + 10 && headY <= hk.grabY + 6 && zenith.y >= hk.grabY) {
           if (currentLandedEl) notifyLanded(null);
           zenith.hanging = true;
           zenith.hungHook = hk;
@@ -1190,6 +1727,7 @@
           zenith.vx = 0;
           zenith.flipping = false;
           zenith.idleFrames = 0;
+          zenith.doubleJumpReady = true;
           sfx('playBlip', 1);
           break;
         }
@@ -1201,7 +1739,7 @@
       for (const p of platforms) {
         if (zenith.targetEl && p.el !== zenith.targetEl && p.el !== null) continue;
         if (!zenith.targetEl && zenith.dropThroughY > 0 && p.top < zenith.dropThroughY) continue;
-        if (zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && prevY <= p.top + 8 && zenith.y >= p.top) {
+        if (zenith.x >= p.left - 8 && zenith.x <= p.right + 8 && prevY <= p.top + 10 && zenith.y >= p.top) {
           const wasTargeted = zenith.targetEl === p.el && p.el !== null;
           zenith.targetEl = null;
           zenith.dropThroughY = -1;
@@ -1210,13 +1748,15 @@
           if (!zenith.grounded && impactVy > 2.5) {
             if (manual && !wasTargeted && impactVy >= HURT_VY_THRESHOLD) {
               zenith.squash = 0.56;
-              zenith.hurtUntil = now + 2200;
+              zenith.hurtUntil = now + 2000;
               spawnDust(zenith.x, zenith.y, 14, 4.5);
-              say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2200);
+              pulseField(zenith.x, zenith.y, 1.4);
+              say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2000);
               sfx('playHurt');
             } else {
               zenith.squash = 0.76;
-              spawnDust(zenith.x, zenith.y, 6);
+              spawnDust(zenith.x, zenith.y, 7);
+              pulseField(zenith.x, zenith.y, Math.min(1.1, impactVy / 12));
               if (!zenith.autoGravity) sfx('playLand', impactVy);
             }
           }
@@ -1228,6 +1768,7 @@
           }
           zenith.grounded = true;
           zenith.flipping = false;
+          zenith.doubleJumpReady = true;
           landed = true;
           notifyLanded(p.el);
           break;
@@ -1236,7 +1777,7 @@
     }
 
     if (!zenith.hanging && !landed && zenith.grounded) {
-      const activePlat = platforms.find((p) => zenith.x >= p.left - 6 && zenith.x <= p.right + 6 && Math.abs(zenith.y - p.top) < 4);
+      const activePlat = platforms.find((p) => zenith.x >= p.left - 8 && zenith.x <= p.right + 8 && Math.abs(zenith.y - p.top) < 4);
       if (!activePlat) {
         zenith.grounded = false;
         notifyLanded(null);
@@ -1245,8 +1786,8 @@
       }
     }
 
-    if (zenith.x < 16) { zenith.x = 16; zenith.vx = Math.max(0, zenith.vx); }
-    if (zenith.x > w - 16) { zenith.x = w - 16; zenith.vx = Math.min(0, zenith.vx); }
+    if (zenith.x < 18) { zenith.x = 18; zenith.vx = Math.abs(zenith.vx) * 0.4; }
+    if (zenith.x > w - 18) { zenith.x = w - 18; zenith.vx = -Math.abs(zenith.vx) * 0.4; }
     if (zenith.y > h - 12) {
       zenith.targetEl = null;
       zenith.dropThroughY = -1;
@@ -1254,31 +1795,46 @@
       zenith.y = h - 12;
       if (!zenith.grounded && manual && impactVy >= HURT_VY_THRESHOLD) {
         zenith.squash = 0.56;
-        zenith.hurtUntil = now + 2200;
+        zenith.hurtUntil = now + 2000;
         spawnDust(zenith.x, zenith.y, 14, 4.5);
-        say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2200);
+        pulseField(zenith.x, zenith.y, 1.3);
+        say(HURT_LINES[Math.floor(Math.random() * HURT_LINES.length)], 2000);
         sfx('playHurt');
       } else if (!zenith.grounded && impactVy > 2.5 && !zenith.autoGravity) {
+        pulseField(zenith.x, zenith.y, Math.min(1.0, impactVy / 14));
         sfx('playLand', impactVy);
       }
       zenith.vy = 0;
       zenith.grounded = true;
       zenith.flipping = false;
+      zenith.doubleJumpReady = true;
       if (currentLandedEl) notifyLanded(null);
-      else syncHud();
     }
 
     zenith.squash += (1 - zenith.squash) * 0.22;
     zenith.runCycle += Math.abs(zenith.vx) * 0.13;
 
-    checkWorldInteractions();
+    checkSparkCollection(now);
+    if (typeof window.zkFieldZenith === 'function') {
+      window.zkFieldZenith(zenith.x, zenith.y);
+    }
   };
 
   const render = () => {
     ctx.clearRect(0, 0, w, h);
     if (zenith.active) {
+      const now = performance.now();
       const muted = getMuted();
       const ink = getInk();
+      const rule = getRule();
+
+      drawTrampoline(ink, rule);
+      drawSparks(ink, now);
+
+      afterimages.forEach((img) => {
+        drawStickFigureAt(ink, img.x, img.y, img.facing, img.scale, img.flip, Math.max(0, img.life * 0.45));
+      });
+
       dust.forEach((d) => {
         ctx.fillStyle = muted;
         ctx.globalAlpha = Math.max(0, d.life);
@@ -1286,6 +1842,7 @@
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
       });
+
       burstRings.forEach((r) => {
         ctx.strokeStyle = ink;
         ctx.lineWidth = 1.2;
@@ -1298,7 +1855,7 @@
 
       if (zenith.themeSwap && zenith.themeSwap.startSwapAt > 0 && !zenith.themeSwap.swapped) {
         const ts = zenith.themeSwap;
-        const t = Math.min(1, (performance.now() - ts.startSwapAt) / 480);
+        const t = Math.min(1, (now - ts.startSwapAt) / 480);
 
         const tossT = Math.min(1, t / 0.65);
         const oldX = ts.btnX - tossT * 26;
@@ -1308,14 +1865,14 @@
         if (t > 0.25) {
           const putT = Math.min(1, (t - 0.25) / 0.75);
           const ease = 1 - Math.pow(1 - putT, 3);
-          const newX = zenith.x + 10 + (ts.btnX - (zenith.x + 10)) * ease;
-          const newY = (zenith.y + 12) + (ts.btnY - (zenith.y + 12)) * ease;
+          const newX = zenith.x + 12 + (ts.btnX - (zenith.x + 12)) * ease;
+          const newY = (zenith.y + 14) + (ts.btnY - (zenith.y + 14)) * ease;
           drawCelestialIcon(ts.nextTheme, newX, newY, 0.7 + ease * 0.3, ease, ink);
         }
       }
 
       drawStickFigure(ink);
-      drawThoughtBubble(ink, getBg(), getRule());
+      drawThoughtBubble(ink, getBg(), rule);
     }
     update();
     requestAnimationFrame(render);
@@ -1323,18 +1880,29 @@
 
   const startZenith = () => {
     resize();
-    if (platforms.length) {
+    // Spawn prominently in the Hero architectural stage right above the upper rail!
+    const upperRail = document.querySelector('.zk-hero__rail--upper');
+    if (upperRail) {
+      const r = upperRail.getBoundingClientRect();
+      zenith.x = r.left + r.width * 0.55;
+      zenith.y = -32;
+      zenith.vy = 2;
+      zenith.vx = -0.6;
+      zenith.facing = -1;
+      zenith.grounded = false;
+      zenith.targetEl = upperRail;
+    } else if (platforms.length) {
       const titlePlat = platforms[0];
-      zenith.x = titlePlat.left + 44;
+      zenith.x = titlePlat.left + titlePlat.right * 0.15;
       zenith.y = -30;
       zenith.vy = 2;
       zenith.vx = 0.8;
       zenith.grounded = false;
-      zenith.dropCooldown = 45;
     }
+    zenith.scale = getDesiredScale();
+    scarf.forEach((pt) => { pt.x = zenith.x; pt.y = zenith.y; pt.ox = zenith.x; pt.oy = zenith.y; });
     zenith.startedAt = performance.now();
     zenith.active = true;
-    syncHud();
   };
 
   window.addEventListener('resize', resize, { passive: true });
@@ -1342,7 +1910,7 @@
     startZenith();
   } else {
     window.addEventListener('zk:loader-done', () => {
-      setTimeout(startZenith, 350);
+      setTimeout(startZenith, 260);
     }, { once: true });
   }
 

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Zenith Kandel, Software, Hardware, and Security Research</title>
+  <subtitle>Python/Django apps, Kathmandu civic transit tools, off-grid LoRa beacons, and responsible security disclosures by Zenith Kandel in Kathmandu, Nepal.</subtitle>
+  <link href="https://zenithkandel.com.np/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://zenithkandel.com.np/" rel="alternate" type="text/html"/>
+  <updated>2026-12-14T00:00:00Z</updated>
+  <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e01</id>
+  <author>
+    <name>Zenith Kandel</name>
+    <email>zenithkandel0@gmail.com</email>
+    <uri>https://zenithkandel.com.np/</uri>
+  </author>
+  <rights>© 2026 Zenith Kandel</rights>
+
+  <entry>
+    <title>Himalix POS — Offline-First IRD-Compliant Retail POS</title>
+    <link href="https://github.com/zenithkandel/himalix-pos" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e10</id>
+    <published>2026-08-01T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Offline-first point-of-sale, inventory, and Nepal IRD-compliant billing system built with Python 3.11+, Django 5.2 LTS, MariaDB/MySQL, Waitress WSGI, and HTMX.</summary>
+  </entry>
+
+  <entry>
+    <title>ZenChat — Offline 1-Hop Bluetooth Low Energy Messenger</title>
+    <link href="https://github.com/zenithkandel/zenchat" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e11</id>
+    <published>2026-06-01T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Offline BLE mobile messenger built with Expo, React Native, and TypeScript for direct device-to-device messaging without servers or internet.</summary>
+  </entry>
+
+  <entry>
+    <title>DevTools Pro — Manifest V3 HTTP Interception Extension</title>
+    <link href="https://github.com/zenithkandel/devtools-pro" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e12</id>
+    <published>2026-03-01T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Manifest V3 Chrome DevTools extension built with JavaScript and the Chrome Debugger API for network monitoring and request interception.</summary>
+  </entry>
+
+  <entry>
+    <title>Sawari — Kathmandu Public Transit Companion</title>
+    <link href="https://github.com/zenithkandel/sawari" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e02</id>
+    <published>2025-06-01T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Graph-based Kathmandu public transit guide calculating bus routes, transfer steps, and student/senior fares using PHP, MySQL, JavaScript, and Leaflet Maps.</summary>
+  </entry>
+
+  <entry>
+    <title>Responsible Disclosure — Kantipur Television &amp; Monkeytype</title>
+    <link href="https://zenithkandel.com.np/#about" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e04</id>
+    <published>2025-04-01T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Authorization boundary flaw on Kantipur.tv polling and client telemetry logic bug in Monkeytype, both reported privately and resolved upstream.</summary>
+  </entry>
+
+  <entry>
+    <title>LifeLine — Off-Grid Two-Way LoRa Emergency Beacon</title>
+    <link href="https://github.com/zenithkandel/lifeline-new" rel="alternate" type="text/html"/>
+    <id>urn:uuid:6c9f3c7e-2e89-4c5c-9b14-1a2b3c4d5e06</id>
+    <published>2024-11-01T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Off-grid disaster emergency response pairing two-way LoRa handheld beacons (v4.2) with a PHP 8.1+ and MySQL 8.0+ command center.</summary>
+  </entry>
+</feed>
